@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Paper</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="paper.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="paper.html">The Morning Paper</a>
+  <p class="motto">Written each morning from your own feeds</p>
+  <nav class="mast-tools">
+    <label class="edition-pick"><span class="sr">Edition</span><select id="edition-pick"></select></label>
+    <button id="run-now" class="ghost">Write today's paper</button>
+    <button id="open-settings" class="ghost">Settings</button>
+  </nav>
+</header>
+
+<section id="press" class="press" hidden></section>
+
+<main id="paper" aria-live="polite"></main>
+
+<div id="player" class="player" role="region" aria-label="Read aloud" hidden>
+  <div class="player-track"><span id="player-bar"></span></div>
+  <button id="player-prev" class="pbtn" aria-label="Previous story"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h2v12H5zM16 4.5v11L8 10z"/></svg></button>
+  <button id="player-toggle" class="pbtn main" aria-label="Play" data-state="paused"><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z"/></svg></button>
+  <button id="player-next" class="pbtn" aria-label="Next story"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4h2v12h-2zM4 4.5v11L12 10z"/></svg></button>
+  <div class="player-text"><span id="player-now"></span><span id="player-pos"></span></div>
+  <label class="sr" for="rate">Speed</label>
+  <select id="rate"><option value="0.85">0.85×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select>
+  <label class="sr" for="voice">Voice</label>
+  <select id="voice"></select>
+  <button id="player-close" class="pbtn" aria-label="Stop and close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+
+<dialog id="settings" class="settings">
+  <form method="dialog" class="settings-head">
+    <h2>Settings</h2>
+    <button class="ghost" value="close">Close</button>
+  </form>
+  <div class="settings-body">
+    <section>
+      <h3>SubQ API key</h3>
+      <p class="hint">Savant reads your feeds with this key. It stays in this browser and is sent only to api.subq.ai.</p>
+      <div class="row"><input id="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="sk-…"><button id="save-key">Save key</button></div>
+    </section>
+    <section>
+      <h3>Feeds</h3>
+      <p class="hint">X, LinkedIn and web pages are read in a Chrome window with your own sign-ins, so sign in to them in Chrome first. X and LinkedIn start switched off: tick them to have your timelines read and sent to SubQ with the rest. RSS and Atom feeds are fetched directly.</p>
+      <ul id="feed-list" class="feed-list"></ul>
+      <form id="add-feed" class="add-feed">
+        <input name="url" type="url" required placeholder="https://… feed, timeline or page">
+        <input name="name" placeholder="Name (optional)">
+        <select name="kind">
+          <option value="">Detect kind</option>
+          <option value="rss">RSS or Atom</option>
+          <option value="x">X timeline</option>
+          <option value="linkedin">LinkedIn feed</option>
+          <option value="web">Web page</option>
+        </select>
+        <button>Add feed</button>
+      </form>
+      <details class="suggest" open>
+        <summary>Suggested feeds and pages</summary>
+        <div id="suggested"></div>
+      </details>
+      <details class="opml">
+        <summary>Import an OPML file from another reader</summary>
+        <input id="opml" type="file" accept=".opml,.xml,text/xml">
+      </details>
+    </section>
+    <section>
+      <h3>What you care about</h3>
+      <p class="hint">The editor leans toward these when it picks stories. Leave empty to let your feeds decide.</p>
+      <textarea id="interests" rows="2" placeholder="e.g. AI agents, climate tech, Australian politics"></textarea>
+    </section>
+    <section>
+      <h3>Appearance</h3>
+      <div class="row" role="radiogroup" aria-label="Theme">
+        <label class="check"><input type="radio" name="theme" value="system"> Match my computer</label>
+        <label class="check"><input type="radio" name="theme" value="light"> Light</label>
+        <label class="check"><input type="radio" name="theme" value="dark"> Dark</label>
+      </div>
+    </section>
+    <section>
+      <h3>Delivery</h3>
+      <div class="row"><label for="time">Write the paper every day at</label><input id="time" type="time"></div>
+      <p class="hint">Daily papers start after you write your first one. If Chrome is closed at that time, the paper is written the next time Chrome opens.</p>
+    </section>
+    <section>
+      <h3>History</h3>
+      <p id="history-span" class="hint"></p>
+      <p class="hint">The trend graphs stretch to however much history the archive holds. Fill in the past from your feeds: Hacker News from its public archive, RSS feeds from their older pages where they offer them, and, if you tick the box, X and LinkedIn by scrolling back through them in a window.</p>
+      <div class="row">
+        <label for="history-days">Go back</label>
+        <select id="history-days"><option value="7">1 week</option><option value="14">2 weeks</option><option value="30" selected>1 month</option><option value="60">2 months</option><option value="90">3 months</option><option value="182">6 months</option></select>
+        <label class="check"><input type="checkbox" id="history-sessions"> Include X and LinkedIn</label>
+        <button id="history-run">Fill in history</button>
+      </div>
+      <div id="history-log" class="history-log" aria-live="polite"></div>
+    </section>
+    <section>
+      <h3>Archive</h3>
+      <p id="archive-size" class="hint"></p>
+      <button id="clear-archive" class="danger">Delete the archive</button>
+    </section>
+  </div>
+</dialog>
+
+<script type="module" src="paper.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Morning Paper",
+  "version": "0.1.41",
+  "description": "A daily newspaper written from the feeds you choose by SubQ Savant, using your own API key, with trends across weeks of your feeds.",
+  "minimum_chrome_version": "117",
+  "permissions": ["cookies", "storage", "unlimitedStorage", "alarms", "scripting", "tabs", "offscreen", "notifications"],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_title": "Open the morning paper", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" } },
+  "background": { "service_worker": "sw.js", "type": "module" },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icon.png" }
+}
