@@ -43,3 +43,7 @@ Download the new release and unzip it over the old folder (or pull), then click 
 ## Uninstall
 
 Click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key.
+
+## License
+
+Copyright © 2026 Peter Marelas. All rights reserved. See [LICENSE](LICENSE). The fonts in `extension/fonts/` are under the SIL Open Font License; see the `OFL-*.txt` files beside them.
