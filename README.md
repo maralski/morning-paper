@@ -4,6 +4,17 @@ A Chrome extension that writes a daily newspaper from the feeds you choose, usin
 
 Privacy policy: <https://maralski.github.io/morning-paper/>
 
+## How it uses Savant
+
+Morning Paper is built on Subquadratic's SubQ Savant model (`subq-savant-1.4`), whose context window holds about 4 million tokens: millions of words in one read. Each paper takes two Savant calls:
+
+- **Front page:** today's posts plus the full text of the articles they link to, up to about 900,000 tokens. Savant writes the front page and topic pages and cites the post behind every claim.
+- **Trends desk:** your whole archive, weeks or months of posts and articles, up to about 3.6 million tokens in a single call. Savant reports what is rising, new or going quiet, the stories that kept developing, and where your sources disagree.
+
+**Ask your archive** works the same way: your question goes to Savant together with the whole archive.
+
+The benefit is the long context. A model with a smaller window has to sample, chunk or summarise your feeds first, so it can lose the detail that a trend or a disagreement depends on. Savant reads everything verbatim in one pass. That's why the paper can compare today with last month and link every claim to the post it came from.
+
 ## Requirements
 
 - Chrome 117 or later
