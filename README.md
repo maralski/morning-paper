@@ -11,10 +11,10 @@ Privacy policy: <https://maralski.github.io/morning-paper/>
 
 ## Install
 
-1. Download this repository: **Code → Download ZIP**, then unzip it. Or clone it with `git clone`.
+1. Download `morning-paper-<version>.zip` from the [latest release](https://github.com/maralski/morning-paper/releases/latest) and unzip it.
 2. In Chrome, open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the `extension` folder.
+4. Click **Load unpacked** and select the unzipped folder. (From a clone of this repository, select the `extension` folder instead.)
 5. Pin Morning Paper from the extensions menu (puzzle-piece icon) so its icon stays in the toolbar.
 
 ## Set up
@@ -27,7 +27,7 @@ Privacy policy: <https://maralski.github.io/morning-paper/>
 
 ## Update
 
-Download or pull the new version, then click the reload icon on the Morning Paper card in `chrome://extensions`. Your archive and settings are kept.
+Download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. Your archive and settings are kept.
 
 ## Uninstall
 
