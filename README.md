@@ -1,19 +1,43 @@
 # Morning Paper
 
-A Chrome extension that writes a daily newspaper from the feeds you choose, using the SubQ Savant language model and your own SubQ API key. It also shows trends across weeks of your feeds.
+**A Chrome extension that reads three months of your feeds in a single SubQ Savant call, then writes you a daily newspaper: what is rising, what is new, what is going quiet, and where your sources disagree. Every claim links to the post it came from.**
 
-Privacy policy: <https://maralski.github.io/morning-paper/>
+![The front page of a Morning Paper edition](docs/images/front-page.png)
+
+## Why it needs long context
+
+A daily digest only needs today's posts. A trend needs every day: you can't see that a topic is rising or fading, or that two sources report different numbers for the same story, unless the whole archive is in view at once. That's not something you can search for, so retrieval can't fetch it. A short-context model has to chunk or summarise the archive first, and loses the detail that the comparison depends on.
+
+Savant's window holds about 4 million tokens, so Morning Paper skips that step. It sends the archive verbatim, in one request.
 
 ## How it uses Savant
 
-Morning Paper is built on Subquadratic's SubQ Savant model (`subq-savant-1.4`), whose context window holds about 4 million tokens: millions of words in one read. Each paper takes two Savant calls:
+Each edition makes two calls to `subq-savant-1.4`. Here is the edition of 12 December 2026, from 92 feeds:
 
-- **Front page:** today's posts plus the full text of the articles they link to, up to about 900,000 tokens. Savant writes the front page and topic pages and cites the post behind every claim.
-- **Trends desk:** your whole archive, weeks or months of posts and articles, up to about 3.6 million tokens in a single call. Savant reports what is rising, new or going quiet, the stories that kept developing, and where your sources disagree.
+| Desk | What Savant reads in one request | Tokens in |
+|---|---|---|
+| **Front page** | Today's 3,033 posts plus the full text of 469 linked articles | 748,002 |
+| **Trends desk** | The whole archive: 92 days, 12,694 posts and 840 articles, nothing dropped | 2,390,677 |
 
-**Ask your archive** works the same way: your question goes to Savant together with the whole archive.
+- The **front page** call wrote the front page and a page for each topic: 39,615 tokens out, in 13 minutes. At list prices it cost about $0.09.
+- The **trends desk** call reports what is rising, new today and going quiet, the stories that kept developing, and where sources disagree. The trend lines are measured across the whole archive.
+- **Ask your archive** works the same way: your question goes to Savant together with the whole archive, and the answer links to the posts.
 
-The benefit is the long context. A model with a smaller window has to sample, chunk or summarise your feeds first, so it can lose the detail that a trend or a disagreement depends on. Savant reads everything verbatim in one pass. That's why the paper can compare today with last month and link every claim to the post it came from.
+Savant cites posts by id only, and the extension looks each id up in the archive. So every link in the paper is a real post from your feeds, and a citation that matches no post is dropped.
+
+![The trends page: rising, new today and going quiet, each with a trend line and numbered sources](docs/images/trends.png)
+
+## What you get
+
+- A front page and topic pages laid out like a newspaper, with a numbered source on every claim
+- **Trends:** what is rising, new today and going quiet, drawn from your own archive
+- **The long view:** stories that kept developing, and what your feeds are missing
+- **Where sources disagree:** numbers and verdicts your sources report differently
+- **Ask your archive** anything, answered with links to the posts
+- Read-aloud, with the text highlighted as it's spoken
+- Light and dark themes
+
+There is no Morning Paper server. Your archive, papers and API key stay in your browser, and the text of your feeds goes only to SubQ. See the [privacy policy](https://maralski.github.io/morning-paper/).
 
 ## Requirements
 
