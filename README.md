@@ -46,4 +46,4 @@ Click **Remove** on the Morning Paper card in `chrome://extensions`. This erases
 
 ## License
 
-Copyright © 2026 Peter Marelas. All rights reserved. See [LICENSE](LICENSE). The fonts in `extension/fonts/` are under the SIL Open Font License; see the `OFL-*.txt` files beside them.
+Copyright © 2026 Peter Marelas. All rights reserved. You may download, install and use the extension for your own personal use; see [LICENSE](LICENSE). The fonts in `extension/fonts/` are under the SIL Open Font License; see the `OFL-*.txt` files beside them.
