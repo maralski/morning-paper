@@ -122,7 +122,7 @@ export const LOGGED_OUT = {
   linkedin: [/\/login/, /\/authwall/, /\/checkpoint/, /\/uas\//, /^\/$/],
 };
 
-// The cookie that proves a session. Missing means signed out in this Chrome profile.
+// The cookie that proves a session. Missing means signed out in this browser.
 export const LOGIN_COOKIE = {
   x: { url: 'https://x.com/', name: 'auth_token' },
   linkedin: { url: 'https://www.linkedin.com/', name: 'li_at' },
@@ -133,6 +133,7 @@ export const LOGIN_COOKIE = {
 // Scrolls a signed-in timeline and keeps extracting until it passes the window, stops growing, or hits the cap.
 // `kind` picks the extractor. Scroll distance and pause vary, to read like a person.
 export async function harvestTimeline(kind, windowHours, maxScrolls) {
+  globalThis.__morningPaperHarvest = null;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const jitter = (lo, hi) => lo + Math.random() * (hi - lo);
   const labelled = (root, label, skip) => {
@@ -386,7 +387,7 @@ export async function harvestTimeline(kind, windowHours, maxScrolls) {
     textChars: (document.querySelector('main') || document.body).innerText.length,
     scrollHeight: document.documentElement.scrollHeight,
   };
-  return { posts: [...byId.values()], finalUrl: location.href, scrolled: true, diag };
+  return (globalThis.__morningPaperHarvest = { posts: [...byId.values()], finalUrl: location.href, scrolled: true, diag });
 }
 
 // Any other web page: headline links. A link counts when it sits in a heading or an article and its text reads

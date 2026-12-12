@@ -170,15 +170,15 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <style>body { max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem; font: 17px/1.6 Georgia, "Times New Roman", serif; color: #1a1814; background: #f5f1e8; } h1 { font-size: 2rem; line-height: 1.2; } h2 { font-size: 1.2rem; margin-top: 2.2rem; } table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #cec6b4; } th { border-bottom: 2px solid #1a1814; } @media (prefers-color-scheme: dark) { body { background: #141311; color: #ece6da; } td, th { border-color: #3b372f; } th { border-bottom-color: #ece6da; } }</style>
 </head>
 <body>
 <h1 id="morning-paper-privacy-policy">Morning Paper privacy policy</h1>
-<p>Effective 12 December 2026.</p>
-<p>Morning Paper is a Chrome extension that writes a daily newspaper
-from the feeds you choose, using the SubQ Savant language model with
-your own SubQ API key. This policy explains what the extension reads,
-where that data goes, and what stays on your computer.</p>
+<p>Effective 13 December 2026.</p>
+<p>Morning Paper is a browser extension for Chrome and Safari that
+writes a daily newspaper from the feeds you choose, using the SubQ
+Savant language model with your own SubQ API key. This policy explains
+what the extension reads, where that data goes, and what stays on your
+device.</p>
 <p>The short version: the extension has no server of its own. Everything
 it collects is stored in your browser. The text of your feeds goes to
 SubQ so that Savant can write your paper, and nowhere else except the
@@ -192,11 +192,11 @@ LinkedIn start switched off.</li>
 the pages that today’s posts link to and reads their title and text. It
 never opens a link to your own computer or your local network.</li>
 <li><strong>Your X and LinkedIn timelines, when switched on.</strong>
-The extension opens them in a Chrome window using the sign-in you
-already have in Chrome, and reads the posts on the page. It does not see
-or store your password. It checks that a sign-in cookie exists, to tell
-you when you are signed out, but does not read, store or send the
-cookie’s value.</li>
+The extension opens them in a background window or tab using the sign-in
+you already have in that browser, and reads the posts on the page. It
+does not see or store your password. It checks that a sign-in cookie
+exists, to tell you when you are signed out, but does not read, store or
+send the cookie’s value.</li>
 <li><strong>What you type into the extension.</strong> Your SubQ API
 key, your feed list, the topics you say you care about, your delivery
 time, and any question you ask your archive.</li>
@@ -244,11 +244,11 @@ history”</td>
 <td>To build your trend history</td>
 </tr>
 <tr>
-<td>Google’s speech service, if you use the default voice</td>
+<td>Google’s speech service, if you use a Google voice in Chrome</td>
 <td>The text being read aloud, only when you press Listen</td>
 <td>Chrome’s “Google” voices are spoken by Google’s servers. Choose a
 voice without “(online)” in the voice menu to keep read-aloud on your
-computer.</td>
+computer. Safari reads aloud with the voices on your device.</td>
 </tr>
 </tbody>
 </table>
@@ -256,8 +256,9 @@ computer.</td>
 no advertising and no tracking. It loads no code or fonts from the
 internet: everything it runs ships inside the extension.</p>
 <h2 id="what-is-stored-and-where">What is stored, and where</h2>
-<p>All of it is stored in your browser, in Chrome’s extension storage
-and IndexedDB, on your computer:</p>
+<p>All of it is stored in your browser, in the browser’s extension
+storage and IndexedDB, on your device. Chrome and Safari each keep their
+own copy, and nothing syncs between browsers or devices:</p>
 <ul>
 <li>your settings and API key;</li>
 <li>the posts and articles collected from your feeds (your
@@ -267,11 +268,15 @@ archive);</li>
 <p>Nothing is stored anywhere else by the extension. Use
 <strong>Settings &gt; Archive &gt; Delete the archive</strong> to erase
 the posts, articles and papers. Removing the extension from Chrome
-erases everything, including your API key.</p>
+erases everything, including your API key. In Safari, to erase your API
+key, empty the <strong>SubQ API key</strong> field in Settings and click
+<strong>Save key</strong>.</p>
 <h2 id="when-the-extension-runs">When the extension runs</h2>
 <p>Nothing is read until you write your first paper yourself. After
 that, the extension writes a new paper each day at the time you choose,
-and catches up when Chrome next opens if it was closed at that time.</p>
+and catches up when the browser next opens if it was closed at that
+time. In Safari the paper is written in a paper tab, which the extension
+opens or reuses at that time.</p>
 <h2 id="your-api-key">Your API key</h2>
 <p>Your SubQ API key is stored in your browser and sent only to
 api.subq.ai, with each request to Savant. It is never logged or sent
@@ -282,7 +287,7 @@ you trends in your own archive and answer your questions. It does not
 sell data, use it for advertising, or transfer it to anyone except as
 described above. No person reads your data. The extension’s use of data
 follows the Chrome Web Store User Data Policy, including its Limited Use
-requirements.</p>
+requirements, and is the same in Safari.</p>
 <h2 id="children">Children</h2>
 <p>The extension is not directed at children under 13.</p>
 <h2 id="changes">Changes</h2>

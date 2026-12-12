@@ -1,6 +1,6 @@
 # Morning Paper
 
-**A Chrome extension that reads three months of your feeds in a single SubQ Savant call to find what is rising, what is new and what is going quiet, then writes you a daily newspaper from today's posts. Every claim links to the post it came from.**
+**A browser extension for Chrome and Safari that reads three months of your feeds in a single SubQ Savant call to find what is rising, what is new and what is going quiet, then writes you a daily newspaper from today's posts. Every claim links to the post it came from.**
 
 ![The front page of a Morning Paper edition](docs/images/front-page.png)
 
@@ -43,32 +43,47 @@ There is no Morning Paper server. Your archive, papers and API key stay in your 
 
 ## Requirements
 
-- Chrome 117 or later
+- Chrome 117 or later, or Safari on macOS 15 or later
 - A SubQ API key from [Subquadratic](https://subq.ai/). Sign up and create one in the [SubQ console](https://console.subq.ai/api-keys). Each paper is billed to your SubQ account.
 
 ## Install
 
-1. Download `morning-paper-<version>.zip` from the [latest release](https://github.com/maralski/morning-paper/releases/latest) and unzip it.
+Each [release](https://github.com/maralski/morning-paper/releases/latest) has one download per browser.
+
+### Chrome
+
+1. Download `morning-paper-<version>-chrome.zip` and unzip it.
 2. In Chrome, open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the unzipped folder. (From a clone of this repository, select the `extension` folder instead.)
 5. Pin Morning Paper from the extensions menu (puzzle-piece icon) so its icon stays in the toolbar.
 
+### Safari on macOS
+
+1. Download `morning-paper-<version>-safari.zip` and unzip it. The app is signed and notarized by Apple.
+2. Move **Morning Paper.app** to Applications and open it once.
+3. In Safari, open **Settings**, then **Extensions**, and tick **Morning Paper**.
+4. Click **Edit Websites** and allow Morning Paper on every website. It needs this to read your feeds and the articles they link to.
+
+In Safari the paper is written in its own tab, so keep that tab open until the paper is printed. In Chrome you can close it. A Safari version for iPhone and iPad is built from the same code but not released yet.
+
+Your archive, papers and key stay in the browser that wrote them. They don't sync between browsers or devices.
+
 ## Set up
 
 1. Click the Morning Paper icon to open the paper.
 2. Create a key in the [SubQ console](https://console.subq.ai/api-keys) if you don't have one. Open **Settings**, paste the key under **SubQ API key**, and click **Save key**.
-3. Under **Feeds**, add RSS or Atom feeds or web pages, or switch on suggested feeds. X and LinkedIn start switched off; switching them on uses the sign-in you already have in Chrome.
+3. Under **Feeds**, add RSS or Atom feeds or web pages, or switch on suggested feeds. X and LinkedIn start switched off; switching them on uses the sign-in you already have in that browser.
 4. Under **Delivery**, choose the time the paper arrives each day.
 5. Click **Write today's paper**. Nothing runs until you do this the first time; after that a new paper arrives every day.
 
 ## Update
 
-Download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. Your archive and settings are kept.
+In Chrome, download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. In Safari, replace Morning Paper.app in Applications with the new one and open it once. Your archive and settings are kept.
 
 ## Uninstall
 
-Click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key.
+In Chrome, click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key. In Safari, untick Morning Paper in **Settings**, then **Extensions**, and move Morning Paper.app from Applications to the Bin.
 
 ## License
 

@@ -17,6 +17,18 @@ const ago = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { day: 'nume
 
 // ---------- Data: the extension, or the fixture when opened as a plain page ----------
 const EXT = !!globalThis.chrome?.runtime?.id;
+// Safari has no offscreen documents and unloads its background page within a minute, so there this tab writes the
+// paper itself, harvesting included, when the background page hands it a run.
+const HOSTS_RUNS = EXT && !globalThis.chrome.offscreen;
+let hostStart;
+async function host(r) {
+  if (r?.host !== 'page') return r;
+  if (!hostStart) {
+    const [{ createRunner }, { harvestTab }] = await Promise.all([import('./runner.js'), import('./harvest.js')]);
+    hostStart = createRunner({ send: (m) => chrome.runtime.sendMessage(m).catch(() => {}), harvestTab });
+  }
+  return hostStart(r.settings);
+}
 const api = await (async () => {
   if (EXT) {
     const { store } = await import('./store.js');
@@ -28,13 +40,13 @@ const api = await (async () => {
       onRun: (cb) => chrome.storage.onChanged.addListener((c) => c.run && cb(c.run.newValue)),
       listEditions: () => store.listEditions(),
       getEdition: (d) => store.getEdition(d),
-      runNow: () => chrome.runtime.sendMessage({ type: 'run' }),
+      runNow: async () => host(await chrome.runtime.sendMessage({ type: 'run' })),
       counts: () => store.counts(),
       allPosts: () => store.allPosts(),
       putPosts: (posts) => store.putPosts(posts),
       backfill: async (opts, progress) => {
         const { fetchText } = await import('./net.js');
-        const harvestTab = async (feed) => {
+        const harvestTab = HOSTS_RUNS ? (await import('./harvest.js')).harvestTab : async (feed) => {
           const r = await chrome.runtime.sendMessage({ type: 'harvestTab', feed });
           if (!r || r.error) throw new Error(r?.error || 'The harvest window did not answer.');
           return r;
@@ -702,7 +714,7 @@ let pressLogTop = 0;
 function pressSkeleton(el) {
   el.dataset.mode = 'live';
   el.innerHTML = `<div class="press-card live">
-    <div class="press-top"><span class="press-dot" aria-hidden="true"></span><strong>On the press</strong><span class="tick" data-k="clock"></span><span class="hint">You can close this tab; Chrome tells you when the paper is ready.</span></div>
+    <div class="press-top"><span class="press-dot" aria-hidden="true"></span><strong>On the press</strong><span class="tick" data-k="clock"></span><span class="hint">${HOSTS_RUNS ? 'Keep this tab open until the paper is printed.' : 'You can close this tab; the paper keeps printing without it.'}</span></div>
     <p class="caption"><span data-k="caption"></span><span class="dots" aria-hidden="true"></span></p>
     <span class="sr-only" aria-live="polite" data-k="said"></span>
     <div class="steps">${[0, 1, 2, 3].map((i) => `<div class="step wait" data-step="${i}"><span class="label"></span><span class="bar bar-empty"><i></i></span><span class="n"><span data-k="detail"></span> <span class="tick" data-k="tick"></span></span></div>`).join('')}</div>
@@ -788,7 +800,7 @@ async function renderEmpty() {
     <p>Savant reads every feed you follow, then reads your whole archive again each morning to spot what is rising, fading and new.</p>
     <ol>
       <li>${s.key ? 'Your SubQ API key is saved.' : 'Add your SubQ API key in Settings.'}</li>
-      <li>Check the feed list in Settings. X and LinkedIn are off until you tick them; sign in to them in this Chrome first.</li>
+      <li>Check the feed list in Settings. X and LinkedIn are off until you tick them; sign in to them in this browser first.</li>
       <li>Write the first paper. It takes a few minutes. After that, a new paper is written every morning.</li>
     </ol>
     <button class="cta" id="first-run">${s.key ? 'Write the first paper' : 'Open settings'}</button>
@@ -959,7 +971,7 @@ function wireSettings() {
 async function runNow() {
   const r = await api.runNow();
   if (r && r.ok === false && !r.busy && EXT) renderPress(await api.getRun());
-  if (!EXT) alert('This is the demo page. Load the extension in Chrome to write a real paper.');
+  if (!EXT) alert('This is the demo page. Load the extension in Chrome or Safari to write a real paper.');
 }
 
 // ---------- Boot ----------
@@ -989,3 +1001,11 @@ api.onRun((run) => {
   if (key !== lastPhase && (run?.deskDone || run?.phase === 'done')) { lastPhase = key; boot(); }
 });
 await boot();
+// The background page asks for a scheduled run through the address, in a new tab or an open one; any tab that loads
+// offers to catch up.
+async function print() {
+  const reason = location.hash.match(/print=(scheduled|catch-up)/)?.[1] || 'catch-up';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  host(await chrome.runtime.sendMessage({ type: 'run', reason }));
+}
+if (HOSTS_RUNS) { addEventListener('hashchange', print); print(); }

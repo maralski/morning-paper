@@ -1,6 +1,8 @@
-// Schedules editions, owns the harvest windows, and relays progress to chrome.storage so every open paper tab
-// sees it. The engine itself runs in the offscreen document.
-import { harvestTimeline, harvestHeadlines, LOGGED_OUT, LOGIN_COOKIE } from './sources.js';
+// Schedules editions and relays progress to chrome.storage so every open paper tab sees it. In Chrome the engine
+// runs in the offscreen document and this worker owns the harvest windows. Safari has no offscreen documents, and on
+// iPhone it unloads this background page about a minute after it wakes, even mid-fetch, so there a paper tab hosts
+// the engine and does its own harvesting; this page only decides when a run starts and records its progress.
+import { harvestTab } from './harvest.js';
 
 const DEFAULTS = {
   key: '',
@@ -25,7 +27,7 @@ const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() +
 async function openPaper() {
   const url = chrome.runtime.getURL('paper.html');
   const [tab] = await chrome.tabs.query({ url });
-  if (tab) { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }); }
+  if (tab) { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows?.update(tab.windowId, { focused: true }).catch(() => {}); }
   else await chrome.tabs.create({ url });
 }
 
@@ -38,7 +40,8 @@ async function ensureOffscreen() {
   });
 }
 
-async function startRun(reason) {
+// `inPage` says a paper tab asked and can host the run itself.
+async function startRun(reason, inPage = false) {
   const { run } = await chrome.storage.local.get('run');
   if (run?.state === 'running' && Date.now() - (run.updatedAt || 0) < STALE_MS) return { ok: false, busy: true };
   // Nothing runs on its own until the user has written a paper by hand, so the first read of their feeds is theirs.
@@ -46,9 +49,16 @@ async function startRun(reason) {
   else if (!(await chrome.storage.local.get('manualRun')).manualRun) return { ok: false };
   const settings = await getSettings();
   if (!settings.key) { await setRun({ state: 'error', error: 'Add your SubQ API key in Settings first.' }); return { ok: false }; }
+  if (!chrome.offscreen && !inPage) {
+    const url = chrome.runtime.getURL(`paper.html#print=${reason}`);
+    const [tab] = await chrome.tabs.query({ url: chrome.runtime.getURL('paper.html') });
+    await (tab ? chrome.tabs.update(tab.id, { url }) : chrome.tabs.create({ url, active: false }));
+    return { ok: true };
+  }
   await (runWrites = runWrites.then(() => chrome.storage.local.set({ run: { state: 'running', reason, startedAt: Date.now(), updatedAt: Date.now(), phase: 'starting' } })));
-  await ensureOffscreen();
   const { key, feeds, interests, windowHours } = settings;
+  if (!chrome.offscreen) return { ok: true, host: 'page', settings: { key, feeds, interests, windowHours } };
+  await ensureOffscreen();
   for (let i = 0; i < 10; i++) {
     const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'start', settings: { key, feeds, interests, windowHours } }).catch(() => null);
     if (r) return r;
@@ -58,63 +68,15 @@ async function startRun(reason) {
   return { ok: false };
 }
 
-// ---- Harvesting a signed-in page in a window of its own ----
-
-const waitForLoad = (tabId) => new Promise((resolve) => {
-  const done = () => { chrome.tabs.onUpdated.removeListener(on); clearTimeout(t); resolve(); };
-  const on = (id, info) => { if (id === tabId && info.status === 'complete') done(); };
-  const t = setTimeout(done, 30000);
-  chrome.tabs.onUpdated.addListener(on);
-  chrome.tabs.get(tabId).then((t) => t.status === 'complete' && done(), done);
-});
-
-const signedOut = (feed) => new Error(`Not signed in to ${feed.name} in this Chrome profile. Open ${new URL(feed.url).host} in this profile, sign in, then write the paper again.`);
-
-async function harvestTab(feed) {
-  const cookie = LOGIN_COOKIE[feed.kind];
-  if (cookie && !(await chrome.cookies.get(cookie))) throw signedOut(feed);
-  // An unfocused window rather than a background tab: Chrome throttles timers and pauses rendering in hidden
-  // tabs, and infinite scroll stalls there.
-  // Several feeds are read at once, each in its own window. Chrome stops rendering a window that is wholly covered,
-  // so each sits a step down and to the right of the last and keeps a strip of itself in view.
-  const slot = [0, 1, 2, 3, 4, 5].find((k) => !slots.has(k)) ?? 0;
-  slots.add(slot);
-  let win;
-  try {
-    win = await chrome.windows.create({ url: feed.url, focused: false, type: 'popup', width: 760, height: 1100, top: 40 + slot * 48, left: 40 + slot * 96 });
-    const tabId = win.tabs[0].id;
-    await waitForLoad(tabId);
-    let tab = await chrome.tabs.get(tabId);
-    // LinkedIn sometimes answers a fresh visit to /feed/ with its /404/ page; its home page leads to the feed.
-    if (feed.kind === 'linkedin' && new URL(tab.url).pathname.startsWith('/404')) {
-      await chrome.tabs.update(tabId, { url: 'https://www.linkedin.com/' });
-      await waitForLoad(tabId);
-      tab = await chrome.tabs.get(tabId);
-    }
-    const markers = LOGGED_OUT[feed.kind] || [];
-    if (markers.some((re) => re.test(new URL(tab.url).pathname))) throw signedOut(feed);
-    const [res] = await chrome.scripting.executeScript(
-      feed.kind === 'web'
-        ? { target: { tabId }, func: harvestHeadlines }
-        : { target: { tabId }, func: harvestTimeline, args: [feed.kind, feed.windowHours || 24, feed.maxScrolls || 25] },
-    );
-    const out = res?.result;
-    if (!out) throw new Error(`Could not read ${feed.name}: the page did not answer.`);
-    if (markers.some((re) => re.test(new URL(out.finalUrl).pathname)) || out.diag?.loginButton) throw signedOut(feed);
-    if (!out.posts.length) {
-      const d = out.diag;
-      const seen = !d ? '' : d.kind === 'linkedin'
-        ? ` (page ${d.path}, "${d.title}", ${d.urns} post ids, ${d.cards} update cards, ${d.listitems} list items, ${d.activities} activity links, ${d.textChars} characters of text, page ${d.scrollHeight} px tall, window ${d.visibility})`
-        : ` (page ${d.path}, "${d.title}", ${d.tweets} posts and ${d.articles} articles in the page, ${d.cells} timeline cells, ${d.blocks} post blocks, window ${d.visibility})`;
-      throw new Error(`${feed.name} loaded but no posts were found on the page${seen}. If you are signed in, the site's layout may have changed.`);
-    }
-    return { posts: out.posts };
-  } finally {
-    slots.delete(slot);
-    if (win) chrome.windows.remove(win.id).catch(() => {});
+// What the engine reports, from the offscreen document or a paper tab.
+function onEngine(m) {
+  if (m.type === 'progress') setRun({ state: 'running', ...m.p });
+  else if (m.type === 'heartbeat') setRun({});
+  else if (m.type === 'finished') {
+    setRun({ state: m.error ? 'error' : 'done', error: m.error || null, day: m.day || localDay(), phase: 'done', finishedAt: Date.now() });
+    chrome.notifications?.create(`paper-${Date.now()}`, { type: 'basic', iconUrl: 'icon.png', title: m.error ? 'Your morning paper could not be written' : 'Your morning paper is ready', message: m.error || 'Click to read it.' });
   }
 }
-const slots = new Set();
 
 chrome.runtime.onMessage.addListener((m, _sender, reply) => {
   if (m.target === 'offscreen') return;
@@ -122,14 +84,12 @@ chrome.runtime.onMessage.addListener((m, _sender, reply) => {
     harvestTab(m.feed).then(reply, (e) => reply({ error: String(e.message || e) }));
     return true;
   }
-  if (m.type === 'progress') { setRun({ state: 'running', ...m.p }); return; }
-  if (m.type === 'heartbeat') { setRun({}); return; }
-  if (m.type === 'finished') {
-    setRun({ state: m.error ? 'error' : 'done', error: m.error || null, day: m.day || localDay(), phase: 'done', finishedAt: Date.now() });
-    chrome.notifications?.create(`paper-${Date.now()}`, { type: 'basic', iconUrl: 'icon.png', title: m.error ? 'Your morning paper could not be written' : 'Your morning paper is ready', message: m.error || 'Click to read it.' });
-    return;
+  if (m.type === 'run') {
+    const r = m.reason === 'catch-up' ? catchUp(true) : startRun(m.reason === 'scheduled' ? 'scheduled' : 'manual', true);
+    r.then((x) => reply(x || { ok: false }), (e) => reply({ ok: false, error: String(e.message || e) }));
+    return true;
   }
-  if (m.type === 'run') { startRun('manual').then(reply, (e) => reply({ ok: false, error: String(e.message || e) })); return true; }
+  onEngine(m);
 });
 
 chrome.notifications?.onClicked.addListener(openPaper);
@@ -149,7 +109,7 @@ async function schedule() {
 // Alarms do not fire while Chrome is closed, so on start and every half hour: if today's scheduled time has
 // passed and today's run has not finished, make it now. A run that died midway (Chrome quit, the extension
 // updated) left state 'running' with no recent update, so it is started again.
-async function catchUp() {
+async function catchUp(inPage = false) {
   const s = await getSettings();
   if (!s.key) return;
   const [h, m] = s.time.split(':').map(Number);
@@ -159,13 +119,16 @@ async function catchUp() {
   const { run } = await chrome.storage.local.get('run');
   if (run?.state === 'running' && Date.now() - (run.updatedAt || 0) < STALE_MS) return;
   if (run?.day === localDay() && run.state !== 'running') return;
-  await startRun('catch-up');
+  return startRun('catch-up', inPage);
 }
 
 chrome.alarms.onAlarm.addListener((a) => (a.name === 'edition' ? startRun('scheduled').finally(schedule) : catchUp()));
+// Safari on iPhone did not fire onInstalled for the extension in the simulator, so defaults and alarms are set on any
+// wake that finds them missing.
+const seeded = chrome.storage.local.get('settings').then(({ settings }) => settings || chrome.storage.local.set({ settings: DEFAULTS }));
+seeded.then(() => chrome.alarms.get('catchup')).then((a) => a || schedule());
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
-  const { settings } = await chrome.storage.local.get('settings');
-  if (!settings) await chrome.storage.local.set({ settings: DEFAULTS });
+  await seeded;
   // An install updated from an earlier version has been writing papers already.
   if (reason === 'update') await chrome.storage.local.set({ manualRun: true });
   await schedule();
