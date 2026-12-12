@@ -133,6 +133,10 @@ ${RULES}`,
   }];
 }
 
+// On 2026-12-12 a 92-day, 2.5M-token archive came back with no arcs while every other field was filled: "up to 4"
+// let Savant skip the costliest section. An archive of a week or more is asked for at least two.
+const spanDays = (c) => (c.firstDay && c.lastDay ? Math.round((Date.parse(c.lastDay) - Date.parse(c.firstDay)) / 864e5) + 1 : 0);
+
 export function trendsPrompt({ corpus, day, todayIds, priorLabels, interests }) {
   return [{
     role: 'user',
@@ -147,7 +151,7 @@ Write the trends desk as JSON.
 - rising: up to 6 topics gaining attention in recent days compared with earlier in the archive. why names the before and after concretely. terms: 2-5 lowercase words or short phrases that literally appear in posts on this topic (they are used to count mentions per day). cites: up to 12 ids spread over the dates.
 - fading: up to 4 topics that used to be talked about and have gone quiet. Same fields.
 - new_today: up to 5 things that appear today and nowhere earlier in the archive.
-- arcs: up to 4 stories that developed over several days. beats are dated steps (YYYY-MM-DD), oldest first, each citing one id.
+- arcs: ${spanDays(corpus) >= 7 ? '2 to 4' : 'up to 4'} stories that developed over several days, the threads my feeds came back to as events moved on. beats are 3-6 dated steps (YYYY-MM-DD), oldest first, each citing one id.${spanDays(corpus) >= 7 ? ' The archive covers a week or more, so it holds such stories: an empty list is wrong.' : ''}
 - callbacks: up to 6 links between a post from today and an earlier post (a follow-up, a contradiction, a prediction that came true or did not). today and past are single ids.
 - voices: up to 5 authors whose posting pattern changed or who keep returning to one theme.
 - blind_spots: up to 3 short sentences on what my feeds are not covering that their own trajectory suggests matters.${priorLabels.length ? `\nLabels the desk used yesterday: ${priorLabels.join('; ')}. Reuse a label word for word when the same trend continues.` : ''}${interests ? `\nMy interests: ${interests}.` : ''}

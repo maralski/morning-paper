@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Morning Paper",
-  "version": "0.1.42",
+  "version": "0.1.43",
   "description": "A daily newspaper written from the feeds you choose by SubQ Savant, using your own API key, with trends across weeks of your feeds.",
   "minimum_chrome_version": "117",
   "permissions": ["cookies", "storage", "unlimitedStorage", "alarms", "scripting", "tabs", "offscreen", "notifications"],
