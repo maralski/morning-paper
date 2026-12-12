@@ -1,26 +1,27 @@
 # Morning Paper
 
-**A Chrome extension that reads three months of your feeds in a single SubQ Savant call, then writes you a daily newspaper: what is rising, what is new, what is going quiet, and where your sources disagree. Every claim links to the post it came from.**
+**A Chrome extension that reads three months of your feeds in a single SubQ Savant call to find what is rising, what is new and what is going quiet, then writes you a daily newspaper from today's posts. Every claim links to the post it came from.**
 
 ![The front page of a Morning Paper edition](docs/images/front-page.png)
 
 ## Why it needs long context
 
-A daily digest only needs today's posts. A trend needs every day: you can't see that a topic is rising or fading, or that two sources report different numbers for the same story, unless the whole archive is in view at once. That's not something you can search for, so retrieval can't fetch it. A short-context model has to chunk or summarise the archive first, and loses the detail that the comparison depends on.
+A daily digest only needs today's posts. A trend needs every day: you can't see that a topic is rising or fading unless the whole archive is in view at once. That's not something you can search for, so retrieval can't fetch it. A short-context model has to chunk or summarise the archive first, and loses the detail the comparison depends on.
 
 Savant's window holds about 4 million tokens, so Morning Paper skips that step. It sends the archive verbatim, in one request.
 
 ## How it uses Savant
 
-Each edition makes two calls to `subq-savant-1.4`. Here is the edition of 12 December 2026, from 92 feeds:
+Each edition makes two calls to `subq-savant-1.4`, in parallel. Here is the edition of 12 December 2026, from 92 feeds:
 
-| Desk | What Savant reads in one request | Tokens in |
-|---|---|---|
-| **Front page** | Today's 3,033 posts plus the full text of 469 linked articles | 748,002 |
-| **Trends desk** | The whole archive: 92 days, 12,694 posts and 840 articles, nothing dropped | 2,390,677 |
+| Desk | What Savant reads in one request | Tokens in | Tokens out | Time |
+|---|---|---|---|---|
+| **Front page** | Today's 2,883 posts plus the full text of 582 linked articles | 814,030 | 27,221 | 320 s |
+| **Trends desk** | The whole archive: 92 days, 13,027 posts and 989 articles, nothing dropped | 2,517,849 | 27,525 | 416 s |
 
-- The **front page** call wrote the front page and a page for each topic: 39,615 tokens out, in 13 minutes. At list prices it cost about $0.09.
-- The **trends desk** call reports what is rising, new today and going quiet, the stories that kept developing, and where sources disagree. The trend lines are measured across the whole archive.
+- The **front page** call wrote 102 stories across the front page and the topic pages. It also lists where today's sources tell the same story differently: a different number, cause or verdict.
+- The **trends desk** call read 63% of Savant's window in one request. In this edition it found 6 rising trends, 4 going quiet, 5 new today and 4 authors whose posting changed. The trend lines under each one are measured across the whole archive.
+- At list prices the whole edition cost about $0.36.
 - **Ask your archive** works the same way: your question goes to Savant together with the whole archive, and the answer links to the posts.
 
 Savant cites posts by id only, and the extension looks each id up in the archive. So every link in the paper is a real post from your feeds, and a citation that matches no post is dropped.
@@ -32,7 +33,7 @@ Savant cites posts by id only, and the extension looks each id up in the archive
 - A front page and topic pages laid out like a newspaper, with a numbered source on every claim
 - **Trends:** what is rising, new today and going quiet, drawn from your own archive
 - **The long view:** stories that kept developing, and what your feeds are missing
-- **Where sources disagree:** numbers and verdicts your sources report differently
+- **Where sources disagree:** numbers and verdicts today's sources report differently
 - **Ask your archive** anything, answered with links to the posts
 - Read-aloud, with the text highlighted as it's spoken
 - Light and dark themes
