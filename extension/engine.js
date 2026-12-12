@@ -115,7 +115,7 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
   // A second run the same day (a click, or the alarm after an early run) must not wipe a paper already written:
   // it saves only once its own front page is written.
   const kept = (await deps.store.getEdition(day))?.front?.status === 'done';
-  const save = () => (kept && edition.front.status !== 'done' ? null : deps.store.putEdition(edition));
+  const save = async () => { if (!kept || edition.front.status === 'done') await deps.store.putEdition(edition); };
 
   // 1. Harvest. One feed failing never stops the others.
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
