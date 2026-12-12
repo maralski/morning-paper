@@ -19,9 +19,10 @@ Each edition makes two calls to `subq-savant-1.4`, in parallel. Here is the edit
 | **Front page** | Today's 2,883 posts plus the full text of 582 linked articles | 814,030 | 27,221 | 320 s |
 | **Trends desk** | The whole archive: 92 days, 13,027 posts and 989 articles, nothing dropped | 2,517,849 | 27,525 | 416 s |
 
+**This edition took 11 minutes to generate and cost about $0.36 at SubQ's list prices.** The 11 minutes cover fetching the 92 feeds and their linked articles, then both Savant calls running side by side.
+
 - The **front page** call wrote 102 stories across the front page and the topic pages. It also lists where today's sources tell the same story differently: a different number, cause or verdict.
 - The **trends desk** call read 63% of Savant's window in one request. In this edition it found 6 rising trends, 4 going quiet, 5 new today and 4 authors whose posting changed. The trend lines under each one are measured across the whole archive.
-- At list prices the whole edition cost about $0.36.
 - **Ask your archive** works the same way: your question goes to Savant together with the whole archive, and the answer links to the posts.
 
 Savant cites posts by id only, and the extension looks each id up in the archive. So every link in the paper is a real post from your feeds, and a citation that matches no post is dropped.
