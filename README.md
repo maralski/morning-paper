@@ -44,7 +44,7 @@ There is no Morning Paper server. Your archive, papers and API key stay in your 
 ## Requirements
 
 - Chrome 117 or later
-- A SubQ API key. Each paper is billed to your SubQ account.
+- A SubQ API key from [Subquadratic](https://subq.ai/). Sign up and create one in the [SubQ console](https://console.subq.ai/api-keys). Each paper is billed to your SubQ account.
 
 ## Install
 
@@ -57,7 +57,7 @@ There is no Morning Paper server. Your archive, papers and API key stay in your 
 ## Set up
 
 1. Click the Morning Paper icon to open the paper.
-2. Open **Settings**, paste your SubQ API key under **SubQ API key**, and click **Save key**.
+2. Create a key in the [SubQ console](https://console.subq.ai/api-keys) if you don't have one. Open **Settings**, paste the key under **SubQ API key**, and click **Save key**.
 3. Under **Feeds**, add RSS or Atom feeds or web pages, or switch on suggested feeds. X and LinkedIn start switched off; switching them on uses the sign-in you already have in Chrome.
 4. Under **Delivery**, choose the time the paper arrives each day.
 5. Click **Write today's paper**. Nothing runs until you do this the first time; after that a new paper arrives every day.
