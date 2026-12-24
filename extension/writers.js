@@ -6,10 +6,10 @@ import { callHarness, helperStatus } from './harness.js';
 // Budgets are in tokens at `charsPerToken`. Where `calibrated`, the ratio follows what each read really used. Codex
 // takes at most 1,048,576 characters in one prompt whatever the model's window, so its ratio stays fixed and its
 // window and budget here are that limit, and that limit less the instructions, at four characters a token. `tight`
-// writers see every post shortened before any day is left out.
+// writers see every post shortened before any day is left out. The first model listed is the one a writer starts on.
 export const WRITERS = {
   claude: { name: 'Claude', plan: 'Claude plan', tool: 'Claude Code', service: 'Anthropic', window: 1_000_000, input: 800_000, front: 600_000, charsPerToken: 2.3, calibrated: true, tight: true, harness: true,
-    models: [{ id: 'sonnet', name: 'Sonnet' }, { id: 'opus', name: 'Opus' }, { id: 'haiku', name: 'Haiku' }, { id: 'fable', name: 'Fable' }] },
+    models: [{ id: 'opus', name: 'Opus' }, { id: 'sonnet', name: 'Sonnet' }, { id: 'haiku', name: 'Haiku' }, { id: 'fable', name: 'Fable' }] },
   codex: { name: 'Codex', plan: 'ChatGPT plan', tool: 'Codex', service: 'OpenAI', window: 262_144, input: 250_000, front: 250_000, charsPerToken: 4.0, calibrated: false, tight: true, harness: true,
     models: [{ id: 'default', name: 'Default' }] },
   subq: { name: 'Savant', service: 'SubQ', window: 4_000_000, input: 3_600_000, front: 900_000, charsPerToken: 4.0, calibrated: true, models: [{ id: SAVANT, name: SAVANT }] },

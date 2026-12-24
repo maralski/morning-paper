@@ -50,7 +50,7 @@ In Chrome you can have Claude or Codex write the paper on the subscription you a
 | **Most it reads in one request** | About 800,000 tokens | About 1 million characters | About 3.6 million tokens |
 | **Browsers** | Chrome | Chrome | Chrome and Safari |
 
-You can pick the model in Settings. Claude starts on Sonnet and Codex on GPT-6.3-Astra, the closest match to Sonnet when we wrote the same day's paper with each of the nine models Codex offered: as accurate, with a front page that blind judges preferred, but slower and weaker on trends. Claude Opus 5.6 wrote the strongest paper in that test, on both the front page and trends, in about twice Sonnet's time.
+You can pick the model in Settings. Claude starts on Opus and Codex on GPT-6.3-Astra. We chose them by writing the same day's paper with Claude Opus 5.6, Claude Sonnet and the nine models Codex offered, and having two models judge the papers blind. Opus wrote the strongest paper, on both the front page and trends. Sonnet was about as accurate and wrote its front page in half the time. GPT-6.3-Astra was the closest Codex model to Sonnet: as accurate, with a front page the judges preferred, but slower and weaker on trends.
 
 The smaller windows matter for trends. When your archive doesn't fit, Claude and Codex first get a shorter version of each article and post, and then the oldest posts are left out. The front page says how many. In a test with 81 feeds and 5,459 posts going back months, Claude read them all; Codex reached back about two weeks. Savant's window is the one that holds three months of a large feed list whole.
 
