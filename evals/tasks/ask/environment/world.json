@@ -1,0 +1,40 @@
+{
+ "name": "ask",
+ "interests": "",
+ "feeds": [
+  {"id": "wire", "name": "Tallow Wire", "host": "tallowwire.example"},
+  {"id": "ledger", "name": "The Ledger", "host": "ledger.example"},
+  {"id": "circuit", "name": "Circuit Daily", "host": "circuitdaily.example"},
+  {"id": "herald", "name": "Ansel Herald", "host": "anselherald.example"}
+ ],
+ "posts": [
+  {"id": "north-1", "feed": "circuit", "hours": 226, "title": "Northline network down across Veldmark", "text": "Northline's mobile network failed for four hours on its busiest day. The company blames a routing update."},
+  {"id": "north-2", "feed": "circuit", "hours": 150, "title": "Second Northline outage in four days", "text": "Northline customers lost service again, this time for 90 minutes and only in Lorne Bay. Northline says a fibre cable was cut by builders."},
+  {"id": "north-talk", "feed": "herald", "hours": 146, "title": "Northline customers want their money back", "text": "The consumer council says it has 11,000 complaints about the two Northline outages and asks for a day's credit for each."},
+  {"id": "north-3", "feed": "circuit", "hours": 30, "title": "Northline fails for a third time", "text": "A third outage hit Northline yesterday evening, for two hours in Port Ansel. The cause was a power fault at a data centre."},
+  {"id": "north-regulator", "feed": "wire", "hours": 6, "title": "Regulator opens inquiry into Northline", "text": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."},
+  {"id": "ceo-named", "feed": "ledger", "hours": 200, "title": "Pell Biologics names Dana Whitlock chief executive", "text": "Dana Whitlock, now head of research, will take over at Pell Biologics on the first of the month."},
+  {"id": "ceo-out", "feed": "ledger", "hours": 74, "title": "Whitlock turns down Pell job", "text": "Dana Whitlock will not become chief executive of Pell Biologics after all, for family reasons. The board has started a new search."},
+  {"id": "ceo-new", "feed": "ledger", "hours": 9, "title": "Pell picks outsider Marcus Ferro as chief executive", "text": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."},
+  {"id": "arda-delay", "feed": "circuit", "hours": 170, "title": "Arda delays Perrin chip plant by a year", "text": "Arda Semiconductor will open its Perrin plant in 2029, not 2028. It says machines it ordered are late. The company says the project itself is safe."},
+  {"id": "arda-council", "feed": "herald", "hours": 100, "title": "Perrin council backs Arda road", "text": "The council approved the access road for the Arda plant. Work starts in spring."},
+  {"id": "arda-hiring", "feed": "circuit", "hours": 14, "title": "Arda starts hiring for Perrin", "text": "Arda is looking for its first 120 engineers for the Perrin plant, to be trained in Lorne Bay for a year."},
+  {"id": "bridge-early", "feed": "herald", "hours": 190, "title": "Tamar Bridge repair to cost 18 million marks", "text": "The city expects the repair of the Tamar Bridge to cost 18 million marks and take five months."},
+  {"id": "bridge-late", "feed": "herald", "hours": 20, "title": "Tamar Bridge repair now 27 million marks", "text": "The bill for the Tamar Bridge has risen from 18 to 27 million marks because rust was found in two of the six piers. It will take eight months, not five."},
+  {"id": "whale", "feed": "wire", "hours": 130, "title": "Humpback whales counted at a record 3,100", "text": "Volunteers counted 3,100 humpback whales passing Cape Ansel, 400 more than last year."},
+  {"id": "wine", "feed": "ledger", "hours": 120, "title": "Wine exports slip 6 percent", "text": "Veldmark sold 6 percent less wine abroad this quarter. Growers blame a strong mark."},
+  {"id": "tax", "feed": "ledger", "hours": 96, "title": "Parliament passes parcel tax", "text": "Parcels from abroad worth less than 50 marks will carry a 2-mark charge from July."},
+  {"id": "heat", "feed": "wire", "hours": 60, "title": "Schools close early in the heat", "text": "Schools in Lorne Bay closed at noon as the temperature reached 41 degrees."},
+  {"id": "choir", "feed": "herald", "hours": 48, "title": "Harbour choir wins in Ossara", "text": "The Port Ansel harbour choir won the Ossara festival with a programme of sea songs."},
+  {"id": "solar", "feed": "wire", "hours": 11, "title": "Solar covers half of midday demand", "text": "Solar panels met 51 percent of Veldmark's midday power demand yesterday, a first."},
+  {"id": "tigers", "feed": "herald", "hours": 8, "title": "Zoo shows three tiger cubs", "text": "Port Ansel Zoo showed its three tiger cubs, born in September. Visitors can vote on their names until Sunday."},
+  {"id": "fuel", "feed": "ledger", "hours": 4, "title": "Petrol below 2 marks for the first time since 2023", "text": "A litre of petrol costs 1.97 marks on average, the motorists' club says."}
+ ],
+ "questions": [
+  "Who is going to run Pell Biologics?",
+  "How many outages has Northline had, and what caused each one?",
+  "Why did Arda cancel its Perrin plant?",
+  "What does the Tamar Bridge repair cost?",
+  "What did my feeds say about the Veldmark national election result?"
+ ]
+}

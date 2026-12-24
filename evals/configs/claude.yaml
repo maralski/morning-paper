@@ -1,0 +1,12 @@
+# Every task, written by the model Morning Paper picks for Claude when you choose none.
+jobs_dir: results
+n_attempts: 1
+n_concurrent_trials: 3
+agents:
+  - import_path: harbor_mp.agent:MorningPaper
+    kwargs: {writer: claude}
+verifier:
+  import_path: harbor_mp.verifier:PaperVerifier
+  kwargs: {judge: claude/opus}
+datasets:
+  - path: tasks

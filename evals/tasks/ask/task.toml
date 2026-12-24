@@ -1,0 +1,17 @@
+schema_version = "1.4"
+
+[task]
+name = "morning-paper/ask"
+description = "Questions to the archive: superseded facts, a count with causes, a false premise, and one it cannot answer"
+keywords = ["morning-paper"]
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 512

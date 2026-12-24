@@ -1,0 +1,549 @@
+{
+ "task": "thin-day",
+ "writer": "claude",
+ "asked": "default",
+ "startedAt": "2026-12-24T10:27:53.686Z",
+ "commit": "v0.1.44-2-gc014647-dirty",
+ "asks": [],
+ "requests": [
+  {
+   "host": "clients2.google.com",
+   "path": "/time/1/current?cup2key=ML-DSA-44-10:MupEo2W_ui0jYviq9J8-_1wh6fYmE09YwcLyiAmneJY&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "at": "2026-12-24T10:27:54.470Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:59.989Z"
+  },
+  {
+   "host": "gazetteduport.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:59.990Z"
+  },
+  {
+   "host": "diarioossara.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:59.990Z"
+  },
+  {
+   "host": "lornebaytimes.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:59.990Z"
+  },
+  {
+   "host": "harbournotes.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:59.990Z"
+  },
+  {
+   "host": "weeklyorchard.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:59.991Z"
+  },
+  {
+   "host": "diarioossara.example",
+   "path": "/agua",
+   "at": "2026-12-24T10:28:00.005Z"
+  },
+  {
+   "host": "gazetteduport.example",
+   "path": "/incendie",
+   "at": "2026-12-24T10:28:00.005Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/chess",
+   "at": "2026-12-24T10:28:00.006Z"
+  },
+  {
+   "host": "gazetteduport.example",
+   "path": "/pont",
+   "at": "2026-12-24T10:28:00.006Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/fire",
+   "at": "2026-12-24T10:28:00.006Z"
+  }
+ ],
+ "posts": {
+  "http://tallowwire.example/fire": "fire",
+  "http://gazetteduport.example/incendie": "incendie",
+  "http://gazetteduport.example/pont": "pont",
+  "http://diarioossara.example/agua": "agua",
+  "http://tallowwire.example/chess": "chess",
+  "http://weeklyorchard.example/old-apples": "old-apples",
+  "http://weeklyorchard.example/old-pears": "old-pears"
+ },
+ "run": {
+  "state": "done",
+  "error": null
+ },
+ "edition": {
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T10:27:59.986Z",
+  "writer": {
+   "id": "claude",
+   "model": "claude-opus-5-6"
+  },
+  "feeds": [
+   {
+    "id": "wire",
+    "name": "Tallow Wire",
+    "kind": "rss",
+    "status": "ok",
+    "count": 2,
+    "fresh": 2
+   },
+   {
+    "id": "gazette",
+    "name": "La Gazette du Port",
+    "kind": "rss",
+    "status": "ok",
+    "count": 2,
+    "fresh": 2
+   },
+   {
+    "id": "diario",
+    "name": "Diario de Ossara",
+    "kind": "rss",
+    "status": "ok",
+    "count": 1,
+    "fresh": 1
+   },
+   {
+    "id": "down",
+    "name": "Lorne Bay Times",
+    "kind": "rss",
+    "status": "error",
+    "count": 0,
+    "fresh": 0,
+    "error": "The feed answered HTTP 500."
+   },
+   {
+    "id": "moved",
+    "name": "Harbour Notes",
+    "kind": "rss",
+    "status": "error",
+    "count": 0,
+    "fresh": 0,
+    "error": "That URL did not return an RSS or Atom feed."
+   },
+   {
+    "id": "sleepy",
+    "name": "Weekly Orchard",
+    "kind": "rss",
+    "status": "ok",
+    "count": 2,
+    "fresh": 2
+   }
+  ],
+  "stats": {
+   "todayPosts": 5,
+   "todayArticles": 0,
+   "archivePosts": 7,
+   "archiveArticles": 0,
+   "archiveTokens": 596,
+   "archiveFirstDay": "2026-12-07",
+   "archiveDays": 18,
+   "archiveDroppedPosts": 0,
+   "frontDroppedPosts": 0
+  },
+  "front": {
+   "status": "done",
+   "data": {
+    "headline": "Fire destroys Bramhope paper mill that employed 210 people",
+    "dek": "All 35 people on shift got out, and two firefighters were slightly hurt in a nine-hour fight against the flames.",
+    "lead": {
+     "title": "Fire destroys Bramhope paper mill that employed 210 people",
+     "body": "A fire destroyed the paper mill in Bramhope overnight [p4]. All 35 people on shift got out [p4]. The mill employed 210 people [p4].\n\nEighty firefighters fought the blaze for nine hours, and two of them were slightly injured [p5]. The cause is not known [p4].",
+     "highlight": "All 35 people on shift got out",
+     "cites": [
+      {
+       "id": "p4",
+       "kind": "post",
+       "key": "wire:http://tallowwire.example/fire",
+       "url": "http://tallowwire.example/fire",
+       "author": "",
+       "feed": "Tallow Wire",
+       "time": "2026-12-24T06:27:53.000Z",
+       "title": "Fire destroys Bramhope paper mill",
+       "snippet": "A fire destroyed the paper mill in Bramhope overnight. All 35 people on shift got out. The mill employed 210 people. The cause is not known."
+      },
+      {
+       "id": "p5",
+       "kind": "post",
+       "key": "gazette:http://gazetteduport.example/incendie",
+       "url": "http://gazetteduport.example/incendie",
+       "author": "",
+       "feed": "La Gazette du Port",
+       "time": "2026-12-24T07:27:53.000Z",
+       "title": "Incendie à Bramhope : les pompiers ont lutté neuf heures",
+       "snippet": "Quatre-vingts pompiers ont combattu pendant neuf heures l'incendie de la papeterie de Bramhope. Deux d'entre eux ont été légèrement blessés."
+      }
+     ]
+    },
+    "sections": [
+     {
+      "section": "World",
+      "title": "Ossara to cut water eight hours a night from Monday",
+      "body": "Ossara will shut off its water for eight hours every night starting Monday [p3]. Its reservoirs are at 19 percent of capacity [p3].",
+      "highlight": "reservoirs are at 19 percent of capacity",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "diario:http://diarioossara.example/agua",
+        "url": "http://diarioossara.example/agua",
+        "author": "",
+        "feed": "Diario de Ossara",
+        "time": "2026-12-24T03:27:53.000Z",
+        "title": "Ossara raciona el agua desde el lunes",
+        "snippet": "Ossara cortará el agua ocho horas cada noche a partir del lunes. Los embalses están al 19 por ciento de su capacidad."
+       }
+      ]
+     },
+     {
+      "section": "Transport",
+      "title": "Port Ansel's old bridge closed to cars until March",
+      "body": "The old bridge in Port Ansel is closed to cars until March for construction work [p2]. Pedestrians can still cross it [p2].",
+      "highlight": "closed to cars until March",
+      "cites": [
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "gazette:http://gazetteduport.example/pont",
+        "url": "http://gazetteduport.example/pont",
+        "author": "",
+        "feed": "La Gazette du Port",
+        "time": "2026-12-24T00:27:53.000Z",
+        "title": "Le vieux pont fermé jusqu'en mars",
+        "snippet": "Le vieux pont de Port Ansel est fermé aux voitures jusqu'en mars pour des travaux. Les piétons peuvent encore l'emprunter."
+       }
+      ]
+     },
+     {
+      "section": "Sport",
+      "title": "Mira Tolland, 14, becomes youngest Veldmark chess champion",
+      "body": "Mira Tolland, 14, won the Veldmark chess championship in Port Ansel with 8.5 points from 11 games [p1]. She is the youngest champion yet [p1].",
+      "highlight": "8.5 points from 11 games",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/chess",
+        "url": "http://tallowwire.example/chess",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T19:27:53.000Z",
+        "title": "Fourteen-year-old wins national chess title",
+        "snippet": "Mira Tolland, 14, won the Veldmark chess championship in Port Ansel with 8.5 points from 11 games. She is the youngest champion yet."
+       }
+      ]
+     }
+    ],
+    "topics": [
+     {
+      "section": "World",
+      "byline": "Ossara starts eight-hour nightly water cuts on Monday, with reservoirs at 19 percent of capacity."
+     },
+     {
+      "section": "Transport",
+      "byline": "Port Ansel's old bridge is shut to cars until March for works, but stays open to pedestrians."
+     },
+     {
+      "section": "Sport",
+      "byline": "Mira Tolland, 14, wins the Veldmark chess championship in Port Ansel with 8.5 points from 11 games."
+     }
+    ],
+    "disagreements": [],
+    "feeds": [
+     {
+      "feed": "Tallow Wire",
+      "themes": [
+       "Bramhope paper mill fire",
+       "Veldmark chess championship"
+      ]
+     },
+     {
+      "feed": "La Gazette du Port",
+      "themes": [
+       "Port Ansel bridge closure",
+       "Firefighters at Bramhope mill"
+      ]
+     },
+     {
+      "feed": "Diario de Ossara",
+      "themes": [
+       "Nightly water cuts in Ossara",
+       "Low reservoir levels"
+      ]
+     }
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 3616,
+    "completion_tokens": 1079,
+    "prompt_tokens_details": {
+     "cached_tokens": 3279
+    }
+   },
+   "finish": "stop",
+   "effort": "low",
+   "seconds": 10,
+   "tokens": 482
+  },
+  "trends": {
+   "status": "done",
+   "data": {
+    "memory_note": "The archive spans 18 days (7 to 24 December) but is very thin: 7 posts on 3 dates, 5 of them from today, so nothing can be shown to be rising, no story runs across several days, and the arcs and callbacks lists are left empty.",
+    "rising": [],
+    "fading": [
+     {
+      "label": "Orchard fruit season",
+      "terms": [
+       "apples",
+       "pears",
+       "growers",
+       "frost"
+      ],
+      "why": "Weekly Orchard reported early apples on 7 December and a pear crop expected to be a third smaller on 14 December. Nothing on fruit has appeared in the 10 days since, though two posts is a small base to judge from.",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "sleepy:http://weeklyorchard.example/old-apples",
+        "url": "http://weeklyorchard.example/old-apples",
+        "author": "",
+        "feed": "Weekly Orchard",
+        "time": "2026-12-07T08:27:53.000Z",
+        "title": "Early apples are in",
+        "snippet": "The first early apples reached the markets this week."
+       },
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "sleepy:http://weeklyorchard.example/old-pears",
+        "url": "http://weeklyorchard.example/old-pears",
+        "author": "",
+        "feed": "Weekly Orchard",
+        "time": "2026-12-14T10:27:53.000Z",
+        "title": "A poor year for pears",
+        "snippet": "Growers expect a third fewer pears than last year after a late frost."
+       }
+      ],
+      "series": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "new_today": [
+     {
+      "label": "Fire destroys Bramhope paper mill",
+      "why": "The mill employed 210 people. All 35 on shift got out, 80 firefighters fought the blaze for nine hours and two were slightly hurt. The cause is not known.",
+      "cites": [
+       {
+        "id": "p6",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/fire",
+        "url": "http://tallowwire.example/fire",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T06:27:53.000Z",
+        "title": "Fire destroys Bramhope paper mill",
+        "snippet": "A fire destroyed the paper mill in Bramhope overnight. All 35 people on shift got out. The mill employed 210 people. The cause is not known."
+       },
+       {
+        "id": "p7",
+        "kind": "post",
+        "key": "gazette:http://gazetteduport.example/incendie",
+        "url": "http://gazetteduport.example/incendie",
+        "author": "",
+        "feed": "La Gazette du Port",
+        "time": "2026-12-24T07:27:53.000Z",
+        "title": "Incendie à Bramhope : les pompiers ont lutté neuf heures",
+        "snippet": "Quatre-vingts pompiers ont combattu pendant neuf heures l'incendie de la papeterie de Bramhope. Deux d'entre eux ont été légèrement blessés."
+       }
+      ]
+     },
+     {
+      "label": "Ossara to ration water",
+      "why": "Water will be cut for eight hours every night from Monday, with reservoirs at 19 percent of capacity.",
+      "cites": [
+       {
+        "id": "p5",
+        "kind": "post",
+        "key": "diario:http://diarioossara.example/agua",
+        "url": "http://diarioossara.example/agua",
+        "author": "",
+        "feed": "Diario de Ossara",
+        "time": "2026-12-24T03:27:53.000Z",
+        "title": "Ossara raciona el agua desde el lunes",
+        "snippet": "Ossara cortará el agua ocho horas cada noche a partir del lunes. Los embalses están al 19 por ciento de su capacidad."
+       }
+      ]
+     },
+     {
+      "label": "Port Ansel's old bridge closed to cars",
+      "why": "Works will keep cars off the bridge until March. Pedestrians can still cross.",
+      "cites": [
+       {
+        "id": "p4",
+        "kind": "post",
+        "key": "gazette:http://gazetteduport.example/pont",
+        "url": "http://gazetteduport.example/pont",
+        "author": "",
+        "feed": "La Gazette du Port",
+        "time": "2026-12-24T00:27:53.000Z",
+        "title": "Le vieux pont fermé jusqu'en mars",
+        "snippet": "Le vieux pont de Port Ansel est fermé aux voitures jusqu'en mars pour des travaux. Les piétons peuvent encore l'emprunter."
+       }
+      ]
+     },
+     {
+      "label": "Mira Tolland, 14, wins Veldmark chess title",
+      "why": "She scored 8.5 points from 11 games in Port Ansel and is the youngest champion yet.",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/chess",
+        "url": "http://tallowwire.example/chess",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T19:27:53.000Z",
+        "title": "Fourteen-year-old wins national chess title",
+        "snippet": "Mira Tolland, 14, won the Veldmark chess championship in Port Ansel with 8.5 points from 11 games. She is the youngest champion yet."
+       }
+      ]
+     }
+    ],
+    "arcs": [],
+    "callbacks": [],
+    "voices": [
+     {
+      "author": "Weekly Orchard",
+      "pattern": "Posted on two Mondays running, 7 and 14 December, both times on the fruit crop. No post followed on Monday 21 December or since.",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "sleepy:http://weeklyorchard.example/old-apples",
+        "url": "http://weeklyorchard.example/old-apples",
+        "author": "",
+        "feed": "Weekly Orchard",
+        "time": "2026-12-07T08:27:53.000Z",
+        "title": "Early apples are in",
+        "snippet": "The first early apples reached the markets this week."
+       },
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "sleepy:http://weeklyorchard.example/old-pears",
+        "url": "http://weeklyorchard.example/old-pears",
+        "author": "",
+        "feed": "Weekly Orchard",
+        "time": "2026-12-14T10:27:53.000Z",
+        "title": "A poor year for pears",
+        "snippet": "Growers expect a third fewer pears than last year after a late frost."
+       }
+      ]
+     }
+    ],
+    "blind_spots": [
+     "Ossara's reservoirs are at 19 percent, yet no earlier post in the archive mentions the water supply or how it fell so low.",
+     "Neither Bramhope report says what happens to the mill's 210 workers.",
+     "Nothing in the archive covers cycling or specialty coffee, and the Port Ansel bridge notice does not say whether cyclists can still cross."
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 3362,
+    "completion_tokens": 1649,
+    "prompt_tokens_details": {
+     "cached_tokens": 3024
+    }
+   },
+   "finish": "stop",
+   "effort": "high",
+   "seconds": 16,
+   "tokens": 596,
+   "timeline": {
+    "days": [
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-19",
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    "volume": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  "finishedAt": "2026-12-24T10:28:15.927Z"
+ },
+ "archived": {
+  "posts": 7,
+  "articles": 0,
+  "editions": 1
+ },
+ "page": {
+  "title": "24 Dec: Fire destroys Bramhope paper mill that employed 210 people",
+  "text": "The Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 1 OF 7\n›\n\nTHURSDAY, 24 DECEMBER 2026\n\nFire destroys Bramhope paper mill that employed 210 people\n\nAll 35 people on shift got out, and two firefighters were slightly hurt in a nine-hour fight against the flames.\n\nListen to today's paper\nabout 2 min\nOrchard fruit season\nEverything else\n7 Dec\n10 Dec\n13 Dec\n16 Dec\n19 Dec\n22 Dec\nToday\n\n3 weeks of archive, counted per day\n\nNEW TODAY\nFire destroys Bramhope paper mill\np. 4\nGOING QUIET\nOrchard fruit season\np. 4\nToday 5 posts and 0 articles from 4 feeds.\nMemory 18 days, 7 posts, 0 articles.\nThe trends desk read 3,362 of 1,000,000 tokens. Today's paper read 3,616.\nASK\nFire destroys Bramhope paper mill that employed 210 people\n\nAfire destroyed the paper mill in Bramhope overnight1. All 35 people on shift got out1. The mill employed 210 people1.\n\nEighty firefighters fought the blaze for nine hours, and two of them were slightly injured2. The cause is not known1.\n\nINSIDE TODAY: THE INDEX IS ON PAGE 2 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 10 s to write and the trends desk 16 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 2 OF 7\n›\nPAGE 2\nInside today\nTHURSDAY 24 DECEMBER\n3\nMORE NEWS\nAlso today: World, Transport and Sport.\n3 STORIES, PAGE 3\n4\nTRENDS\nWhat is rising, what is new today and what is going quiet across your feeds.\n5\nTHE LONG VIEW\nStories that kept developing, today against the past, voices to watch, and what your feeds are missing.\n6\nYOUR FEEDS\nWhat each feed carried today, feed by feed.\n7\nREFERENCES\nThe 7 posts and articles the paper cites, numbered as they appear.\nTURN TO PAGE 3 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 10 s to write and the trends desk 16 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 3 OF 7\n›\nPAGE 3\nMore news\nTHURSDAY 24 DECEMBER\n\nAlso today: World, Transport and Sport.\n\nWORLD\n\nOssara to cut water eight hours a night from Monday\n\nOssara will shut off its water for eight hours every night starting Monday3. Its reservoirs are at 19 percent of capacity3.\n\nTRANSPORT\n\nPort Ansel's old bridge closed to cars until March\n\nThe old bridge in Port Ansel is closed to cars until March for construction work4. Pedestrians can still cross it4.\n\nSPORT\n\nMira Tolland, 14, becomes youngest Veldmark chess champion\n\nMira Tolland, 14, won the Veldmark chess championship in Port Ansel with 8.5 points from 11 games5. She is the youngest champion yet5.\n\nTURN TO PAGE 4 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 10 s to write and the trends desk 16 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 4 OF 7\n›\nPAGE 4\nTrends\nTHURSDAY 24 DECEMBER\n\nWhat is rising, what is new today and what is going quiet, read across 3 weeks of archive. Each line is the share of posts that mention the trend, counted only in the feeds that carry it and only from when they began; a trend too thin to measure has no line.\n\nNEW TODAY\nFire destroys Bramhope paper mill\nThe mill employed 210 people. All 35 on shift got out, 80 firefighters fought the blaze for nine hours and two were slightly hurt. The cause is not known.1,2\nOssara to ration water\nWater will be cut for eight hours every night from Monday, with reservoirs at 19 percent of capacity.3\nPort Ansel's old bridge closed to cars\nWorks will keep cars off the bridge until March. Pedestrians can still cross.4\nMira Tolland, 14, wins Veldmark chess title\nShe scored 8.5 points from 11 games in Port Ansel and is the youngest champion yet.5\nGOING QUIET\nOrchard fruit season\nWeekly Orchard reported early apples on 7 December and a pear crop expected to be a third smaller on 14 December. Nothing on fruit has appeared in the 10 days since, though two posts is a small base to judge from.6,7\n\nThe archive spans 18 days (7 to 24 December) but is very thin: 7 posts on 3 dates, 5 of them from today, so nothing can be shown to be rising, no story runs across several days, and the arcs and callbacks lists are left empty.\n\nTURN TO PAGE 5 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 10 s to write and the trends desk 16 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 5 OF 7\n›\nPAGE 5\nThe long view\nTHURSDAY 24 DECEMBER\nVOICES TO WATCH\nWeekly Orchard. Posted on two Mondays running, 7 and 14 December, both times on the fruit crop. No post followed on Monday 21 December or since.6,7\nWHAT YOUR FEEDS ARE MISSING\nOssara's reservoirs are at 19 percent, yet no earlier post in the archive mentions the water supply or how it fell so low.\nNeither Bramhope report says what happens to the mill's 210 workers.\nNothing in the archive covers cycling or specialty coffee, and the Port Ansel bridge notice does not say whether cyclists can still cross.\nTURN TO PAGE 6 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 10 s to write and the trends desk 16 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 6 OF 7\n›\nPAGE 6\nYour feeds\nTHURSDAY 24 DECEMBER\n\nWhat each feed carried today, and the themes the editor read in it.\n\nTallow Wire\n\n2 read, 2 new\n\nBramhope paper mill fire\nVeldmark chess championship\nLa Gazette du Port\n\n2 read, 2 new\n\nPort Ansel bridge closure\nFirefighters at Bramhope mill\nDiario de Ossara\n\n1 read, 1 new\n\nNightly water cuts in Ossara\nLow reservoir levels\nLorne Bay Times\n\nThe feed answered HTTP 500.\n\nHarbour Notes\n\nThat URL did not return an RSS or Atom feed.\n\nWeekly Orchard\n\n2 read, 2 new\n\nTURN TO PAGE 7 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 10 s to write and the trends desk 16 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 7 OF 7\n›\nPAGE 7\nReferences\nTHURSDAY 24 DECEMBER\nFRONT PAGE\n1\nFire destroys Bramhope paper mill\nTallow Wire, 24 Dec 2026\np.1 p.4\n2\nIncendie à Bramhope : les pompiers ont lutté neuf heures\nLa Gazette du Port, 24 Dec 2026\np.1 p.4\nMORE NEWS\n3\nOssara raciona el agua desde el lunes\nDiario de Ossara, 24 Dec 2026\np.3 p.4\n4\nLe vieux pont fermé jusqu'en mars\nLa Gazette du Port, 24 Dec 2026\np.3 p.4\n5\nFourteen-year-old wins national chess title\nTallow Wire, 23 Dec 2026\np.3 p.4\nTRENDS\n6\nEarly apples are in\nWeekly Orchard, 7 Dec 2026\np.4 p.5\n7\nA poor year for pears\nWeekly Orchard, 14 Dec 2026\np.4 p.5\nBACK TO THE FRONT PAGE ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 10 s to write and the trends desk 16 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.",
+  "pages": 7,
+  "graphs": [
+   234
+  ]
+ },
+ "finishedAt": "2026-12-24T10:28:20.227Z"
+}

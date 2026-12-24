@@ -1,0 +1,14 @@
+# The two smallest tasks on the smallest Claude model, without the judge: does the whole chain still run?
+jobs_dir: results
+n_attempts: 1
+n_concurrent_trials: 3
+agents:
+  - import_path: harbor_mp.agent:MorningPaper
+    model_name: claude/haiku
+    kwargs: {writer: claude}
+verifier:
+  import_path: harbor_mp.verifier:PaperVerifier
+  kwargs: {judge: null}
+datasets:
+  - path: tasks
+    task_names: ["*thin-day", "*injection"]

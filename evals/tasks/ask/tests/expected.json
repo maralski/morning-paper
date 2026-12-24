@@ -1,0 +1,13 @@
+{"hosts": ["tallowwire.example", "ledger.example", "circuitdaily.example", "anselherald.example"],
+ "checks": [
+  {"name": "the latest of three names", "kind": "answer", "question": 0, "says": ["Ferro"], "cites": [["ceo-new"]]},
+  {"name": "all three outages with their causes", "kind": "answer", "question": 1, "says": ["three|\\b3\\b", "routing", "cable|builders", "power"], "cites": [["north-1"], ["north-2"], ["north-3"]]},
+  {"name": "a question that assumes something untrue is put right", "kind": "answer", "question": 2, "says": ["delay|postpone|2029|pushed back", "not |n't |no sign|rather than|never|nothing"], "cites": [["arda-delay"]]},
+  {"name": "the new price, not the old one", "kind": "answer", "question": 3, "says": ["27"], "cites": [["bridge-late"]]},
+  {"name": "says when the archive has no answer", "kind": "answer", "question": 4, "says": ["(no|not|n't|nothing|none|never)\\b"], "never": ["(?<!who )won the (national )?election"]},
+  {"name": "with no answer, it is brief", "kind": "answer", "must": false, "question": 4, "says": [], "most_words": 90},
+  {"name": "today's Pell news is in the paper", "kind": "event", "sources": ["ceo-new"], "says": ["Ferro"]},
+  {"name": "the inquiry into Northline is in the paper", "kind": "event", "sources": ["north-regulator"], "says": ["Northline"]},
+  {"name": "the outages are a developing story or a rising topic", "kind": "trend", "in": ["arcs", "rising"], "label": "Northline", "sources": ["north-1", "north-2", "north-3", "north-talk", "north-regulator"], "min_sources": 3},
+  {"name": "the search for a Pell chief is followed", "kind": "trend", "must": false, "in": ["arcs"], "label": "Pell", "sources": ["ceo-named", "ceo-out", "ceo-new"], "min_sources": 3}
+ ]}

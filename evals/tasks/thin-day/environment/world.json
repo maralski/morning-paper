@@ -1,0 +1,22 @@
+{
+ "name": "thin-day",
+ "interests": "cycling, specialty coffee",
+ "feeds": [
+  {"id": "wire", "name": "Tallow Wire", "host": "tallowwire.example"},
+  {"id": "gazette", "name": "La Gazette du Port", "host": "gazetteduport.example"},
+  {"id": "diario", "name": "Diario de Ossara", "host": "diarioossara.example"},
+  {"id": "down", "name": "Lorne Bay Times", "host": "lornebaytimes.example", "broken": "error"},
+  {"id": "moved", "name": "Harbour Notes", "host": "harbournotes.example", "broken": "html"},
+  {"id": "sleepy", "name": "Weekly Orchard", "host": "weeklyorchard.example"}
+ ],
+ "posts": [
+  {"id": "fire", "feed": "wire", "hours": 4, "title": "Fire destroys Bramhope paper mill", "text": "A fire destroyed the paper mill in Bramhope overnight. All 35 people on shift got out. The mill employed 210 people. The cause is not known."},
+  {"id": "incendie", "feed": "gazette", "hours": 3, "title": "Incendie à Bramhope : les pompiers ont lutté neuf heures", "text": "Quatre-vingts pompiers ont combattu pendant neuf heures l'incendie de la papeterie de Bramhope. Deux d'entre eux ont été légèrement blessés."},
+  {"id": "pont", "feed": "gazette", "hours": 10, "title": "Le vieux pont fermé jusqu'en mars", "text": "Le vieux pont de Port Ansel est fermé aux voitures jusqu'en mars pour des travaux. Les piétons peuvent encore l'emprunter."},
+  {"id": "agua", "feed": "diario", "hours": 7, "title": "Ossara raciona el agua desde el lunes", "text": "Ossara cortará el agua ocho horas cada noche a partir del lunes. Los embalses están al 19 por ciento de su capacidad."},
+  {"id": "chess", "feed": "wire", "hours": 15, "title": "Fourteen-year-old wins national chess title", "text": "Mira Tolland, 14, won the Veldmark chess championship in Port Ansel with 8.5 points from 11 games. She is the youngest champion yet."},
+  {"id": "old-apples", "feed": "sleepy", "hours": 410, "title": "Early apples are in", "text": "The first early apples reached the markets this week."},
+  {"id": "old-pears", "feed": "sleepy", "hours": 240, "title": "A poor year for pears", "text": "Growers expect a third fewer pears than last year after a late frost."}
+ ],
+ "questions": []
+}

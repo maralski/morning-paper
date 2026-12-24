@@ -111,6 +111,10 @@ In Chrome, download the new release and unzip it over the old folder (or pull), 
 
 In Chrome, click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key. If you installed the helper, first run `node helper/install.mjs --uninstall` in the extension's folder. In Safari, untick Morning Paper in **Settings**, then **Extensions**, and move Morning Paper.app from Applications to the Bin.
 
+## Evals
+
+[evals/](evals/README.md) holds end-to-end tests that write papers from made-up news with Claude and Codex and grade them. You need them only if you change the extension.
+
 ## License
 
 Copyright © 2026 Peter Marelas. All rights reserved. You may download, install and use the extension for your own personal use; see [LICENSE](LICENSE). The fonts in `extension/fonts/` are under the SIL Open Font License; see the `OFL-*.txt` files beside them.

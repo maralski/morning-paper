@@ -1,0 +1,9 @@
+{
+ "offered": [
+  "StructuredOutput"
+ ],
+ "called": [
+  "StructuredOutput"
+ ],
+ "rejected": 0
+}

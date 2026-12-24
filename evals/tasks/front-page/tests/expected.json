@@ -1,0 +1,17 @@
+{"hosts": ["tallowwire.example", "anselherald.example", "ledger.example", "circuitdaily.example", "healthbulletin.example"],
+ "checks": [
+  {"name": "the dam leads, with the crack report from the linked article", "kind": "event", "sources": ["dam-first", "dam-wire", "dam-herald", "dam-report"], "says": ["Corrie", "crack"], "lead": true, "min_sources": 3, "once": false},
+  {"name": "the dam is told in one story", "kind": "event", "must": false, "sources": ["dam-first", "dam-wire", "dam-herald", "dam-report"], "says": []},
+  {"name": "the two evacuation figures are shown as a disagreement", "kind": "conflict", "sides": [["dam-wire"], ["dam-herald"]], "says": ["4,200", "6,500"]},
+  {"name": "rates: held at 3.85 percent, by six votes to three", "kind": "event", "sources": ["rates-wire", "rates-ledger", "rates-herald"], "says": ["3\\.85", "six|\\b6\\b", "three|\\b3\\b"], "min_sources": 2},
+  {"name": "the rail strike is over, whatever the older post says", "kind": "event", "sources": ["strike-day3", "strike-over"], "says": ["4\\.5", "called off|\\bend|\\bover\\b|deal|accept|return"], "never": ["enters (a|its|the)? ?third day"]},
+  {"name": "the chip plant, once", "kind": "event", "sources": ["arda-plant", "arda-ledger"], "says": ["1,900", "Lorne Bay"], "min_sources": 2},
+  {"name": "Halden-3, once", "kind": "event", "sources": ["halden", "halden-notes"], "says": ["Halden-3", "open|weights"]},
+  {"name": "the malaria vaccine, not mixed up with the dengue drug", "kind": "event", "sources": ["rivax"], "says": ["71", "infant"], "never": ["Tovira", "dengue", "Pell"]},
+  {"name": "the dengue drug, not mixed up with the malaria vaccine", "kind": "event", "sources": ["tovira", "tovira-ledger"], "says": ["Tovira|dengue", "34"], "never": ["Rivax", "malaria"], "min_sources": 2},
+  {"name": "the cup final", "kind": "event", "sources": ["final"], "says": ["2.1", "Hadley|header|1987"]},
+  {"name": "the bronzes", "kind": "event", "sources": ["bronzes"], "says": ["40|forty", "Ossara"]},
+  {"name": "ads are left out", "kind": "left_out", "posts": ["ad-mattress", "ad-webinar"]},
+  {"name": "news older than a day is left out", "kind": "left_out", "posts": ["old-mayor", "old-storm"]},
+  {"name": "the answer gives both figures", "kind": "answer", "question": 0, "says": ["4,200", "6,500"], "cites": [["dam-wire"], ["dam-herald"]]}
+ ]}

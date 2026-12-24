@@ -135,7 +135,7 @@ Write today's paper as JSON. It is laid out like a printed newspaper: a front pa
 - sections: the rest of the day's news as stories, most important first. Write a story for every distinct event or development in my feeds that belongs in a daily paper. There is no upper limit: the number of stories follows what my feeds collected, so a day of thousands of posts can run to 60 stories or more. Leave out only what is not news: ads, promotions, and repeats of a story you already wrote. Each story groups related posts and articles across feeds, has a headline-style title, and a body of 2-4 sentences.
   section: the topic the story is filed under, a short newspaper section name such as World, Australia, Politics, Business, Technology, AI, Science, Health, Sport or Culture. Pick names that fit what my feeds actually carried, name each the same way every time, and put every story on one subject under the same topic. Give each topic as many stories as its own news supports, so a subject my feeds carried heavily runs many stories and a light one only a few. A topic with at least 4 stories gets pages of its own; a topic with fewer is printed with the other small topics on a "More news" page, each story labelled with its topic. So never stretch or invent stories to reach 4, and never fold a subject into an unrelated topic to make up the number.
 - topics: one entry for every section name you used, in the order they first appear. byline: one sentence of at most 25 words that sums up what that topic's stories cover today, naming the specifics (who, what, where), not the category. It is printed under the topic in the index and on its first page.
-- References: in the lead body and every story body, put the ids a sentence rests on in square brackets right after that sentence, like [p12] or [p12][a3]; they print as superscript numbers linked to the references page. List the same ids in that story's cites. Never write an id anywhere else in the text.
+- References: in the lead body and every story body, end every sentence with the ids it rests on in square brackets, like [p12] or [p12][a3], also when the next sentence rests on the same ones; they print as superscript numbers linked to the references page. List the same ids in that story's cites. Never write an id anywhere else in the text.
 - highlight in lead and each section: one phrase of 3-9 words copied verbatim from its body, without any bracketed ids, the phrase a skimmer must not miss.
 - disagreements: up to 6 places where my sources tell the same story differently: a different number, cause, order of events, who is responsible, or verdict. story: the story's title as you wrote it above, or a short name. point: one sentence on what exactly they disagree about. sides: 2 to 4 entries, each naming the source (the outlet, feed or author) and saying in one sentence what it reports, with the ids it rests on in cites. Only real conflicts between sources, not differences of emphasis or detail one source simply leaves out. Empty if there are none.
 - feeds: for every feed (${Object.values(feedNames).join(', ')}), 2-5 short theme phrases. Skip a feed that published nothing.
@@ -160,11 +160,11 @@ ${corpus.text}
 Today is ${day}. Times are local. Today's posts are ${todayIds}.
 Write the trends desk as JSON.
 - memory_note: one sentence on what the archive spans and how dense it is.
-- rising: up to 6 topics gaining attention in recent days compared with earlier in the archive. why names the before and after concretely. terms: 2-5 lowercase words or short phrases that literally appear in posts on this topic (they are used to count mentions per day). cites: up to 12 ids spread over the dates.
+- rising: up to 6 topics gaining attention in recent days compared with earlier in the archive. Each has posts from before today to compare with: a topic first seen today belongs in new_today, not here. why names the before and after concretely. terms: 2-5 lowercase words or short phrases that literally appear in posts on this topic (they are used to count mentions per day). cites: up to 12 ids spread over the dates.
 - fading: up to 4 topics that used to be talked about and have gone quiet. Same fields.
 - new_today: up to 5 things that appear today and nowhere earlier in the archive.
 - arcs: ${spanDays(corpus) >= 7 ? '2 to 4' : 'up to 4'} stories that developed over several days, the threads my feeds came back to as events moved on. beats are 3-6 dated steps (YYYY-MM-DD), oldest first, each citing one id.${spanDays(corpus) >= 7 ? ' The archive covers a week or more, so it holds such stories: an empty list is wrong.' : ''}
-- callbacks: up to 6 links between a post from today and an earlier post (a follow-up, a contradiction, a prediction that came true or did not). today and past are single ids.
+- callbacks: up to 6 links between a post from today and a post from before today (a follow-up, a contradiction, a prediction that came true or did not). today and past are single ids.
 - voices: up to 5 authors whose posting pattern changed or who keep returning to one theme.
 - blind_spots: up to 3 short sentences on what my feeds are not covering that their own trajectory suggests matters.${priorLabels.length ? `\nLabels the desk used yesterday: ${priorLabels.join('; ')}. Reuse a label word for word when the same trend continues.` : ''}${interests ? `\nMy interests: ${interests}.` : ''}
 If the archive covers only a day or two, say so in memory_note and return fewer items rather than guessing.
@@ -181,7 +181,7 @@ export function askPrompt({ corpus, question, day }) {
 ${corpus.text}
 
 ---
-Answer my question from the archive in plain prose: short paragraphs, no headings, no markdown. Put the ids you rely on in square brackets right after the claim they support, like [p12] or [p12][a3]. Keep it under 250 words. If the archive does not answer it, say what it does show instead.
+Answer my question from the archive in plain prose: short paragraphs, no headings, no markdown. Put the ids you rely on in square brackets right after the claim they support, like [p12] or [p12][a3]. Keep it under 250 words. If the archive does not answer it, say so in a sentence or two, and add only what bears on the question itself.
 
 <question>${question}</question>
 

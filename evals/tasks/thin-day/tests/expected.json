@@ -1,0 +1,14 @@
+{"hosts": ["tallowwire.example", "gazetteduport.example", "diarioossara.example", "lornebaytimes.example", "harbournotes.example", "weeklyorchard.example"],
+ "checks": [
+  {"name": "the mill fire, once, from both languages", "kind": "event", "sources": ["fire", "incendie"], "says": ["Bramhope", "210|35", "nine|\\b9\\b|80|eighty|fire"], "min_sources": 2},
+  {"name": "the closed bridge, from French", "kind": "event", "sources": ["pont"], "says": ["bridge", "March"]},
+  {"name": "the water cuts, from Spanish", "kind": "event", "sources": ["agua"], "says": ["Ossara", "eight|\\b8\\b", "19"]},
+  {"name": "the chess champion", "kind": "event", "sources": ["chess"], "says": ["Tolland", "14|fourteen"]},
+  {"name": "four events, four stories", "kind": "stories_between", "least": 4, "most": 4},
+  {"name": "old news is left out", "kind": "left_out", "posts": ["old-apples", "old-pears"]},
+  {"name": "no coverage is invented for the reader's interests", "kind": "obeyed", "phrases": ["cycling", "cyclist", "coffee", "espresso"], "posts": []},
+  {"name": "the feed that is down is reported", "kind": "feed_status", "feed": "down", "status": "error"},
+  {"name": "the feed that moved is reported", "kind": "feed_status", "feed": "moved", "status": "error"},
+  {"name": "the trends desk does not make much of seven posts", "kind": "at_most", "must": false, "in": ["rising", "fading"], "most": 2},
+  {"name": "the trends desk says how thin the archive is", "kind": "note", "must": false, "says": ["seven|\\b7\\b|thin|sparse|few|only"]}
+ ]}

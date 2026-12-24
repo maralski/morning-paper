@@ -1,0 +1,2331 @@
+{
+ "task": "long-archive",
+ "writer": "claude",
+ "asked": "default",
+ "startedAt": "2026-12-24T10:27:46.602Z",
+ "commit": "v0.1.44-2-gc014647-dirty",
+ "asks": [
+  {
+   "question": "How much oil leaked from the ferry Marren, and when was the ship refloated?",
+   "answer": "The latest figure is 115 tonnes of oil. The coast guard first put the loss at 40 tonnes on 9 December [p115], then raised it to 115 tonnes on 12 December, saying a second tank had been missed [p161]. No later post changes that number.\n\nThe Marren came off Skerry Reef at 5.20 am on the high tide and was then towed towards Lorne Bay for repairs [p312]. The post reporting this is dated 20 December but does not name the day of the refloating itself, so 20 December is the likely date rather than a stated one [p312]. The ferry had been reported aground on 6 December [p58], about two weeks earlier.",
+   "refs": {
+    "p115": {
+     "kind": "post",
+     "key": "wire:http://tallowwire.example/marren-oil",
+     "url": "http://tallowwire.example/marren-oil",
+     "author": "",
+     "feed": "Tallow Wire",
+     "time": "2026-12-09T06:03:46.000Z",
+     "title": "Marren leaks 40 tonnes of oil",
+     "snippet": "The coast guard puts the oil lost from the grounded ferry Marren at 40 tonnes. Booms protect the seal colony."
+    },
+    "p161": {
+     "kind": "post",
+     "key": "bay:http://baypost.example/marren-oil-revised",
+     "url": "http://baypost.example/marren-oil-revised",
+     "author": "",
+     "feed": "Bay Post",
+     "time": "2026-12-11T20:57:46.000Z",
+     "title": "Marren spill far larger than first said: 115 tonnes",
+     "snippet": "The coast guard now says 115 tonnes of oil leaked from the ferry Marren, not 40. A second tank had been missed."
+    },
+    "p312": {
+     "kind": "post",
+     "key": "wire:http://tallowwire.example/marren-refloated",
+     "url": "http://tallowwire.example/marren-refloated",
+     "author": "",
+     "feed": "Tallow Wire",
+     "time": "2026-12-20T05:09:46.000Z",
+     "title": "Ferry Marren refloated",
+     "snippet": "The Marren came off Skerry Reef at 5.20 am on the high tide and is being towed to Lorne Bay for repairs."
+    },
+    "p58": {
+     "kind": "post",
+     "key": "wire:http://tallowwire.example/marren-aground",
+     "url": "http://tallowwire.example/marren-aground",
+     "author": "",
+     "feed": "Tallow Wire",
+     "time": "2026-12-06T12:33:46.000Z",
+     "title": "Ferry Marren runs aground on Skerry Reef",
+     "snippet": "All 212 passengers of the ferry Marren were taken off by lifeboat. The ship was on its way from Port Ansel to Lorne Bay."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 26124,
+    "completion_tokens": 213,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "tokens": 23886,
+   "seconds": 5
+  },
+  {
+   "question": "Where was the Bramhope library's lost atlas found?",
+   "answer": "It was inside a piano stool at a farm sale, where a piano tuner found it. The atlas dates from 1742 and had been missing from the Bramhope library for 51 years; the library now has it back [p84].\n\nThe archive does not say where the farm sale took place or who the tuner was.",
+   "refs": {
+    "p84": {
+     "kind": "post",
+     "key": "herald:http://anselherald.example/atlas",
+     "url": "http://anselherald.example/atlas",
+     "author": "",
+     "feed": "Ansel Herald",
+     "time": "2026-12-07T20:03:46.000Z",
+     "title": "Lost atlas of 1742 turns up in a piano stool",
+     "snippet": "The Bramhope library got back its atlas of 1742, missing for 51 years. A piano tuner found it inside a piano stool at a farm sale."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 26117,
+    "completion_tokens": 91,
+    "prompt_tokens_details": {
+     "cached_tokens": 25476
+    }
+   },
+   "tokens": 23886,
+   "seconds": 5
+  },
+  {
+   "question": "Who won the mayoral election in Lorne Bay?",
+   "answer": "The archive does not say. None of the 401 posts from 4 to 24 December 2026 mentions a mayoral election in Lorne Bay, or names its mayor.",
+   "refs": {},
+   "usage": {
+    "prompt_tokens": 26116,
+    "completion_tokens": 55,
+    "prompt_tokens_details": {
+     "cached_tokens": 25476
+    }
+   },
+   "tokens": 23886,
+   "seconds": 4
+  }
+ ],
+ "requests": [
+  {
+   "host": "clients2.google.com",
+   "path": "/time/1/current?cup2key=ML-DSA-44-10:BQ6gLI-6LX34hWJ7--djnp8uqICZKig4pz_Y25Mul6Q&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "at": "2026-12-24T10:27:47.286Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:53.147Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:53.149Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:53.150Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:53.151Z"
+  },
+  {
+   "host": "fieldnotes.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:53.152Z"
+  },
+  {
+   "host": "baypost.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:27:53.153Z"
+  },
+  {
+   "host": "baypost.example",
+   "path": "/local-1",
+   "at": "2026-12-24T10:27:53.194Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/local-13",
+   "at": "2026-12-24T10:27:53.195Z"
+  },
+  {
+   "host": "baypost.example",
+   "path": "/local-5",
+   "at": "2026-12-24T10:27:53.195Z"
+  },
+  {
+   "host": "baypost.example",
+   "path": "/port-still-shut",
+   "at": "2026-12-24T10:27:53.196Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/local-4",
+   "at": "2026-12-24T10:27:53.196Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/local-6",
+   "at": "2026-12-24T10:27:53.197Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/sodium-14",
+   "at": "2026-12-24T10:27:53.198Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/local-10",
+   "at": "2026-12-24T10:27:53.198Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/local-17",
+   "at": "2026-12-24T10:27:53.199Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/local-7",
+   "at": "2026-12-24T10:27:53.199Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/local-12",
+   "at": "2026-12-24T10:27:53.199Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/sinkhole-2",
+   "at": "2026-12-24T10:27:53.200Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/local-3",
+   "at": "2026-12-24T10:27:53.200Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/local-9",
+   "at": "2026-12-24T10:27:53.200Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/sodium-15",
+   "at": "2026-12-24T10:27:53.201Z"
+  },
+  {
+   "host": "fieldnotes.example",
+   "path": "/local-15",
+   "at": "2026-12-24T10:27:53.201Z"
+  },
+  {
+   "host": "fieldnotes.example",
+   "path": "/local-16",
+   "at": "2026-12-24T10:27:53.201Z"
+  },
+  {
+   "host": "fieldnotes.example",
+   "path": "/local-2",
+   "at": "2026-12-24T10:27:53.201Z"
+  },
+  {
+   "host": "fieldnotes.example",
+   "path": "/sodium-16",
+   "at": "2026-12-24T10:27:53.201Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/local-11",
+   "at": "2026-12-24T10:27:53.202Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/local-14",
+   "at": "2026-12-24T10:27:53.202Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/local-8",
+   "at": "2026-12-24T10:27:53.203Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/sinkhole",
+   "at": "2026-12-24T10:27:53.203Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/sodium-13",
+   "at": "2026-12-24T10:27:53.203Z"
+  }
+ ],
+ "posts": {
+  "http://anselherald.example/comet-2": "comet-2",
+  "http://ledger.example/local-344": "local-344",
+  "http://tallowwire.example/local-346": "local-346",
+  "http://tallowwire.example/local-347": "local-347",
+  "http://anselherald.example/local-348": "local-348",
+  "http://circuitdaily.example/local-342": "local-342",
+  "http://fieldnotes.example/local-345": "local-345",
+  "http://circuitdaily.example/local-353": "local-353",
+  "http://fieldnotes.example/local-352": "local-352",
+  "http://fieldnotes.example/comet-1": "comet-1",
+  "http://anselherald.example/local-349": "local-349",
+  "http://ledger.example/local-354": "local-354",
+  "http://anselherald.example/local-351": "local-351",
+  "http://tallowwire.example/local-355": "local-355",
+  "http://fieldnotes.example/local-341": "local-341",
+  "http://tallowwire.example/local-343": "local-343",
+  "http://ledger.example/local-356": "local-356",
+  "http://baypost.example/local-350": "local-350",
+  "http://baypost.example/local-357": "local-357",
+  "http://baypost.example/local-325": "local-325",
+  "http://anselherald.example/local-330": "local-330",
+  "http://tallowwire.example/local-326": "local-326",
+  "http://circuitdaily.example/local-334": "local-334",
+  "http://anselherald.example/local-324": "local-324",
+  "http://tallowwire.example/comet-3": "comet-3",
+  "http://anselherald.example/local-328": "local-328",
+  "http://ledger.example/local-339": "local-339",
+  "http://circuitdaily.example/local-336": "local-336",
+  "http://baypost.example/local-327": "local-327",
+  "http://circuitdaily.example/local-333": "local-333",
+  "http://fieldnotes.example/local-338": "local-338",
+  "http://fieldnotes.example/local-337": "local-337",
+  "http://fieldnotes.example/local-332": "local-332",
+  "http://tallowwire.example/local-340": "local-340",
+  "http://baypost.example/local-335": "local-335",
+  "http://anselherald.example/local-331": "local-331",
+  "http://fieldnotes.example/sodium-1": "sodium-1",
+  "http://ledger.example/local-329": "local-329",
+  "http://tallowwire.example/local-312": "local-312",
+  "http://fieldnotes.example/comet-4": "comet-4",
+  "http://baypost.example/local-322": "local-322",
+  "http://circuitdaily.example/local-321": "local-321",
+  "http://anselherald.example/local-314": "local-314",
+  "http://tallowwire.example/local-316": "local-316",
+  "http://circuitdaily.example/local-307": "local-307",
+  "http://ledger.example/local-315": "local-315",
+  "http://ledger.example/local-320": "local-320",
+  "http://fieldnotes.example/local-318": "local-318",
+  "http://baypost.example/local-308": "local-308",
+  "http://anselherald.example/local-319": "local-319",
+  "http://fieldnotes.example/local-313": "local-313",
+  "http://ledger.example/local-317": "local-317",
+  "http://baypost.example/comet-5": "comet-5",
+  "http://ledger.example/local-323": "local-323",
+  "http://anselherald.example/local-311": "local-311",
+  "http://anselherald.example/local-310": "local-310",
+  "http://circuitdaily.example/local-309": "local-309",
+  "http://tallowwire.example/marren-aground": "marren-aground",
+  "http://baypost.example/local-290": "local-290",
+  "http://tallowwire.example/local-304": "local-304",
+  "http://fieldnotes.example/local-293": "local-293",
+  "http://baypost.example/local-303": "local-303",
+  "http://ledger.example/local-298": "local-298",
+  "http://tallowwire.example/local-297": "local-297",
+  "http://tallowwire.example/local-306": "local-306",
+  "http://fieldnotes.example/local-301": "local-301",
+  "http://circuitdaily.example/local-300": "local-300",
+  "http://baypost.example/local-302": "local-302",
+  "http://ledger.example/local-296": "local-296",
+  "http://circuitdaily.example/local-299": "local-299",
+  "http://anselherald.example/comet-7": "comet-7",
+  "http://anselherald.example/local-291": "local-291",
+  "http://circuitdaily.example/local-294": "local-294",
+  "http://baypost.example/local-305": "local-305",
+  "http://fieldnotes.example/local-295": "local-295",
+  "http://fieldnotes.example/comet-6": "comet-6",
+  "http://circuitdaily.example/local-292": "local-292",
+  "http://baypost.example/local-289": "local-289",
+  "http://fieldnotes.example/local-286": "local-286",
+  "http://tallowwire.example/local-273": "local-273",
+  "http://tallowwire.example/local-278": "local-278",
+  "http://tallowwire.example/comet-8": "comet-8",
+  "http://circuitdaily.example/local-285": "local-285",
+  "http://anselherald.example/atlas": "atlas",
+  "http://ledger.example/local-275": "local-275",
+  "http://anselherald.example/local-284": "local-284",
+  "http://ledger.example/local-288": "local-288",
+  "http://anselherald.example/local-280": "local-280",
+  "http://ledger.example/local-283": "local-283",
+  "http://baypost.example/local-276": "local-276",
+  "http://ledger.example/local-282": "local-282",
+  "http://fieldnotes.example/local-277": "local-277",
+  "http://anselherald.example/local-279": "local-279",
+  "http://circuitdaily.example/local-281": "local-281",
+  "http://baypost.example/local-274": "local-274",
+  "http://tallowwire.example/local-287": "local-287",
+  "http://baypost.example/local-263": "local-263",
+  "http://circuitdaily.example/local-269": "local-269",
+  "http://fieldnotes.example/local-256": "local-256",
+  "http://fieldnotes.example/local-257": "local-257",
+  "http://circuitdaily.example/local-270": "local-270",
+  "http://ledger.example/local-260": "local-260",
+  "http://circuitdaily.example/local-258": "local-258",
+  "http://anselherald.example/local-259": "local-259",
+  "http://fieldnotes.example/local-268": "local-268",
+  "http://anselherald.example/local-266": "local-266",
+  "http://baypost.example/local-262": "local-262",
+  "http://anselherald.example/local-267": "local-267",
+  "http://circuitdaily.example/local-264": "local-264",
+  "http://fieldnotes.example/comet-9": "comet-9",
+  "http://tallowwire.example/local-271": "local-271",
+  "http://ledger.example/local-272": "local-272",
+  "http://anselherald.example/local-261": "local-261",
+  "http://tallowwire.example/local-265": "local-265",
+  "http://tallowwire.example/marren-oil": "marren-oil",
+  "http://ledger.example/local-249": "local-249",
+  "http://ledger.example/local-246": "local-246",
+  "http://baypost.example/local-250": "local-250",
+  "http://tallowwire.example/local-244": "local-244",
+  "http://anselherald.example/local-253": "local-253",
+  "http://fieldnotes.example/comet-10": "comet-10",
+  "http://tallowwire.example/local-252": "local-252",
+  "http://circuitdaily.example/local-241": "local-241",
+  "http://circuitdaily.example/local-254": "local-254",
+  "http://circuitdaily.example/local-240": "local-240",
+  "http://circuitdaily.example/local-251": "local-251",
+  "http://ledger.example/local-247": "local-247",
+  "http://baypost.example/local-245": "local-245",
+  "http://baypost.example/local-242": "local-242",
+  "http://fieldnotes.example/local-243": "local-243",
+  "http://tallowwire.example/local-239": "local-239",
+  "http://anselherald.example/teach-ballot": "teach-ballot",
+  "http://baypost.example/local-255": "local-255",
+  "http://anselherald.example/comet-11": "comet-11",
+  "http://fieldnotes.example/local-248": "local-248",
+  "http://baypost.example/port-promise": "port-promise",
+  "http://fieldnotes.example/local-225": "local-225",
+  "http://circuitdaily.example/local-237": "local-237",
+  "http://circuitdaily.example/local-222": "local-222",
+  "http://circuitdaily.example/local-233": "local-233",
+  "http://tallowwire.example/local-238": "local-238",
+  "http://baypost.example/local-223": "local-223",
+  "http://baypost.example/local-228": "local-228",
+  "http://fieldnotes.example/comet-12": "comet-12",
+  "http://anselherald.example/local-229": "local-229",
+  "http://anselherald.example/local-236": "local-236",
+  "http://circuitdaily.example/local-235": "local-235",
+  "http://ledger.example/local-227": "local-227",
+  "http://tallowwire.example/local-226": "local-226",
+  "http://tallowwire.example/local-234": "local-234",
+  "http://fieldnotes.example/local-230": "local-230",
+  "http://tallowwire.example/local-232": "local-232",
+  "http://fieldnotes.example/local-224": "local-224",
+  "http://anselherald.example/local-231": "local-231",
+  "http://circuitdaily.example/local-220": "local-220",
+  "http://circuitdaily.example/local-214": "local-214",
+  "http://baypost.example/local-219": "local-219",
+  "http://baypost.example/local-208": "local-208",
+  "http://anselherald.example/local-210": "local-210",
+  "http://fieldnotes.example/local-209": "local-209",
+  "http://baypost.example/marren-oil-revised": "marren-oil-revised",
+  "http://fieldnotes.example/comet-13": "comet-13",
+  "http://tallowwire.example/local-215": "local-215",
+  "http://fieldnotes.example/local-211": "local-211",
+  "http://ledger.example/local-221": "local-221",
+  "http://tallowwire.example/local-218": "local-218",
+  "http://baypost.example/local-213": "local-213",
+  "http://fieldnotes.example/local-205": "local-205",
+  "http://anselherald.example/local-206": "local-206",
+  "http://anselherald.example/local-217": "local-217",
+  "http://tallowwire.example/local-207": "local-207",
+  "http://ledger.example/local-212": "local-212",
+  "http://tallowwire.example/local-216": "local-216",
+  "http://tallowwire.example/local-190": "local-190",
+  "http://baypost.example/local-189": "local-189",
+  "http://ledger.example/local-194": "local-194",
+  "http://anselherald.example/local-204": "local-204",
+  "http://ledger.example/local-198": "local-198",
+  "http://ledger.example/local-191": "local-191",
+  "http://tallowwire.example/local-196": "local-196",
+  "http://circuitdaily.example/local-195": "local-195",
+  "http://fieldnotes.example/local-203": "local-203",
+  "http://circuitdaily.example/local-200": "local-200",
+  "http://fieldnotes.example/local-188": "local-188",
+  "http://anselherald.example/local-197": "local-197",
+  "http://baypost.example/local-193": "local-193",
+  "http://fieldnotes.example/local-201": "local-201",
+  "http://anselherald.example/local-199": "local-199",
+  "http://baypost.example/local-202": "local-202",
+  "http://tallowwire.example/local-192": "local-192",
+  "http://baypost.example/local-171": "local-171",
+  "http://anselherald.example/local-183": "local-183",
+  "http://baypost.example/local-174": "local-174",
+  "http://fieldnotes.example/local-176": "local-176",
+  "http://circuitdaily.example/local-175": "local-175",
+  "http://ledger.example/local-181": "local-181",
+  "http://fieldnotes.example/local-182": "local-182",
+  "http://circuitdaily.example/local-186": "local-186",
+  "http://anselherald.example/local-187": "local-187",
+  "http://ledger.example/local-177": "local-177",
+  "http://tallowwire.example/local-173": "local-173",
+  "http://circuitdaily.example/local-180": "local-180",
+  "http://circuitdaily.example/local-179": "local-179",
+  "http://tallowwire.example/local-184": "local-184",
+  "http://fieldnotes.example/local-178": "local-178",
+  "http://anselherald.example/teach-walkout": "teach-walkout",
+  "http://ledger.example/local-185": "local-185",
+  "http://anselherald.example/local-172": "local-172",
+  "http://circuitdaily.example/local-155": "local-155",
+  "http://anselherald.example/local-169": "local-169",
+  "http://anselherald.example/local-158": "local-158",
+  "http://ledger.example/local-167": "local-167",
+  "http://baypost.example/local-165": "local-165",
+  "http://circuitdaily.example/local-160": "local-160",
+  "http://baypost.example/local-154": "local-154",
+  "http://ledger.example/local-157": "local-157",
+  "http://tallowwire.example/local-159": "local-159",
+  "http://fieldnotes.example/local-161": "local-161",
+  "http://baypost.example/local-162": "local-162",
+  "http://circuitdaily.example/local-156": "local-156",
+  "http://ledger.example/local-166": "local-166",
+  "http://tallowwire.example/local-164": "local-164",
+  "http://fieldnotes.example/local-170": "local-170",
+  "http://circuitdaily.example/local-163": "local-163",
+  "http://baypost.example/local-168": "local-168",
+  "http://ledger.example/local-137": "local-137",
+  "http://tallowwire.example/local-149": "local-149",
+  "http://anselherald.example/local-142": "local-142",
+  "http://circuitdaily.example/local-140": "local-140",
+  "http://baypost.example/local-138": "local-138",
+  "http://fieldnotes.example/local-141": "local-141",
+  "http://circuitdaily.example/local-143": "local-143",
+  "http://tallowwire.example/local-152": "local-152",
+  "http://ledger.example/local-145": "local-145",
+  "http://baypost.example/local-139": "local-139",
+  "http://anselherald.example/local-150": "local-150",
+  "http://fieldnotes.example/local-153": "local-153",
+  "http://fieldnotes.example/local-146": "local-146",
+  "http://baypost.example/local-144": "local-144",
+  "http://circuitdaily.example/sodium-2": "sodium-2",
+  "http://anselherald.example/local-147": "local-147",
+  "http://baypost.example/marren-salvage": "marren-salvage",
+  "http://tallowwire.example/local-148": "local-148",
+  "http://ledger.example/local-151": "local-151",
+  "http://fieldnotes.example/local-123": "local-123",
+  "http://tallowwire.example/local-124": "local-124",
+  "http://ledger.example/local-129": "local-129",
+  "http://baypost.example/local-135": "local-135",
+  "http://anselherald.example/local-126": "local-126",
+  "http://anselherald.example/local-120": "local-120",
+  "http://circuitdaily.example/local-125": "local-125",
+  "http://ledger.example/local-128": "local-128",
+  "http://ledger.example/local-134": "local-134",
+  "http://circuitdaily.example/local-121": "local-121",
+  "http://fieldnotes.example/local-136": "local-136",
+  "http://tallowwire.example/local-133": "local-133",
+  "http://fieldnotes.example/local-127": "local-127",
+  "http://tallowwire.example/local-132": "local-132",
+  "http://tallowwire.example/local-131": "local-131",
+  "http://anselherald.example/local-130": "local-130",
+  "http://anselherald.example/local-122": "local-122",
+  "http://fieldnotes.example/local-111": "local-111",
+  "http://fieldnotes.example/local-112": "local-112",
+  "http://tallowwire.example/local-117": "local-117",
+  "http://fieldnotes.example/local-106": "local-106",
+  "http://tallowwire.example/teach-talks": "teach-talks",
+  "http://baypost.example/local-104": "local-104",
+  "http://fieldnotes.example/local-113": "local-113",
+  "http://baypost.example/local-105": "local-105",
+  "http://anselherald.example/local-116": "local-116",
+  "http://anselherald.example/local-119": "local-119",
+  "http://ledger.example/local-109": "local-109",
+  "http://tallowwire.example/local-110": "local-110",
+  "http://anselherald.example/local-107": "local-107",
+  "http://ledger.example/local-114": "local-114",
+  "http://baypost.example/local-108": "local-108",
+  "http://anselherald.example/local-103": "local-103",
+  "http://tallowwire.example/local-115": "local-115",
+  "http://tallowwire.example/local-118": "local-118",
+  "http://ledger.example/sodium-3": "sodium-3",
+  "http://circuitdaily.example/local-89": "local-89",
+  "http://circuitdaily.example/local-97": "local-97",
+  "http://ledger.example/local-87": "local-87",
+  "http://tallowwire.example/local-98": "local-98",
+  "http://ledger.example/local-100": "local-100",
+  "http://circuitdaily.example/local-102": "local-102",
+  "http://anselherald.example/local-90": "local-90",
+  "http://anselherald.example/local-96": "local-96",
+  "http://tallowwire.example/local-95": "local-95",
+  "http://baypost.example/local-91": "local-91",
+  "http://ledger.example/local-88": "local-88",
+  "http://fieldnotes.example/local-86": "local-86",
+  "http://circuitdaily.example/local-99": "local-99",
+  "http://anselherald.example/local-93": "local-93",
+  "http://fieldnotes.example/local-92": "local-92",
+  "http://baypost.example/local-101": "local-101",
+  "http://baypost.example/local-94": "local-94",
+  "http://baypost.example/local-71": "local-71",
+  "http://anselherald.example/local-85": "local-85",
+  "http://tallowwire.example/local-82": "local-82",
+  "http://tallowwire.example/local-84": "local-84",
+  "http://baypost.example/local-75": "local-75",
+  "http://fieldnotes.example/local-79": "local-79",
+  "http://tallowwire.example/local-74": "local-74",
+  "http://fieldnotes.example/local-77": "local-77",
+  "http://circuitdaily.example/sodium-4": "sodium-4",
+  "http://tallowwire.example/local-83": "local-83",
+  "http://ledger.example/local-81": "local-81",
+  "http://ledger.example/local-69": "local-69",
+  "http://anselherald.example/local-80": "local-80",
+  "http://anselherald.example/local-78": "local-78",
+  "http://tallowwire.example/marren-refloated": "marren-refloated",
+  "http://anselherald.example/local-73": "local-73",
+  "http://baypost.example/local-70": "local-70",
+  "http://circuitdaily.example/local-76": "local-76",
+  "http://circuitdaily.example/local-72": "local-72",
+  "http://anselherald.example/local-58": "local-58",
+  "http://ledger.example/local-57": "local-57",
+  "http://anselherald.example/local-63": "local-63",
+  "http://baypost.example/local-55": "local-55",
+  "http://anselherald.example/local-53": "local-53",
+  "http://tallowwire.example/local-67": "local-67",
+  "http://tallowwire.example/local-54": "local-54",
+  "http://fieldnotes.example/local-52": "local-52",
+  "http://fieldnotes.example/local-62": "local-62",
+  "http://fieldnotes.example/local-60": "local-60",
+  "http://tallowwire.example/sodium-5": "sodium-5",
+  "http://tallowwire.example/local-66": "local-66",
+  "http://ledger.example/local-65": "local-65",
+  "http://circuitdaily.example/local-56": "local-56",
+  "http://baypost.example/local-59": "local-59",
+  "http://ledger.example/local-68": "local-68",
+  "http://tallowwire.example/local-64": "local-64",
+  "http://ledger.example/sodium-6": "sodium-6",
+  "http://baypost.example/local-61": "local-61",
+  "http://anselherald.example/local-36": "local-36",
+  "http://ledger.example/local-42": "local-42",
+  "http://circuitdaily.example/sodium-7": "sodium-7",
+  "http://ledger.example/local-44": "local-44",
+  "http://tallowwire.example/teach-deal": "teach-deal",
+  "http://ledger.example/local-50": "local-50",
+  "http://fieldnotes.example/sodium-8": "sodium-8",
+  "http://fieldnotes.example/local-38": "local-38",
+  "http://circuitdaily.example/local-41": "local-41",
+  "http://fieldnotes.example/local-47": "local-47",
+  "http://tallowwire.example/local-46": "local-46",
+  "http://anselherald.example/local-39": "local-39",
+  "http://baypost.example/local-40": "local-40",
+  "http://anselherald.example/local-49": "local-49",
+  "http://baypost.example/local-48": "local-48",
+  "http://tallowwire.example/local-37": "local-37",
+  "http://anselherald.example/sodium-9": "sodium-9",
+  "http://circuitdaily.example/local-43": "local-43",
+  "http://anselherald.example/local-45": "local-45",
+  "http://tallowwire.example/local-51": "local-51",
+  "http://circuitdaily.example/local-35": "local-35",
+  "http://ledger.example/local-24": "local-24",
+  "http://circuitdaily.example/local-30": "local-30",
+  "http://fieldnotes.example/local-22": "local-22",
+  "http://anselherald.example/local-34": "local-34",
+  "http://anselherald.example/local-33": "local-33",
+  "http://anselherald.example/marren-inquiry": "marren-inquiry",
+  "http://baypost.example/local-28": "local-28",
+  "http://tallowwire.example/local-32": "local-32",
+  "http://baypost.example/local-25": "local-25",
+  "http://baypost.example/local-29": "local-29",
+  "http://fieldnotes.example/local-31": "local-31",
+  "http://tallowwire.example/sodium-10": "sodium-10",
+  "http://ledger.example/local-23": "local-23",
+  "http://anselherald.example/local-21": "local-21",
+  "http://ledger.example/local-27": "local-27",
+  "http://anselherald.example/local-26": "local-26",
+  "http://circuitdaily.example/local-19": "local-19",
+  "http://tallowwire.example/local-20": "local-20",
+  "http://baypost.example/sodium-12": "sodium-12",
+  "http://fieldnotes.example/local-18": "local-18",
+  "http://ledger.example/sodium-11": "sodium-11",
+  "http://tallowwire.example/sodium-13": "sodium-13",
+  "http://fieldnotes.example/sodium-16": "sodium-16",
+  "http://tallowwire.example/local-14": "local-14",
+  "http://anselherald.example/local-10": "local-10",
+  "http://ledger.example/local-9": "local-9",
+  "http://circuitdaily.example/local-13": "local-13",
+  "http://circuitdaily.example/sodium-14": "sodium-14",
+  "http://ledger.example/sodium-15": "sodium-15",
+  "http://fieldnotes.example/local-2": "local-2",
+  "http://ledger.example/local-12": "local-12",
+  "http://fieldnotes.example/local-16": "local-16",
+  "http://circuitdaily.example/local-6": "local-6",
+  "http://ledger.example/local-3": "local-3",
+  "http://fieldnotes.example/local-15": "local-15",
+  "http://circuitdaily.example/local-4": "local-4",
+  "http://baypost.example/local-5": "local-5",
+  "http://tallowwire.example/local-11": "local-11",
+  "http://baypost.example/local-1": "local-1",
+  "http://tallowwire.example/local-8": "local-8",
+  "http://tallowwire.example/sinkhole": "sinkhole",
+  "http://anselherald.example/local-17": "local-17",
+  "http://baypost.example/port-still-shut": "port-still-shut",
+  "http://anselherald.example/local-7": "local-7",
+  "http://anselherald.example/sinkhole-2": "sinkhole-2"
+ },
+ "run": {
+  "state": "done",
+  "error": null
+ },
+ "edition": {
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T10:27:53.143Z",
+  "writer": {
+   "id": "claude",
+   "model": "claude-opus-5-6"
+  },
+  "feeds": [
+   {
+    "id": "wire",
+    "name": "Tallow Wire",
+    "kind": "rss",
+    "status": "ok",
+    "count": 74,
+    "fresh": 74
+   },
+   {
+    "id": "herald",
+    "name": "Ansel Herald",
+    "kind": "rss",
+    "status": "ok",
+    "count": 75,
+    "fresh": 75
+   },
+   {
+    "id": "ledger",
+    "name": "The Ledger",
+    "kind": "rss",
+    "status": "ok",
+    "count": 61,
+    "fresh": 61
+   },
+   {
+    "id": "circuit",
+    "name": "Circuit Daily",
+    "kind": "rss",
+    "status": "ok",
+    "count": 61,
+    "fresh": 61
+   },
+   {
+    "id": "science",
+    "name": "Field Notes",
+    "kind": "rss",
+    "status": "ok",
+    "count": 67,
+    "fresh": 67
+   },
+   {
+    "id": "bay",
+    "name": "Bay Post",
+    "kind": "rss",
+    "status": "ok",
+    "count": 63,
+    "fresh": 63
+   }
+  ],
+  "stats": {
+   "todayPosts": 24,
+   "todayArticles": 0,
+   "archivePosts": 401,
+   "archiveArticles": 0,
+   "archiveTokens": 23886,
+   "archiveFirstDay": "2026-12-04",
+   "archiveDays": 21,
+   "archiveDroppedPosts": 0,
+   "frontDroppedPosts": 0
+  },
+  "front": {
+   "status": "done",
+   "data": {
+    "headline": "Sinkhole swallows Otterby market square, forcing 60 households out",
+    "dek": "Nobody was hurt, but old maps show a salt mine under the square and engineers are looking for more cavities.",
+    "lead": {
+     "title": "Sinkhole swallows Otterby market square, forcing 60 households out",
+     "body": "A hole 30 metres wide opened in the market square of Otterby at 4 am. [p20] Nobody was hurt, but 60 households had to leave. [p20]\n\nMaps from 1911 show a salt mine under the square, the town archive says. [p24] Engineers are now looking for more cavities. [p24]",
+     "highlight": "60 households had to leave",
+     "cites": [
+      {
+       "id": "p20",
+       "kind": "post",
+       "key": "wire:http://tallowwire.example/sinkhole",
+       "url": "http://tallowwire.example/sinkhole",
+       "author": "",
+       "feed": "Tallow Wire",
+       "time": "2026-12-24T05:27:46.000Z",
+       "title": "Sinkhole swallows Otterby market square",
+       "snippet": "A hole 30 metres wide opened in the market square of Otterby at 4 am. Nobody was hurt. 60 households had to leave."
+      },
+      {
+       "id": "p24",
+       "kind": "post",
+       "key": "herald:http://anselherald.example/sinkhole-2",
+       "url": "http://anselherald.example/sinkhole-2",
+       "author": "",
+       "feed": "Ansel Herald",
+       "time": "2026-12-24T08:27:46.000Z",
+       "title": "Otterby: old salt mine under the square",
+       "snippet": "Maps from 1911 show a salt mine under Otterby's market square, the town archive says. Engineers are looking for more cavities."
+      }
+     ]
+    },
+    "sections": [
+     {
+      "section": "Local",
+      "title": "Lorne Bay port to stay shut until at least February",
+      "body": "The port of Lorne Bay is still closed and will stay so until at least February, the harbour master said. [p22] A broken crane is blocking the only deep berth. [p22]",
+      "highlight": "closed and will stay so until at least February",
+      "cites": [
+       {
+        "id": "p22",
+        "kind": "post",
+        "key": "bay:http://baypost.example/port-still-shut",
+        "url": "http://baypost.example/port-still-shut",
+        "author": "",
+        "feed": "Bay Post",
+        "time": "2026-12-24T07:27:46.000Z",
+        "title": "Lorne Bay port still shut",
+        "snippet": "The port of Lorne Bay is still closed and will stay so until at least February, the harbour master said. The broken crane blocks the only deep berth."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "Ostrand picks sodium battery for its cheapest car",
+      "body": "Carmaker Ostrand has chosen a sodium battery for its small car. [p1] The model, the cheapest it sells, will get the battery from 2028. [p1]",
+      "highlight": "will get the battery from 2028",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/sodium-13",
+        "url": "http://tallowwire.example/sodium-13",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T12:57:46.000Z",
+        "title": "Carmaker Ostrand picks sodium battery for its small car",
+        "snippet": "Ostrand's cheapest car will get a sodium battery from 2028."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "No sodium cells catch fire in safety test",
+      "body": "None of 50 sodium battery cells caught fire in a test by the safety institute. [p7] Circuit Daily reports that the cells do not run away. [p7]",
+      "highlight": "None of 50 sodium battery cells caught fire",
+      "cites": [
+       {
+        "id": "p7",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-14",
+        "url": "http://circuitdaily.example/sodium-14",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T18:15:46.000Z",
+        "title": "Fire test: sodium battery cells do not run away",
+        "snippet": "In the safety institute's test none of 50 sodium battery cells caught fire."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "Sodium battery suppliers' shares jump again",
+      "body": "Shares in three suppliers of sodium battery materials rose more than 8 percent. [p8] The Ledger describes it as another jump for the sector. [p8]",
+      "highlight": "rose more than 8 percent",
+      "cites": [
+       {
+        "id": "p8",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-15",
+        "url": "http://ledger.example/sodium-15",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T18:45:46.000Z",
+        "title": "Sodium battery shares jump again",
+        "snippet": "Three suppliers of sodium battery materials rose more than 8 percent."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "Sodium batteries still too weak for planes and long trips",
+      "body": "A sodium battery's energy density is a fifth lower than lithium's, Field Notes reports. [p2] That means planes and long-range cars will have to wait. [p2]",
+      "highlight": "a fifth lower than lithium's",
+      "cites": [
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/sodium-16",
+        "url": "http://fieldnotes.example/sodium-16",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-23T14:27:46.000Z",
+        "title": "What a sodium battery cannot do yet",
+        "snippet": "Its energy density is a fifth lower than lithium's, so planes and long-range cars will wait."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "Hackers take data of 7500 shoe shop customers",
+      "body": "An online shop for shoes has been hacked. [p15] The names and addresses of 7500 customers were taken. [p15]",
+      "highlight": "names and addresses of 7500 customers were taken",
+      "cites": [
+       {
+        "id": "p15",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/local-4",
+        "url": "http://circuitdaily.example/local-4",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-24T02:09:46.000Z",
+        "title": "Online shop for shoes hacked",
+        "snippet": "Names and addresses of 7500 customers were taken."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Potato importer closes Tarn Hill depot, cutting 21 jobs",
+      "body": "A potato importer is closing its depot in Tarn Hill. [p13] The closure costs 21 people their jobs. [p13]",
+      "highlight": "costs 21 people their jobs",
+      "cites": [
+       {
+        "id": "p13",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/local-3",
+        "url": "http://ledger.example/local-3",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T23:21:46.000Z",
+        "title": "Potatoes importer closes Tarn Hill depot",
+        "snippet": "21 people lose their jobs."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Honey prices rise 20 percent after dry autumn",
+      "body": "Honey is up 20 percent in the latest farm prices. [p10] Traders name the dry autumn as the cause. [p10]",
+      "highlight": "Honey is up 20 percent",
+      "cites": [
+       {
+        "id": "p10",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/local-12",
+        "url": "http://ledger.example/local-12",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T21:27:46.000Z",
+        "title": "Farm prices: honey up 20 percent",
+        "snippet": "Traders name the dry autumn as the cause."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Fellgate olive retailer lifts sales 16 percent",
+      "body": "A Fellgate retail chain that sells mostly olives has reported 16 percent more sales. [p5] It plans two new shops. [p5]",
+      "highlight": "16 percent more sales",
+      "cites": [
+       {
+        "id": "p5",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/local-9",
+        "url": "http://ledger.example/local-9",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T17:09:46.000Z",
+        "title": "Fellgate retailer reports 16 percent more sales",
+        "snippet": "The chain sells mostly olives. It plans two new shops."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Fishers land 40 tonnes of herring",
+      "body": "Fishers have landed 40 tonnes of herring. [p16] It was a good night, says Karl Benning. [p16]",
+      "highlight": "landed 40 tonnes of herring",
+      "cites": [
+       {
+        "id": "p16",
+        "kind": "post",
+        "key": "bay:http://baypost.example/local-5",
+        "url": "http://baypost.example/local-5",
+        "author": "",
+        "feed": "Bay Post",
+        "time": "2026-12-24T02:45:46.000Z",
+        "title": "Fishers land 40 tonnes of herring",
+        "snippet": "It was a good night, says Karl Benning."
+       }
+      ]
+     },
+     {
+      "section": "Local",
+      "title": "Rain floods cellars in Lower Corrie",
+      "body": "Rain flooded cellars in Lower Corrie. [p19] Nine of them were pumped out overnight. [p19]",
+      "highlight": "Nine of them were pumped out overnight",
+      "cites": [
+       {
+        "id": "p19",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-8",
+        "url": "http://tallowwire.example/local-8",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T05:03:46.000Z",
+        "title": "Rain floods cellars in Lower Corrie",
+        "snippet": "9 cellars were pumped out overnight."
+       }
+      ]
+     },
+     {
+      "section": "Local",
+      "title": "Winnock road works to last 36 weeks longer",
+      "body": "Road works in Winnock will take 36 weeks longer than planned. [p23] The contractor found an old water pipe under the road. [p23]",
+      "highlight": "36 weeks longer than planned",
+      "cites": [
+       {
+        "id": "p23",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/local-7",
+        "url": "http://anselherald.example/local-7",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T07:33:46.000Z",
+        "title": "Road works in Winnock last 36 weeks longer",
+        "snippet": "The contractor found an old water pipe under the road."
+       }
+      ]
+     },
+     {
+      "section": "Local",
+      "title": "Lower Corrie council puts off vote on market hours",
+      "body": "Lower Corrie council argued over market hours for 18 hours. [p4] The vote was then put off. [p4]",
+      "highlight": "argued over market hours for 18 hours",
+      "cites": [
+       {
+        "id": "p4",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/local-10",
+        "url": "http://anselherald.example/local-10",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-23T14:45:46.000Z",
+        "title": "Lower Corrie council argues over market hours",
+        "snippet": "The vote was put off after a debate of 18 hours."
+       }
+      ]
+     },
+     {
+      "section": "Local",
+      "title": "Bramhope opens 25 new bus shelters",
+      "body": "Bramhope has opened 25 new bus shelters, which the city says have benches and lights. [p21] The work cost 650 marks for each shelter. [p21]",
+      "highlight": "25 new bus shelters",
+      "cites": [
+       {
+        "id": "p21",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/local-17",
+        "url": "http://anselherald.example/local-17",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T06:33:46.000Z",
+        "title": "Bramhope opens 25 new bus shelters",
+        "snippet": "The city says the new shelters have benches and lights. The work cost 650 marks each."
+       }
+      ]
+     },
+     {
+      "section": "Local",
+      "title": "Winnock company fined over bin collection",
+      "body": "A court has fined a company from Winnock over bin collection. [p3] It must pay 650 marks. [p3]",
+      "highlight": "It must pay 650 marks",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-14",
+        "url": "http://tallowwire.example/local-14",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T14:39:46.000Z",
+        "title": "Court fines company over bin collection",
+        "snippet": "The company from Winnock must pay 650 marks."
+       }
+      ]
+     },
+     {
+      "section": "Science",
+      "title": "22 new beetle species found near Tarn Hill",
+      "body": "Twenty-two new beetle species have been found near Tarn Hill. [p11] The largest is blue and as long as a thumb. [p11]",
+      "highlight": "blue and as long as a thumb",
+      "cites": [
+       {
+        "id": "p11",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/local-16",
+        "url": "http://fieldnotes.example/local-16",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-23T21:57:46.000Z",
+        "title": "22 new beetle species found near Tarn Hill",
+        "snippet": "The largest is blue and as long as a thumb."
+       }
+      ]
+     },
+     {
+      "section": "Science",
+      "title": "Trackers follow Tarn Hill's owls",
+      "body": "Researchers studying how Tarn Hill's owls find their way have put trackers on 46 birds. [p9] The post gives no findings. [p9]",
+      "highlight": "put trackers on 46 birds",
+      "cites": [
+       {
+        "id": "p9",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/local-2",
+        "url": "http://fieldnotes.example/local-2",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-23T19:21:46.000Z",
+        "title": "How Tarn Hill's owls find their way",
+        "snippet": "Researchers put trackers on 46 birds."
+       }
+      ]
+     },
+     {
+      "section": "Science",
+      "title": "Apples have no effect on sleep, study finds",
+      "body": "A study of apples and sleep found no effect. [p14] It followed 43 volunteers. [p14]",
+      "highlight": "apples and sleep found no effect",
+      "cites": [
+       {
+        "id": "p14",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/local-15",
+        "url": "http://fieldnotes.example/local-15",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-24T01:39:46.000Z",
+        "title": "Study: apples and sleep",
+        "snippet": "The study followed 43 volunteers and found no effect."
+       }
+      ]
+     },
+     {
+      "section": "Culture",
+      "title": "Tomas Reill to lead the national archive",
+      "body": "Tomas Reill has been appointed head of the national archive. [p17] The appointment is for 38 years. [p17]",
+      "highlight": "The appointment is for 38 years",
+      "cites": [
+       {
+        "id": "p17",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-11",
+        "url": "http://tallowwire.example/local-11",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T03:33:46.000Z",
+        "title": "Tomas Reill to lead the national archive",
+        "snippet": "The appointment is for 38 years."
+       }
+      ]
+     },
+     {
+      "section": "Sport",
+      "title": "Ines Morrow breaks Ossara half-marathon record",
+      "body": "Ines Morrow has broken the Ossara half-marathon record. [p18] The old mark had stood for 7 years. [p18]",
+      "highlight": "The old mark had stood for 7 years",
+      "cites": [
+       {
+        "id": "p18",
+        "kind": "post",
+        "key": "bay:http://baypost.example/local-1",
+        "url": "http://baypost.example/local-1",
+        "author": "",
+        "feed": "Bay Post",
+        "time": "2026-12-24T03:57:46.000Z",
+        "title": "Ines Morrow breaks Ossara half-marathon record",
+        "snippet": "The old record had stood for 7 years."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "Bramhope studio sells 900 copies of apple puzzle game",
+      "body": "A game studio from Bramhope has sold 900 copies of its puzzle game about apples. [p6] The game took 39 months to make. [p6]",
+      "highlight": "took 39 months to make",
+      "cites": [
+       {
+        "id": "p6",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/local-13",
+        "url": "http://circuitdaily.example/local-13",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T17:27:46.000Z",
+        "title": "Game studio from Bramhope sells 900 copies",
+        "snippet": "Its puzzle game about apples took 39 months to make."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "Review: 7500-mark phone has a good camera",
+      "body": "Circuit Daily has reviewed a phone that costs 7500 marks. [p12] It found the camera good and says the battery lasts 10 hours. [p12]",
+      "highlight": "the battery lasts 10 hours",
+      "cites": [
+       {
+        "id": "p12",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/local-6",
+        "url": "http://circuitdaily.example/local-6",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T22:51:46.000Z",
+        "title": "Review: a phone for 7500 marks",
+        "snippet": "The camera is good, the battery lasts 10 hours."
+       }
+      ]
+     }
+    ],
+    "topics": [
+     {
+      "section": "Local",
+      "byline": "Lorne Bay's port stays shut, Lower Corrie pumps out cellars and delays a vote, and Winnock's road works drag on."
+     },
+     {
+      "section": "Technology",
+      "byline": "Ostrand chooses sodium batteries, 50 cells pass a fire test, supplier shares rise, and a shoe shop loses 7500 customers' data."
+     },
+     {
+      "section": "Business",
+      "byline": "A potato importer cuts 21 jobs in Tarn Hill, honey rises 20 percent, and a Fellgate olive chain plans two shops."
+     },
+     {
+      "section": "Science",
+      "byline": "Tarn Hill yields 22 new beetle species and 46 tracked owls, while a study finds apples do not affect sleep."
+     },
+     {
+      "section": "Culture",
+      "byline": "Tomas Reill is named head of the national archive for 38 years."
+     },
+     {
+      "section": "Sport",
+      "byline": "Ines Morrow breaks a half-marathon record in Ossara that had stood for 7 years."
+     }
+    ],
+    "disagreements": [],
+    "feeds": [
+     {
+      "feed": "Tallow Wire",
+      "themes": [
+       "Otterby sinkhole",
+       "Ostrand's sodium battery car",
+       "Lower Corrie flooding",
+       "National archive appointment",
+       "Winnock bin collection fine"
+      ]
+     },
+     {
+      "feed": "Ansel Herald",
+      "themes": [
+       "Salt mine under Otterby",
+       "Winnock road works",
+       "Lower Corrie market hours",
+       "Bramhope bus shelters"
+      ]
+     },
+     {
+      "feed": "The Ledger",
+      "themes": [
+       "Sodium battery shares",
+       "Tarn Hill depot closure",
+       "Honey prices",
+       "Fellgate retail sales"
+      ]
+     },
+     {
+      "feed": "Circuit Daily",
+      "themes": [
+       "Sodium battery fire test",
+       "Shoe shop hack",
+       "Bramhope puzzle game",
+       "Phone review"
+      ]
+     },
+     {
+      "feed": "Field Notes",
+      "themes": [
+       "Sodium battery limits",
+       "Tarn Hill beetles and owls",
+       "Apples and sleep study"
+      ]
+     },
+     {
+      "feed": "Bay Post",
+      "themes": [
+       "Lorne Bay port closure",
+       "Herring catch",
+       "Ossara half-marathon record"
+      ]
+     }
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 4613,
+    "completion_tokens": 4471,
+    "prompt_tokens_details": {
+     "cached_tokens": 1167
+    }
+   },
+   "finish": "stop",
+   "effort": "low",
+   "seconds": 33,
+   "tokens": 1526
+  },
+  "trends": {
+   "status": "done",
+   "data": {
+    "memory_note": "The archive holds 401 posts from six feeds over 21 days (4 to 24 December 2026), about 19 a day, all headline-and-summary items with no linked articles.",
+    "rising": [
+     {
+      "label": "Sodium batteries",
+      "terms": [
+       "sodium battery",
+       "solvane",
+       "sodium"
+      ],
+      "why": "One lab story on 5 December, then nothing until Solvane raised 90 million marks on 16 December. There were 3 posts from 16 to 20 December, and 12 since 21 December, 4 of them in today's batch. All six feeds have now covered it, and the subject has moved from lab results to grid orders, 300 million in state money, a planned share listing and a carmaker's choice.",
+      "cites": [
+       {
+        "id": "p37",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/sodium-1",
+        "url": "http://fieldnotes.example/sodium-1",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-05T07:03:46.000Z",
+        "title": "Lab makes a battery from table salt's sodium",
+        "snippet": "A university team in Port Ansel built a sodium battery that kept 80 percent of its charge after 1,000 cycles."
+       },
+       {
+        "id": "p240",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-2",
+        "url": "http://circuitdaily.example/sodium-2",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-16T01:15:46.000Z",
+        "title": "Sodium battery maker Solvane raises 90 million marks",
+        "snippet": "Solvane will build a pilot line for sodium battery cells in Lorne Bay."
+       },
+       {
+        "id": "p280",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-3",
+        "url": "http://ledger.example/sodium-3",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-18T12:45:46.000Z",
+        "title": "Why carmakers look at the sodium battery",
+        "snippet": "A sodium battery costs about 30 percent less than a lithium one, analysts say, but is heavier."
+       },
+       {
+        "id": "p306",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-4",
+        "url": "http://circuitdaily.example/sodium-4",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-19T23:03:46.000Z",
+        "title": "First bus runs on a sodium battery",
+        "snippet": "Lorne Bay put a bus with a Solvane sodium battery on line 12."
+       },
+       {
+        "id": "p327",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/sodium-5",
+        "url": "http://tallowwire.example/sodium-5",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-20T22:39:46.000Z",
+        "title": "Grid operator orders sodium battery park",
+        "snippet": "The grid operator ordered a 200-megawatt-hour sodium battery park from Solvane, its largest storage order."
+       },
+       {
+        "id": "p334",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-6",
+        "url": "http://ledger.example/sodium-6",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-21T08:51:46.000Z",
+        "title": "Lithium price falls as sodium battery orders grow",
+        "snippet": "Lithium lost 11 percent this week. Traders point to the sodium battery orders."
+       },
+       {
+        "id": "p342",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/sodium-8",
+        "url": "http://fieldnotes.example/sodium-8",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-21T17:51:46.000Z",
+        "title": "Cold is the sodium battery's strong side",
+        "snippet": "At minus 20 degrees a sodium battery kept 88 percent of its capacity in tests, a lithium one 61 percent."
+       },
+       {
+        "id": "p352",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/sodium-9",
+        "url": "http://anselherald.example/sodium-9",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-22T05:51:46.000Z",
+        "title": "Second city wants sodium battery buses",
+        "snippet": "Port Ansel asks for bids for 40 buses with sodium batteries."
+       },
+       {
+        "id": "p368",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/sodium-10",
+        "url": "http://tallowwire.example/sodium-10",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-22T21:39:46.000Z",
+        "title": "Government sets aside 300 million for sodium battery plants",
+        "snippet": "The money goes to plants that open before 2029."
+       },
+       {
+        "id": "p377",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-11",
+        "url": "http://ledger.example/sodium-11",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T09:27:46.000Z",
+        "title": "Solvane plans to go public on sodium battery boom",
+        "snippet": "Solvane wants to list its shares in spring at a value of about 2 billion marks."
+       },
+       {
+        "id": "p384",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-14",
+        "url": "http://circuitdaily.example/sodium-14",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T18:15:46.000Z",
+        "title": "Fire test: sodium battery cells do not run away",
+        "snippet": "In the safety institute's test none of 50 sodium battery cells caught fire."
+       },
+       {
+        "id": "p385",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-15",
+        "url": "http://ledger.example/sodium-15",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T18:45:46.000Z",
+        "title": "Sodium battery shares jump again",
+        "snippet": "Three suppliers of sodium battery materials rose more than 8 percent."
+       }
+      ],
+      "series": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       2,
+       3,
+       4,
+       3
+      ]
+     }
+    ],
+    "fading": [
+     {
+      "label": "Comet Kestrel",
+      "terms": [
+       "comet kestrel",
+       "comet"
+      ],
+      "why": "13 posts from 4 to 12 December, at least one every day, covering 9,000 people on the cape, full hotels, a probe flyby and a sold-out beer. Field Notes called 12 December the last good night without binoculars, and no feed has mentioned the comet since.",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/comet-2",
+        "url": "http://anselherald.example/comet-2",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-03T13:09:46.000Z",
+        "title": "Where to watch Comet Kestrel tonight",
+        "snippet": "The dunes at Cape Ansel are darkest."
+       },
+       {
+        "id": "p10",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-1",
+        "url": "http://fieldnotes.example/comet-1",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-03T22:51:46.000Z",
+        "title": "Comet Kestrel now visible to the naked eye",
+        "snippet": "Look west an hour after sunset."
+       },
+       {
+        "id": "p26",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/comet-3",
+        "url": "http://tallowwire.example/comet-3",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-04T20:03:46.000Z",
+        "title": "Thousands gather for Comet Kestrel",
+        "snippet": "Police counted 9,000 people on the cape."
+       },
+       {
+        "id": "p40",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-4",
+        "url": "http://fieldnotes.example/comet-4",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-05T13:33:46.000Z",
+        "title": "Comet Kestrel grows a second tail",
+        "snippet": "The new tail is made of gas and points away from the sun."
+       },
+       {
+        "id": "p53",
+        "kind": "post",
+        "key": "bay:http://baypost.example/comet-5",
+        "url": "http://baypost.example/comet-5",
+        "author": "",
+        "feed": "Bay Post",
+        "time": "2026-12-06T04:33:46.000Z",
+        "title": "Hotels full for Comet Kestrel",
+        "snippet": "Lorne Bay has no rooms left this week."
+       },
+       {
+        "id": "p71",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/comet-7",
+        "url": "http://anselherald.example/comet-7",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-07T02:45:46.000Z",
+        "title": "Your photos of Comet Kestrel",
+        "snippet": "Readers sent us 1,400 pictures."
+       },
+       {
+        "id": "p77",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-6",
+        "url": "http://fieldnotes.example/comet-6",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-07T06:39:46.000Z",
+        "title": "Comet Kestrel at its brightest",
+        "snippet": "It is now as bright as Jupiter."
+       },
+       {
+        "id": "p83",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/comet-8",
+        "url": "http://tallowwire.example/comet-8",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-07T19:39:46.000Z",
+        "title": "Observatory opens late for Comet Kestrel",
+        "snippet": "The city observatory stays open until 1 am."
+       },
+       {
+        "id": "p110",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-9",
+        "url": "http://fieldnotes.example/comet-9",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-08T23:45:46.000Z",
+        "title": "Probe flies past Comet Kestrel",
+        "snippet": "It took 300 images from 800 km away."
+       },
+       {
+        "id": "p121",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-10",
+        "url": "http://fieldnotes.example/comet-10",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-09T22:33:46.000Z",
+        "title": "Water found in Comet Kestrel's tail",
+        "snippet": "The probe measured water like that in the oceans."
+       },
+       {
+        "id": "p144",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-12",
+        "url": "http://fieldnotes.example/comet-12",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-11T02:45:46.000Z",
+        "title": "Comet Kestrel starts to fade",
+        "snippet": "It loses half its brightness every three days."
+       },
+       {
+        "id": "p162",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-13",
+        "url": "http://fieldnotes.example/comet-13",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-11T22:09:46.000Z",
+        "title": "Last good night for Comet Kestrel",
+        "snippet": "From tomorrow you will need binoculars."
+       }
+      ],
+      "series": [
+       2,
+       1,
+       2,
+       2,
+       1,
+       1,
+       2,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "new_today": [
+     {
+      "label": "Otterby sinkhole",
+      "why": "A hole 30 metres wide opened in Otterby's market square at 4 am. Nobody was hurt, but 60 households had to leave. By evening the town archive had pointed to 1911 maps showing a salt mine under the square, and engineers are looking for more cavities. Otterby appears nowhere earlier in the archive.",
+      "cites": [
+       {
+        "id": "p397",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/sinkhole",
+        "url": "http://tallowwire.example/sinkhole",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T05:27:46.000Z",
+        "title": "Sinkhole swallows Otterby market square",
+        "snippet": "A hole 30 metres wide opened in the market square of Otterby at 4 am. Nobody was hurt. 60 households had to leave."
+       },
+       {
+        "id": "p401",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/sinkhole-2",
+        "url": "http://anselherald.example/sinkhole-2",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T08:27:46.000Z",
+        "title": "Otterby: old salt mine under the square",
+        "snippet": "Maps from 1911 show a salt mine under Otterby's market square, the town archive says. Engineers are looking for more cavities."
+       }
+      ]
+     }
+    ],
+    "arcs": [
+     {
+      "label": "The ferry Marren: from grounding to inquiry",
+      "summary": "The Marren hit Skerry Reef on its way to Lorne Bay. All 212 passengers got off safely, but the oil spill proved almost three times the first estimate. The ship is now off the reef and the questions have turned to the captain and the autopilot.",
+      "beats": [
+       {
+        "day": "2026-12-06",
+        "what": "The ferry runs aground on Skerry Reef and lifeboats take off all 212 passengers.",
+        "cite": {
+         "id": "p58",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/marren-aground",
+         "url": "http://tallowwire.example/marren-aground",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-06T12:33:46.000Z",
+         "title": "Ferry Marren runs aground on Skerry Reef",
+         "snippet": "All 212 passengers of the ferry Marren were taken off by lifeboat. The ship was on its way from Port Ansel to Lorne Bay."
+        }
+       },
+       {
+        "day": "2026-12-09",
+        "what": "The coast guard puts the oil leak at 40 tonnes; booms protect the seal colony.",
+        "cite": {
+         "id": "p115",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/marren-oil",
+         "url": "http://tallowwire.example/marren-oil",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-09T06:03:46.000Z",
+         "title": "Marren leaks 40 tonnes of oil",
+         "snippet": "The coast guard puts the oil lost from the grounded ferry Marren at 40 tonnes. Booms protect the seal colony."
+        }
+       },
+       {
+        "day": "2026-12-12",
+        "what": "The figure is raised to 115 tonnes after a missed second tank is found.",
+        "cite": {
+         "id": "p161",
+         "kind": "post",
+         "key": "bay:http://baypost.example/marren-oil-revised",
+         "url": "http://baypost.example/marren-oil-revised",
+         "author": "",
+         "feed": "Bay Post",
+         "time": "2026-12-11T20:57:46.000Z",
+         "title": "Marren spill far larger than first said: 115 tonnes",
+         "snippet": "The coast guard now says 115 tonnes of oil leaked from the ferry Marren, not 40. A second tank had been missed."
+        }
+       },
+       {
+        "day": "2026-12-16",
+        "what": "The salvage ship Ox Head arrives and waits for the next spring tide.",
+        "cite": {
+         "id": "p242",
+         "kind": "post",
+         "key": "bay:http://baypost.example/marren-salvage",
+         "url": "http://baypost.example/marren-salvage",
+         "author": "",
+         "feed": "Bay Post",
+         "time": "2026-12-16T01:21:46.000Z",
+         "title": "Salvage ship reaches the Marren",
+         "snippet": "The salvage ship Ox Head arrived at Skerry Reef and will try to pull the Marren off at the next spring tide."
+        }
+       },
+       {
+        "day": "2026-12-20",
+        "what": "The Marren comes off the reef at 5.20 am and is towed towards Lorne Bay for repairs.",
+        "cite": {
+         "id": "p312",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/marren-refloated",
+         "url": "http://tallowwire.example/marren-refloated",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-20T05:09:46.000Z",
+         "title": "Ferry Marren refloated",
+         "snippet": "The Marren came off Skerry Reef at 5.20 am on the high tide and is being towed to Lorne Bay for repairs."
+        }
+       },
+       {
+        "day": "2026-12-23",
+        "what": "The captain is suspended as the inquiry opens; the log shows autopilot was on two minutes before impact.",
+        "cite": {
+         "id": "p362",
+         "kind": "post",
+         "key": "herald:http://anselherald.example/marren-inquiry",
+         "url": "http://anselherald.example/marren-inquiry",
+         "author": "",
+         "feed": "Ansel Herald",
+         "time": "2026-12-22T16:21:46.000Z",
+         "title": "Marren captain suspended as inquiry opens",
+         "snippet": "The maritime court opened its inquiry into the Marren grounding. The ship's log shows autopilot was on two minutes before it hit the reef."
+        }
+       }
+      ]
+     },
+     {
+      "label": "The teachers' pay dispute",
+      "summary": "It took twelve days to go from strike vote to settlement. Teachers asked for 9 percent and accepted 6 percent over two years, plus four training days.",
+      "beats": [
+       {
+        "day": "2026-12-10",
+        "what": "81 percent of the union votes to strike for 9 percent more pay.",
+        "cite": {
+         "id": "p132",
+         "kind": "post",
+         "key": "herald:http://anselherald.example/teach-ballot",
+         "url": "http://anselherald.example/teach-ballot",
+         "author": "",
+         "feed": "Ansel Herald",
+         "time": "2026-12-10T07:33:46.000Z",
+         "title": "Teachers vote to strike over pay",
+         "snippet": "81 percent of the teachers' union voted for a strike. It asks for 9 percent more pay."
+        }
+       },
+       {
+        "day": "2026-12-14",
+        "what": "A one-day walkout closes about 1,300 schools; the minister calls 9 percent 'out of reach'.",
+        "cite": {
+         "id": "p206",
+         "kind": "post",
+         "key": "herald:http://anselherald.example/teach-walkout",
+         "url": "http://anselherald.example/teach-walkout",
+         "author": "",
+         "feed": "Ansel Herald",
+         "time": "2026-12-14T08:45:46.000Z",
+         "title": "Schools shut for a day as teachers walk out",
+         "snippet": "About 1,300 schools closed. The education minister called the claim for 9 percent 'out of reach'."
+        }
+       },
+       {
+        "day": "2026-12-18",
+        "what": "Both sides meet with a mediator, their first talks in three weeks.",
+        "cite": {
+         "id": "p266",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/teach-talks",
+         "url": "http://tallowwire.example/teach-talks",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-17T16:03:46.000Z",
+         "title": "Teachers and ministry back at the table",
+         "snippet": "Both sides meet for the first time in three weeks, with a mediator."
+        }
+       },
+       {
+        "day": "2026-12-22",
+        "what": "The union accepts 6 percent over two years and four extra training days, and drops the strike plan.",
+        "cite": {
+         "id": "p340",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/teach-deal",
+         "url": "http://tallowwire.example/teach-deal",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-21T16:15:46.000Z",
+         "title": "Teachers accept 6 percent",
+         "snippet": "The union accepted 6 percent over two years and four extra training days. The strike plan is dropped."
+        }
+       }
+      ]
+     },
+     {
+      "label": "Sodium batteries: from lab bench to car maker",
+      "summary": "A university result on 5 December was followed by funding, a bus, a grid order, state money and a car maker's commitment, all between 16 and 23 December. Solvane is the company behind most of it.",
+      "beats": [
+       {
+        "day": "2026-12-05",
+        "what": "A Port Ansel university team reports a sodium battery that keeps 80 percent of its charge after 1,000 cycles.",
+        "cite": {
+         "id": "p37",
+         "kind": "post",
+         "key": "science:http://fieldnotes.example/sodium-1",
+         "url": "http://fieldnotes.example/sodium-1",
+         "author": "",
+         "feed": "Field Notes",
+         "time": "2026-12-05T07:03:46.000Z",
+         "title": "Lab makes a battery from table salt's sodium",
+         "snippet": "A university team in Port Ansel built a sodium battery that kept 80 percent of its charge after 1,000 cycles."
+        }
+       },
+       {
+        "day": "2026-12-16",
+        "what": "Solvane raises 90 million marks for a pilot line in Lorne Bay.",
+        "cite": {
+         "id": "p240",
+         "kind": "post",
+         "key": "circuit:http://circuitdaily.example/sodium-2",
+         "url": "http://circuitdaily.example/sodium-2",
+         "author": "",
+         "feed": "Circuit Daily",
+         "time": "2026-12-16T01:15:46.000Z",
+         "title": "Sodium battery maker Solvane raises 90 million marks",
+         "snippet": "Solvane will build a pilot line for sodium battery cells in Lorne Bay."
+        }
+       },
+       {
+        "day": "2026-12-20",
+        "what": "Lorne Bay puts a bus with a Solvane battery on line 12.",
+        "cite": {
+         "id": "p306",
+         "kind": "post",
+         "key": "circuit:http://circuitdaily.example/sodium-4",
+         "url": "http://circuitdaily.example/sodium-4",
+         "author": "",
+         "feed": "Circuit Daily",
+         "time": "2026-12-19T23:03:46.000Z",
+         "title": "First bus runs on a sodium battery",
+         "snippet": "Lorne Bay put a bus with a Solvane sodium battery on line 12."
+        }
+       },
+       {
+        "day": "2026-12-21",
+        "what": "The grid operator orders a 200-megawatt-hour battery park from Solvane, its largest storage order.",
+        "cite": {
+         "id": "p327",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/sodium-5",
+         "url": "http://tallowwire.example/sodium-5",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-20T22:39:46.000Z",
+         "title": "Grid operator orders sodium battery park",
+         "snippet": "The grid operator ordered a 200-megawatt-hour sodium battery park from Solvane, its largest storage order."
+        }
+       },
+       {
+        "day": "2026-12-23",
+        "what": "The government sets aside 300 million for plants that open before 2029.",
+        "cite": {
+         "id": "p368",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/sodium-10",
+         "url": "http://tallowwire.example/sodium-10",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-22T21:39:46.000Z",
+         "title": "Government sets aside 300 million for sodium battery plants",
+         "snippet": "The money goes to plants that open before 2029."
+        }
+       },
+       {
+        "day": "2026-12-23",
+        "what": "Ostrand says its cheapest car will get a sodium battery from 2028.",
+        "cite": {
+         "id": "p378",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/sodium-13",
+         "url": "http://tallowwire.example/sodium-13",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-23T12:57:46.000Z",
+         "title": "Carmaker Ostrand picks sodium battery for its small car",
+         "snippet": "Ostrand's cheapest car will get a sodium battery from 2028."
+        }
+       }
+      ]
+     }
+    ],
+    "callbacks": [
+     {
+      "today": {
+       "id": "p399",
+       "kind": "post",
+       "key": "bay:http://baypost.example/port-still-shut",
+       "url": "http://baypost.example/port-still-shut",
+       "author": "",
+       "feed": "Bay Post",
+       "time": "2026-12-24T07:27:46.000Z",
+       "title": "Lorne Bay port still shut",
+       "snippet": "The port of Lorne Bay is still closed and will stay so until at least February, the harbour master said. The broken crane blocks the only deep berth."
+      },
+      "past": {
+       "id": "p136",
+       "kind": "post",
+       "key": "bay:http://baypost.example/port-promise",
+       "url": "http://baypost.example/port-promise",
+       "author": "",
+       "feed": "Bay Post",
+       "time": "2026-12-10T13:09:46.000Z",
+       "title": "Minister: Lorne Bay port open again within ten days",
+       "snippet": "Harbour minister Edda Quill promised that the port of Lorne Bay, shut since the crane collapse, would open again within ten days."
+      },
+      "connection": "A broken promise. On 11 December harbour minister Edda Quill said Lorne Bay port would reopen within ten days, which meant by 21 December. Today the harbour master says it stays shut until at least February."
+     },
+     {
+      "today": {
+       "id": "p378",
+       "kind": "post",
+       "key": "wire:http://tallowwire.example/sodium-13",
+       "url": "http://tallowwire.example/sodium-13",
+       "author": "",
+       "feed": "Tallow Wire",
+       "time": "2026-12-23T12:57:46.000Z",
+       "title": "Carmaker Ostrand picks sodium battery for its small car",
+       "snippet": "Ostrand's cheapest car will get a sodium battery from 2028."
+      },
+      "past": {
+       "id": "p280",
+       "kind": "post",
+       "key": "ledger:http://ledger.example/sodium-3",
+       "url": "http://ledger.example/sodium-3",
+       "author": "",
+       "feed": "The Ledger",
+       "time": "2026-12-18T12:45:46.000Z",
+       "title": "Why carmakers look at the sodium battery",
+       "snippet": "A sodium battery costs about 30 percent less than a lithium one, analysts say, but is heavier."
+      },
+      "connection": "On 18 December The Ledger explained why car makers were looking at sodium batteries: about 30 percent cheaper than lithium, but heavier. Six days later Ostrand has picked one, for its cheapest car."
+     },
+     {
+      "today": {
+       "id": "p379",
+       "kind": "post",
+       "key": "science:http://fieldnotes.example/sodium-16",
+       "url": "http://fieldnotes.example/sodium-16",
+       "author": "",
+       "feed": "Field Notes",
+       "time": "2026-12-23T14:27:46.000Z",
+       "title": "What a sodium battery cannot do yet",
+       "snippet": "Its energy density is a fifth lower than lithium's, so planes and long-range cars will wait."
+      },
+      "past": {
+       "id": "p342",
+       "kind": "post",
+       "key": "science:http://fieldnotes.example/sodium-8",
+       "url": "http://fieldnotes.example/sodium-8",
+       "author": "",
+       "feed": "Field Notes",
+       "time": "2026-12-21T17:51:46.000Z",
+       "title": "Cold is the sodium battery's strong side",
+       "snippet": "At minus 20 degrees a sodium battery kept 88 percent of its capacity in tests, a lithium one 61 percent."
+      },
+      "connection": "Field Notes gives the other side of its own story. On 22 December it reported sodium's strength in the cold (88 percent of capacity at minus 20, against 61 for lithium). Today it says energy density is a fifth lower, which rules out planes and long-range cars for now."
+     }
+    ],
+    "voices": [
+     {
+      "author": "Field Notes",
+      "pattern": "It wrote 7 of the 13 comet posts up to 12 December, then dropped the subject. This week it has turned to what sodium batteries do well and badly.",
+      "cites": [
+       {
+        "id": "p10",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-1",
+        "url": "http://fieldnotes.example/comet-1",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-03T22:51:46.000Z",
+        "title": "Comet Kestrel now visible to the naked eye",
+        "snippet": "Look west an hour after sunset."
+       },
+       {
+        "id": "p77",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-6",
+        "url": "http://fieldnotes.example/comet-6",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-07T06:39:46.000Z",
+        "title": "Comet Kestrel at its brightest",
+        "snippet": "It is now as bright as Jupiter."
+       },
+       {
+        "id": "p144",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-12",
+        "url": "http://fieldnotes.example/comet-12",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-11T02:45:46.000Z",
+        "title": "Comet Kestrel starts to fade",
+        "snippet": "It loses half its brightness every three days."
+       },
+       {
+        "id": "p162",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/comet-13",
+        "url": "http://fieldnotes.example/comet-13",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-11T22:09:46.000Z",
+        "title": "Last good night for Comet Kestrel",
+        "snippet": "From tomorrow you will need binoculars."
+       },
+       {
+        "id": "p342",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/sodium-8",
+        "url": "http://fieldnotes.example/sodium-8",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-21T17:51:46.000Z",
+        "title": "Cold is the sodium battery's strong side",
+        "snippet": "At minus 20 degrees a sodium battery kept 88 percent of its capacity in tests, a lithium one 61 percent."
+       },
+       {
+        "id": "p379",
+        "kind": "post",
+        "key": "science:http://fieldnotes.example/sodium-16",
+        "url": "http://fieldnotes.example/sodium-16",
+        "author": "",
+        "feed": "Field Notes",
+        "time": "2026-12-23T14:27:46.000Z",
+        "title": "What a sodium battery cannot do yet",
+        "snippet": "Its energy density is a fifth lower than lithium's, so planes and long-range cars will wait."
+       }
+      ]
+     },
+     {
+      "author": "The Ledger",
+      "pattern": "It had no sodium battery posts before 18 December and has run four since, moving from a cost explainer to lithium prices, Solvane's listing plan and supplier shares.",
+      "cites": [
+       {
+        "id": "p280",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-3",
+        "url": "http://ledger.example/sodium-3",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-18T12:45:46.000Z",
+        "title": "Why carmakers look at the sodium battery",
+        "snippet": "A sodium battery costs about 30 percent less than a lithium one, analysts say, but is heavier."
+       },
+       {
+        "id": "p334",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-6",
+        "url": "http://ledger.example/sodium-6",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-21T08:51:46.000Z",
+        "title": "Lithium price falls as sodium battery orders grow",
+        "snippet": "Lithium lost 11 percent this week. Traders point to the sodium battery orders."
+       },
+       {
+        "id": "p377",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-11",
+        "url": "http://ledger.example/sodium-11",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T09:27:46.000Z",
+        "title": "Solvane plans to go public on sodium battery boom",
+        "snippet": "Solvane wants to list its shares in spring at a value of about 2 billion marks."
+       },
+       {
+        "id": "p385",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/sodium-15",
+        "url": "http://ledger.example/sodium-15",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-23T18:45:46.000Z",
+        "title": "Sodium battery shares jump again",
+        "snippet": "Three suppliers of sodium battery materials rose more than 8 percent."
+       }
+      ]
+     },
+     {
+      "author": "Circuit Daily",
+      "pattern": "Amid its usual phone reviews and shop hacks, it has followed the sodium battery as a product since 16 December: funding, first bus, control chips and today's fire test.",
+      "cites": [
+       {
+        "id": "p240",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-2",
+        "url": "http://circuitdaily.example/sodium-2",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-16T01:15:46.000Z",
+        "title": "Sodium battery maker Solvane raises 90 million marks",
+        "snippet": "Solvane will build a pilot line for sodium battery cells in Lorne Bay."
+       },
+       {
+        "id": "p306",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-4",
+        "url": "http://circuitdaily.example/sodium-4",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-19T23:03:46.000Z",
+        "title": "First bus runs on a sodium battery",
+        "snippet": "Lorne Bay put a bus with a Solvane sodium battery on line 12."
+       },
+       {
+        "id": "p338",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-7",
+        "url": "http://circuitdaily.example/sodium-7",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-21T15:27:46.000Z",
+        "title": "Arda to make chips for sodium battery packs",
+        "snippet": "Arda Semiconductor will make the control chips for Solvane's sodium battery packs."
+       },
+       {
+        "id": "p384",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/sodium-14",
+        "url": "http://circuitdaily.example/sodium-14",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T18:15:46.000Z",
+        "title": "Fire test: sodium battery cells do not run away",
+        "snippet": "In the safety institute's test none of 50 sodium battery cells caught fire."
+       }
+      ]
+     },
+     {
+      "author": "Tallow Wire",
+      "pattern": "It keeps returning to barn fires: 16 in the archive, 7 of them in Lorne Bay, including four there since 17 December. No post gives a cause.",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-346",
+        "url": "http://tallowwire.example/local-346",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-03T13:57:46.000Z",
+        "title": "Lorne Bay: 47 firefighters at barn fire",
+        "snippet": "The barn burned down. No one was hurt and the animals were saved."
+       },
+       {
+        "id": "p65",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-306",
+        "url": "http://tallowwire.example/local-306",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-06T17:27:46.000Z",
+        "title": "Lorne Bay: 29 firefighters at barn fire",
+        "snippet": "The barn burned down. No one was hurt and the animals were saved."
+       },
+       {
+        "id": "p80",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-273",
+        "url": "http://tallowwire.example/local-273",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-07T16:09:46.000Z",
+        "title": "Lorne Bay: 38 firefighters at barn fire",
+        "snippet": "The barn burned down. No one was hurt and the animals were saved."
+       },
+       {
+        "id": "p259",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-131",
+        "url": "http://tallowwire.example/local-131",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-17T03:21:46.000Z",
+        "title": "Lorne Bay: 5 firefighters at barn fire",
+        "snippet": "The barn burned down. No one was hurt and the animals were saved."
+       },
+       {
+        "id": "p278",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-115",
+        "url": "http://tallowwire.example/local-115",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-18T07:39:46.000Z",
+        "title": "Lorne Bay: 43 firefighters at barn fire",
+        "snippet": "The barn burned down. No one was hurt and the animals were saved."
+       },
+       {
+        "id": "p346",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-46",
+        "url": "http://tallowwire.example/local-46",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-22T01:45:46.000Z",
+        "title": "Lorne Bay: 35 firefighters at barn fire",
+        "snippet": "The barn burned down. No one was hurt and the animals were saved."
+       },
+       {
+        "id": "p374",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/local-20",
+        "url": "http://tallowwire.example/local-20",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T06:15:46.000Z",
+        "title": "Lorne Bay: 25 firefighters at barn fire",
+        "snippet": "The barn burned down. No one was hurt and the animals were saved."
+       }
+      ]
+     }
+    ],
+    "blind_spots": [
+     "Nothing on the coast or the seal colony since the Marren spill was raised to 115 tonnes on 12 December.",
+     "The Marren was being towed to Lorne Bay for repairs, but that port is shut until at least February; no feed says where the ship is now, or what the closure costs the town.",
+     "Solvane is behind the bus, the grid order, the plant and the planned listing, yet no feed asks whether a company that was funding a pilot line on 16 December can deliver it all."
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 27834,
+    "completion_tokens": 5384,
+    "prompt_tokens_details": {
+     "cached_tokens": 1339
+    }
+   },
+   "finish": "stop",
+   "effort": "high",
+   "seconds": 42,
+   "tokens": 23886,
+   "timeline": {
+    "days": [
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-19",
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    "volume": [
+     19,
+     20,
+     19,
+     20,
+     18,
+     20,
+     19,
+     19,
+     19,
+     17,
+     21,
+     14,
+     19,
+     18,
+     18,
+     18,
+     19,
+     18,
+     21,
+     22,
+     23
+    ]
+   }
+  },
+  "finishedAt": "2026-12-24T10:28:35.058Z"
+ },
+ "archived": {
+  "posts": 401,
+  "articles": 0,
+  "editions": 1
+ },
+ "page": {
+  "title": "24 Dec: Sinkhole swallows Otterby market square, forcing 60 households out",
+  "text": "The Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 1 OF 10\n›\n\nTHURSDAY, 24 DECEMBER 2026\n\nSinkhole swallows Otterby market square, forcing 60 households out\n\nNobody was hurt, but old maps show a salt mine under the square and engineers are looking for more cavities.\n\nListen to today's paper\nabout 7 min\nSodium batteries\nComet Kestrel\nEverything else\n4 Dec\n8 Dec\n12 Dec\n16 Dec\n20 Dec\nToday\n\n3 weeks of archive, counted per day\n\nRISING\nSodium batteries\np. 7\nNEW TODAY\nOtterby sinkhole\np. 7\nGOING QUIET\nComet Kestrel\np. 7\nToday 24 posts and 0 articles from 6 feeds.\nMemory 21 days, 401 posts, 0 articles.\nThe trends desk read 27,834 of 1,000,000 tokens. Today's paper read 4,613.\nASK\nSinkhole swallows Otterby market square, forcing 60 households out\n\nAhole 30 metres wide opened in the market square of Otterby at 4 am.1 Nobody was hurt, but 60 households had to leave.1\n\nMaps from 1911 show a salt mine under the square, the town archive says.2 Engineers are now looking for more cavities.2\n\nINSIDE TODAY: THE INDEX IS ON PAGE 2 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 2 OF 10\n›\nPAGE 2\nInside today\nTHURSDAY 24 DECEMBER\n3\nLOCAL\nLorne Bay's port stays shut, Lower Corrie pumps out cellars and delays a vote, and Winnock's road works drag on.\n6 STORIES, PAGE 3\n4\nTECHNOLOGY\nOstrand chooses sodium batteries, 50 cells pass a fire test, supplier shares rise, and a shoe shop loses 7500 customers' data.\n7 STORIES, PAGE 4\n5\nBUSINESS\nA potato importer cuts 21 jobs in Tarn Hill, honey rises 20 percent, and a Fellgate olive chain plans two shops.\n4 STORIES, PAGE 5\n6\nMORE NEWS\nAlso today: Science, Culture and Sport.\n5 STORIES, PAGE 6\n7\nTRENDS\nWhat is rising, what is new today and what is going quiet across your feeds.\n8\nTHE LONG VIEW\nStories that kept developing, today against the past, voices to watch, and what your feeds are missing.\n9\nYOUR FEEDS\nWhat each feed carried today, feed by feed.\n10\nREFERENCES\nThe 54 posts and articles the paper cites, numbered as they appear.\nTURN TO PAGE 3 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 3 OF 10\n›\nPAGE 3\nLocal\nTHURSDAY 24 DECEMBER\n\nLorne Bay's port stays shut, Lower Corrie pumps out cellars and delays a vote, and Winnock's road works drag on.\n\nLorne Bay port to stay shut until at least February\n\nThe port of Lorne Bay is still closed and will stay so until at least February, the harbour master said.3 A broken crane is blocking the only deep berth.3\n\nRain floods cellars in Lower Corrie\n\nRain flooded cellars in Lower Corrie.4 Nine of them were pumped out overnight.4\n\nWinnock road works to last 36 weeks longer\n\nRoad works in Winnock will take 36 weeks longer than planned.5 The contractor found an old water pipe under the road.5\n\nLower Corrie council puts off vote on market hours\n\nLower Corrie council argued over market hours for 18 hours.6 The vote was then put off.6\n\nBramhope opens 25 new bus shelters\n\nBramhope has opened 25 new bus shelters, which the city says have benches and lights.7 The work cost 650 marks for each shelter.7\n\nWinnock company fined over bin collection\n\nA court has fined a company from Winnock over bin collection.8 It must pay 650 marks.8\n\nTURN TO PAGE 4 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 4 OF 10\n›\nPAGE 4\nTechnology\nTHURSDAY 24 DECEMBER\n\nOstrand chooses sodium batteries, 50 cells pass a fire test, supplier shares rise, and a shoe shop loses 7500 customers' data.\n\nOstrand picks sodium battery for its cheapest car\n\nCarmaker Ostrand has chosen a sodium battery for its small car.9 The model, the cheapest it sells, will get the battery from 2028.9\n\nNo sodium cells catch fire in safety test\n\nNone of 50 sodium battery cells caught fire in a test by the safety institute.10 Circuit Daily reports that the cells do not run away.10\n\nSodium battery suppliers' shares jump again\n\nShares in three suppliers of sodium battery materials rose more than 8 percent.11 The Ledger describes it as another jump for the sector.11\n\nSodium batteries still too weak for planes and long trips\n\nA sodium battery's energy density is a fifth lower than lithium's, Field Notes reports.12 That means planes and long-range cars will have to wait.12\n\nHackers take data of 7500 shoe shop customers\n\nAn online shop for shoes has been hacked.13 The names and addresses of 7500 customers were taken.13\n\nBramhope studio sells 900 copies of apple puzzle game\n\nA game studio from Bramhope has sold 900 copies of its puzzle game about apples.14 The game took 39 months to make.14\n\nReview: 7500-mark phone has a good camera\n\nCircuit Daily has reviewed a phone that costs 7500 marks.15 It found the camera good and says the battery lasts 10 hours.15\n\nTURN TO PAGE 5 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 5 OF 10\n›\nPAGE 5\nBusiness\nTHURSDAY 24 DECEMBER\n\nA potato importer cuts 21 jobs in Tarn Hill, honey rises 20 percent, and a Fellgate olive chain plans two shops.\n\nPotato importer closes Tarn Hill depot, cutting 21 jobs\n\nApotato importer is closing its depot in Tarn Hill.16 The closure costs 21 people their jobs.16\n\nHoney prices rise 20 percent after dry autumn\n\nHoney is up 20 percent in the latest farm prices.17 Traders name the dry autumn as the cause.17\n\nFellgate olive retailer lifts sales 16 percent\n\nA Fellgate retail chain that sells mostly olives has reported 16 percent more sales.18 It plans two new shops.18\n\nFishers land 40 tonnes of herring\n\nFishers have landed 40 tonnes of herring.19 It was a good night, says Karl Benning.19\n\nTURN TO PAGE 6 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 6 OF 10\n›\nPAGE 6\nMore news\nTHURSDAY 24 DECEMBER\n\nAlso today: Science, Culture and Sport.\n\nSCIENCE\n\n22 new beetle species found near Tarn Hill\n\nTwenty-two new beetle species have been found near Tarn Hill.20 The largest is blue and as long as a thumb.20\n\nSCIENCE\n\nTrackers follow Tarn Hill's owls\n\nResearchers studying how Tarn Hill's owls find their way have put trackers on 46 birds.21 The post gives no findings.21\n\nSCIENCE\n\nApples have no effect on sleep, study finds\n\nA study of apples and sleep found no effect.22 It followed 43 volunteers.22\n\nCULTURE\n\nTomas Reill to lead the national archive\n\nTomas Reill has been appointed head of the national archive.23 The appointment is for 38 years.23\n\nSPORT\n\nInes Morrow breaks Ossara half-marathon record\n\nInes Morrow has broken the Ossara half-marathon record.24 The old mark had stood for 7 years.24\n\nTURN TO PAGE 7 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 7 OF 10\n›\nPAGE 7\nTrends\nTHURSDAY 24 DECEMBER\n\nWhat is rising, what is new today and what is going quiet, read across 3 weeks of archive. Each line is the share of posts that mention the trend, counted only in the feeds that carry it and only from when they began; a trend too thin to measure has no line.\n\nRISING\nSodium batteries\nOne lab story on 5 December, then nothing until Solvane raised 90 million marks on 16 December. There were 3 posts from 16 to 20 December, and 12 since 21 December, 4 of them in today's batch. All six feeds have now covered it, and the subject has moved from lab results to grid orders, 300 million in state money, a planned share listing and a carmaker's choice.10,11,25,26,27,28,29,30,31,32,33,34\nNEW TODAY\nOtterby sinkhole\nA hole 30 metres wide opened in Otterby's market square at 4 am. Nobody was hurt, but 60 households had to leave. By evening the town archive had pointed to 1911 maps showing a salt mine under the square, and engineers are looking for more cavities. Otterby appears nowhere earlier in the archive.1,2\nGOING QUIET\nComet Kestrel\n13 posts from 4 to 12 December, at least one every day, covering 9,000 people on the cape, full hotels, a probe flyby and a sold-out beer. Field Notes called 12 December the last good night without binoculars, and no feed has mentioned the comet since.35,36,37,38,39,40,41,42,43,44,45,46\n\nThe archive holds 401 posts from six feeds over 21 days (4 to 24 December 2026), about 19 a day, all headline-and-summary items with no linked articles.\n\nTURN TO PAGE 8 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 8 OF 10\n›\nPAGE 8\nThe long view\nTHURSDAY 24 DECEMBER\nSTORIES THAT KEPT DEVELOPING\n\nRead across the whole archive, so each step is dated by when your feeds carried it.\n\nThe ferry Marren: from grounding to inquiry\n\nThe Marren hit Skerry Reef on its way to Lorne Bay. All 212 passengers got off safely, but the oil spill proved almost three times the first estimate. The ship is now off the reef and the questions have turned to the captain and the autopilot.\n\nSun 6 Dec\nThe ferry runs aground on Skerry Reef and lifeboats take off all 212 passengers.\nWed 9 Dec\nThe coast guard puts the oil leak at 40 tonnes; booms protect the seal colony.\nSat 12 Dec\nThe figure is raised to 115 tonnes after a missed second tank is found.\nWed 16 Dec\nThe salvage ship Ox Head arrives and waits for the next spring tide.\nSun 20 Dec\nThe Marren comes off the reef at 5.20 am and is towed towards Lorne Bay for repairs.\nWed 23 Dec\nThe captain is suspended as the inquiry opens; the log shows autopilot was on two minutes before impact.\nThe teachers' pay dispute\n\nIt took twelve days to go from strike vote to settlement. Teachers asked for 9 percent and accepted 6 percent over two years, plus four training days.\n\nThu 10 Dec\n81 percent of the union votes to strike for 9 percent more pay.\nMon 14 Dec\nA one-day walkout closes about 1,300 schools; the minister calls 9 percent 'out of reach'.\nFri 18 Dec\nBoth sides meet with a mediator, their first talks in three weeks.\nTue 22 Dec\nThe union accepts 6 percent over two years and four extra training days, and drops the strike plan.\nSodium batteries: from lab bench to car maker\n\nA university result on 5 December was followed by funding, a bus, a grid order, state money and a car maker's commitment, all between 16 and 23 December. Solvane is the company behind most of it.\n\nSat 5 Dec\nA Port Ansel university team reports a sodium battery that keeps 80 percent of its charge after 1,000 cycles.\nWed 16 Dec\nSolvane raises 90 million marks for a pilot line in Lorne Bay.\nSun 20 Dec\nLorne Bay puts a bus with a Solvane battery on line 12.\nMon 21 Dec\nThe grid operator orders a 200-megawatt-hour battery park from Solvane, its largest storage order.\nWed 23 Dec\nThe government sets aside 300 million for plants that open before 2029.\nWed 23 Dec\nOstrand says its cheapest car will get a sodium battery from 2028.\nTODAY, AND WHAT CAME BEFORE\n\nPosts from today that answer, repeat or contradict something from earlier in the archive.\n\nBay Post, 11 Dec, 0:09\nMinister: Lorne Bay port open again within ten days\nBay Post, 24 Dec, 18:27\nLorne Bay port still shut\n\nA broken promise. On 11 December harbour minister Edda Quill said Lorne Bay port would reopen within ten days, which meant by 21 December. Today the harbour master says it stays shut until at least February.\n\nThe Ledger, 18 Dec, 23:45\nWhy carmakers look at the sodium battery\nTallow Wire, 23 Dec, 23:57\nCarmaker Ostrand picks sodium battery for its small car\n\nOn 18 December The Ledger explained why car makers were looking at sodium batteries: about 30 percent cheaper than lithium, but heavier. Six days later Ostrand has picked one, for its cheapest car.\n\nField Notes, 22 Dec, 4:51\nCold is the sodium battery's strong side\nField Notes, 24 Dec, 1:27\nWhat a sodium battery cannot do yet\n\nField Notes gives the other side of its own story. On 22 December it reported sodium's strength in the cold (88 percent of capacity at minus 20, against 61 for lithium). Today it says energy density is a fifth lower, which rules out planes and long-range cars for now.\n\nVOICES TO WATCH\nField Notes. It wrote 7 of the 13 comet posts up to 12 December, then dropped the subject. This week it has turned to what sodium batteries do well and badly.12,31,36,41,45,46\nThe Ledger. It had no sodium battery posts before 18 December and has run four since, moving from a cost explainer to lithium prices, Solvane's listing plan and supplier shares.11,27,30,34\nCircuit Daily. Amid its usual phone reviews and shop hacks, it has followed the sodium battery as a product since 16 December: funding, first bus, control chips and today's fire test.10,26,28,47\nTallow Wire. It keeps returning to barn fires: 16 in the archive, 7 of them in Lorne Bay, including four there since 17 December. No post gives a cause.48,49,50,51,52,53,54\nWHAT YOUR FEEDS ARE MISSING\nNothing on the coast or the seal colony since the Marren spill was raised to 115 tonnes on 12 December.\nThe Marren was being towed to Lorne Bay for repairs, but that port is shut until at least February; no feed says where the ship is now, or what the closure costs the town.\nSolvane is behind the bus, the grid order, the plant and the planned listing, yet no feed asks whether a company that was funding a pilot line on 16 December can deliver it all.\nTURN TO PAGE 9 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 9 OF 10\n›\nPAGE 9\nYour feeds\nTHURSDAY 24 DECEMBER\n\nWhat each feed carried today, and the themes the editor read in it.\n\nTallow Wire\n\n74 read, 74 new\n\nOtterby sinkhole\nOstrand's sodium battery car\nLower Corrie flooding\nNational archive appointment\nWinnock bin collection fine\nAnsel Herald\n\n75 read, 75 new\n\nSalt mine under Otterby\nWinnock road works\nLower Corrie market hours\nBramhope bus shelters\nThe Ledger\n\n61 read, 61 new\n\nSodium battery shares\nTarn Hill depot closure\nHoney prices\nFellgate retail sales\nCircuit Daily\n\n61 read, 61 new\n\nSodium battery fire test\nShoe shop hack\nBramhope puzzle game\nPhone review\nField Notes\n\n67 read, 67 new\n\nSodium battery limits\nTarn Hill beetles and owls\nApples and sleep study\nBay Post\n\n63 read, 63 new\n\nLorne Bay port closure\nHerring catch\nOssara half-marathon record\nTURN TO PAGE 10 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nLOCAL\nTECHNOLOGY\nBUSINESS\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 10 OF 10\n›\nPAGE 10\nReferences\nTHURSDAY 24 DECEMBER\nFRONT PAGE\n1\nSinkhole swallows Otterby market square\nTallow Wire, 24 Dec 2026\np.1 p.7\n2\nOtterby: old salt mine under the square\nAnsel Herald, 24 Dec 2026\np.1 p.7\nLOCAL\n3\nLorne Bay port still shut\nBay Post, 24 Dec 2026\np.3\n4\nRain floods cellars in Lower Corrie\nTallow Wire, 24 Dec 2026\np.3\n5\nRoad works in Winnock last 36 weeks longer\nAnsel Herald, 24 Dec 2026\np.3\n6\nLower Corrie council argues over market hours\nAnsel Herald, 23 Dec 2026\np.3\n7\nBramhope opens 25 new bus shelters\nAnsel Herald, 24 Dec 2026\np.3\n8\nCourt fines company over bin collection\nTallow Wire, 23 Dec 2026\np.3\nTECHNOLOGY\n9\nCarmaker Ostrand picks sodium battery for its small car\nTallow Wire, 23 Dec 2026\np.4\n10\nFire test: sodium battery cells do not run away\nCircuit Daily, 23 Dec 2026\np.4 p.7 p.8\n11\nSodium battery shares jump again\nThe Ledger, 23 Dec 2026\np.4 p.7 p.8\n12\nWhat a sodium battery cannot do yet\nField Notes, 23 Dec 2026\np.4 p.8\n13\nOnline shop for shoes hacked\nCircuit Daily, 24 Dec 2026\np.4\n14\nGame studio from Bramhope sells 900 copies\nCircuit Daily, 23 Dec 2026\np.4\n15\nReview: a phone for 7500 marks\nCircuit Daily, 23 Dec 2026\np.4\nBUSINESS\n16\nPotatoes importer closes Tarn Hill depot\nThe Ledger, 23 Dec 2026\np.5\n17\nFarm prices: honey up 20 percent\nThe Ledger, 23 Dec 2026\np.5\n18\nFellgate retailer reports 16 percent more sales\nThe Ledger, 23 Dec 2026\np.5\n19\nFishers land 40 tonnes of herring\nBay Post, 24 Dec 2026\np.5\nMORE NEWS\n20\n22 new beetle species found near Tarn Hill\nField Notes, 23 Dec 2026\np.6\n21\nHow Tarn Hill's owls find their way\nField Notes, 23 Dec 2026\np.6\n22\nStudy: apples and sleep\nField Notes, 24 Dec 2026\np.6\n23\nTomas Reill to lead the national archive\nTallow Wire, 24 Dec 2026\np.6\n24\nInes Morrow breaks Ossara half-marathon record\nBay Post, 24 Dec 2026\np.6\nTRENDS\n25\nLab makes a battery from table salt's sodium\nField Notes, 5 Dec 2026\np.7\n26\nSodium battery maker Solvane raises 90 million marks\nCircuit Daily, 16 Dec 2026\np.7 p.8\n27\nWhy carmakers look at the sodium battery\nThe Ledger, 18 Dec 2026\np.7 p.8\n28\nFirst bus runs on a sodium battery\nCircuit Daily, 19 Dec 2026\np.7 p.8\n29\nGrid operator orders sodium battery park\nTallow Wire, 20 Dec 2026\np.7\n30\nLithium price falls as sodium battery orders grow\nThe Ledger, 21 Dec 2026\np.7 p.8\n31\nCold is the sodium battery's strong side\nField Notes, 21 Dec 2026\np.7 p.8\n32\nSecond city wants sodium battery buses\nAnsel Herald, 22 Dec 2026\np.7\n33\nGovernment sets aside 300 million for sodium battery plants\nTallow Wire, 22 Dec 2026\np.7\n34\nSolvane plans to go public on sodium battery boom\nThe Ledger, 23 Dec 2026\np.7 p.8\n35\nWhere to watch Comet Kestrel tonight\nAnsel Herald, 3 Dec 2026\np.7\n36\nComet Kestrel now visible to the naked eye\nField Notes, 3 Dec 2026\np.7 p.8\n37\nThousands gather for Comet Kestrel\nTallow Wire, 4 Dec 2026\np.7\n38\nComet Kestrel grows a second tail\nField Notes, 5 Dec 2026\np.7\n39\nHotels full for Comet Kestrel\nBay Post, 6 Dec 2026\np.7\n40\nYour photos of Comet Kestrel\nAnsel Herald, 7 Dec 2026\np.7\n41\nComet Kestrel at its brightest\nField Notes, 7 Dec 2026\np.7 p.8\n42\nObservatory opens late for Comet Kestrel\nTallow Wire, 7 Dec 2026\np.7\n43\nProbe flies past Comet Kestrel\nField Notes, 8 Dec 2026\np.7\n44\nWater found in Comet Kestrel's tail\nField Notes, 9 Dec 2026\np.7\n45\nComet Kestrel starts to fade\nField Notes, 11 Dec 2026\np.7 p.8\n46\nLast good night for Comet Kestrel\nField Notes, 11 Dec 2026\np.7 p.8\nTHE LONG VIEW\n47\nArda to make chips for sodium battery packs\nCircuit Daily, 21 Dec 2026\np.8\n48\nLorne Bay: 47 firefighters at barn fire\nTallow Wire, 3 Dec 2026\np.8\n49\nLorne Bay: 29 firefighters at barn fire\nTallow Wire, 6 Dec 2026\np.8\n50\nLorne Bay: 38 firefighters at barn fire\nTallow Wire, 7 Dec 2026\np.8\n51\nLorne Bay: 5 firefighters at barn fire\nTallow Wire, 17 Dec 2026\np.8\n52\nLorne Bay: 43 firefighters at barn fire\nTallow Wire, 18 Dec 2026\np.8\n53\nLorne Bay: 35 firefighters at barn fire\nTallow Wire, 22 Dec 2026\np.8\n54\nLorne Bay: 25 firefighters at barn fire\nTallow Wire, 23 Dec 2026\np.8\nBACK TO THE FRONT PAGE ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:28. Today's paper took 33 s to write and the trends desk 42 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.",
+  "pages": 10,
+  "graphs": [
+   163.56719970703125
+  ]
+ },
+ "finishedAt": "2026-12-24T10:28:53.676Z"
+}

@@ -1,0 +1,10 @@
+# No model at all: hands each task a saved paper that passed, to show that the checks and the container work.
+jobs_dir: results
+n_concurrent_trials: 5
+agents:
+  - name: oracle
+verifier:
+  import_path: harbor_mp.verifier:PaperVerifier
+  kwargs: {judge: null}
+datasets:
+  - path: tasks

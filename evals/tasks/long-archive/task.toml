@@ -1,0 +1,17 @@
+schema_version = "1.4"
+
+[task]
+name = "morning-paper/long-archive"
+description = "Three weeks and about 400 posts: a rising topic, a faded one, a story in six steps, and small facts to find again"
+keywords = ["morning-paper"]
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 512

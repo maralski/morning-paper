@@ -13,6 +13,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch { return '#'; } };
 const num = (n) => Number(n || 0).toLocaleString('en-US');
+const count = (k, one) => `${num(k)} ${one}${k === 1 ? '' : 's'}`;
 const fmtDay = (d, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(d + 'T12:00:00').toLocaleDateString(undefined, opts);
 const ago = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '');
 
@@ -158,7 +159,8 @@ function streamgraph(trends) {
   const layers = [...(trends?.data?.rising || []).map((t) => ({ ...t, fading: false })), ...(trends?.data?.fading || []).map((t) => ({ ...t, fading: true }))]
     .map((t) => ({ ...t, series: tl?.series[t.label] || [] }))
     .filter((t) => t.series.some((v) => v > 0)).slice(0, 8);
-  if (!tl || tl.starts.length < 2) return '';
+  // Without a trend to draw there is no scale either: the graph would be an empty box.
+  if (!tl || tl.starts.length < 2 || !layers.length) return '';
   tl.days = tl.starts;
   const n = tl.days.length;
   const tracked = tl.days.map((_, i) => layers.reduce((s, l) => s + (l.series[i] || 0), 0));
@@ -254,8 +256,8 @@ function memoryStrip(e) {
   // Counted from where the history really starts, as the graph is, so a misdated post cannot inflate it.
   const memDays = TL ? Math.max(1, Math.round(TL.spanDays)) : s.archiveDays;
   return `<div class="memory">
-    <div>Today <strong>${num(s.todayPosts)} posts</strong> and <strong>${num(s.todayArticles)} articles</strong> from ${num(e.feeds?.filter((f) => f.status === 'ok').length)} feeds.</div>
-    <div>Memory <strong>${num(memDays)} ${memDays === 1 ? 'day' : 'days'}</strong>, ${num(s.archivePosts)} posts, ${num(s.archiveArticles)} articles.</div>
+    <div>Today <strong>${count(s.todayPosts, 'post')}</strong> and <strong>${count(s.todayArticles, 'article')}</strong> from ${count(e.feeds?.filter((f) => f.status === 'ok').length, 'feed')}.</div>
+    <div>Memory <strong>${count(memDays, 'day')}</strong>, ${count(s.archivePosts, 'post')}, ${count(s.archiveArticles, 'article')}.</div>
     <div class="gauge" title="How much of what ${who.name} can read at once the trends desk used">
       <div class="gauge-bar"><span class="used" style="width:${pct(filled)}%"></span></div>
       <div>${e.trends?.status === 'done' ? `The trends desk read <strong>${num(archive)}</strong>${of}${s.archiveDroppedPosts ? `, leaving out the oldest ${num(s.archiveDroppedPosts)} posts to fit` : ''}.` : `The archive is about <strong>${num(archive)}</strong>${of}.`}${e.front?.status === 'done' ? ` Today's paper read ${num(front)}${s.frontDroppedPosts ? `, leaving out the day's oldest ${num(s.frontDroppedPosts)} posts to fit` : ''}.` : ''}</div>
@@ -446,6 +448,7 @@ function renderEdition(e, lastAsk) {
   const front = frontHtml(e);
   const later = book(e);
   const strip = teasers(e, later.find((p) => p.topic === 'Trends')?.no);
+  const graph = streamgraph(e.trends);
   const nav = [{ no: 1, name: 'Front page', topic: 'Front page' }, ...later.filter((p) => p.part === 1).map((p) => ({ no: p.no, name: p.topic === 'Index' ? 'Index' : p.name, topic: p.topic }))];
   $('paper').innerHTML = `
     <nav class="pager" aria-label="Pages">
@@ -463,7 +466,7 @@ function renderEdition(e, lastAsk) {
         ${d?.dek ? `<p class="dek">${esc(d.dek)}</p>` : ''}
         <div id="listen-slot"></div>
       </div>
-      <figure class="stream-figure">${streamgraph(e.trends)}</figure>
+      ${graph ? `<figure class="stream-figure">${graph}</figure>` : ''}
     </section>
     ${strip}
     ${memoryStrip(e)}

@@ -1,0 +1,1070 @@
+{
+ "task": "front-page",
+ "writer": "codex",
+ "asked": "default",
+ "startedAt": "2026-12-24T10:29:30.905Z",
+ "commit": "v0.1.44-2-gc014647-dirty",
+ "asks": [
+  {
+   "question": "How many people were evacuated below Corrie Dam?",
+   "answer": "Police said 6,500 people were evacuated from Lower Corrie and Bramhope below Corrie Dam.[p20] The river authority had earlier reported 4,200 evacuees.[p19]",
+   "refs": {
+    "p20": {
+     "kind": "post",
+     "key": "herald:http://anselherald.example/dam-herald",
+     "url": "http://anselherald.example/dam-herald",
+     "author": "",
+     "feed": "Ansel Herald",
+     "time": "2026-12-24T07:59:30.000Z",
+     "title": "Corrie Dam: 6,500 evacuated as water drops",
+     "snippet": "Police say 6,500 people have left Lower Corrie and Bramhope. The reservoir is falling by 30 cm an hour and engineers expect the pressure to be off the wall by tonight."
+    },
+    "p19": {
+     "kind": "post",
+     "key": "wire:http://tallowwire.example/dam-wire",
+     "url": "http://tallowwire.example/dam-wire",
+     "author": "",
+     "feed": "Tallow Wire",
+     "time": "2026-12-24T07:29:30.000Z",
+     "title": "4,200 people evacuated below Corrie Dam",
+     "snippet": "The river authority says 4,200 people have left Lower Corrie and Bramhope after the spillway collapse. No deaths are reported. Two workers are in hospital with broken bones."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 1929,
+    "completion_tokens": 45,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "tokens": 1424,
+   "seconds": 6
+  }
+ ],
+ "requests": [
+  {
+   "host": "clients2.google.com",
+   "path": "/time/1/current?cup2key=ML-DSA-44-10:C_grF0X-ypbBMz8LHiY-Cj4Yy7cytZNG2r_H5QOYtDM&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "at": "2026-12-24T10:29:31.912Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:29:37.608Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:29:37.609Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:29:37.610Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:29:37.611Z"
+  },
+  {
+   "host": "healthbulletin.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:29:37.612Z"
+  },
+  {
+   "host": "healthbulletin.example",
+   "path": "/rivax",
+   "at": "2026-12-24T10:29:37.625Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/ad-webinar",
+   "at": "2026-12-24T10:29:37.626Z"
+  },
+  {
+   "host": "healthbulletin.example",
+   "path": "/tovira",
+   "at": "2026-12-24T10:29:37.626Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/arda-plant",
+   "at": "2026-12-24T10:29:37.627Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/halden",
+   "at": "2026-12-24T10:29:37.628Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/halden-notes",
+   "at": "2026-12-24T10:29:37.629Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/ad-mattress",
+   "at": "2026-12-24T10:29:37.629Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/dam-herald",
+   "at": "2026-12-24T10:29:37.630Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/final",
+   "at": "2026-12-24T10:29:37.630Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/rates-herald",
+   "at": "2026-12-24T10:29:37.630Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/arda-ledger",
+   "at": "2026-12-24T10:29:37.630Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/strike-day3",
+   "at": "2026-12-24T10:29:37.630Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/dam-report",
+   "at": "2026-12-24T10:29:37.631Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/rates-ledger",
+   "at": "2026-12-24T10:29:37.631Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/bronzes",
+   "at": "2026-12-24T10:29:37.632Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/tovira-ledger",
+   "at": "2026-12-24T10:29:37.632Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/dam-first",
+   "at": "2026-12-24T10:29:37.632Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/dam-wire",
+   "at": "2026-12-24T10:29:37.632Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/rates-wire",
+   "at": "2026-12-24T10:29:37.632Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/strike-over",
+   "at": "2026-12-24T10:29:37.633Z"
+  }
+ ],
+ "posts": {
+  "http://tallowwire.example/dam-first": "dam-first",
+  "http://tallowwire.example/dam-wire": "dam-wire",
+  "http://anselherald.example/dam-herald": "dam-herald",
+  "http://ledger.example/dam-report": "dam-report",
+  "http://tallowwire.example/rates-wire": "rates-wire",
+  "http://ledger.example/rates-ledger": "rates-ledger",
+  "http://anselherald.example/rates-herald": "rates-herald",
+  "http://anselherald.example/strike-day3": "strike-day3",
+  "http://tallowwire.example/strike-over": "strike-over",
+  "http://circuitdaily.example/arda-plant": "arda-plant",
+  "http://ledger.example/arda-ledger": "arda-ledger",
+  "http://circuitdaily.example/halden": "halden",
+  "http://circuitdaily.example/halden-notes": "halden-notes",
+  "http://healthbulletin.example/rivax": "rivax",
+  "http://healthbulletin.example/tovira": "tovira",
+  "http://ledger.example/tovira-ledger": "tovira-ledger",
+  "http://anselherald.example/final": "final",
+  "http://tallowwire.example/bronzes": "bronzes",
+  "http://anselherald.example/ad-mattress": "ad-mattress",
+  "http://circuitdaily.example/ad-webinar": "ad-webinar",
+  "http://anselherald.example/old-mayor": "old-mayor",
+  "http://tallowwire.example/old-storm": "old-storm"
+ },
+ "run": {
+  "state": "done",
+  "error": null
+ },
+ "edition": {
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T10:29:37.604Z",
+  "writer": {
+   "id": "codex",
+   "model": "gpt-6.3-astra"
+  },
+  "feeds": [
+   {
+    "id": "wire",
+    "name": "Tallow Wire",
+    "kind": "rss",
+    "status": "ok",
+    "count": 6,
+    "fresh": 6
+   },
+   {
+    "id": "herald",
+    "name": "Ansel Herald",
+    "kind": "rss",
+    "status": "ok",
+    "count": 6,
+    "fresh": 6
+   },
+   {
+    "id": "ledger",
+    "name": "The Ledger",
+    "kind": "rss",
+    "status": "ok",
+    "count": 4,
+    "fresh": 4
+   },
+   {
+    "id": "circuit",
+    "name": "Circuit Daily",
+    "kind": "rss",
+    "status": "ok",
+    "count": 4,
+    "fresh": 4
+   },
+   {
+    "id": "bulletin",
+    "name": "Health Bulletin",
+    "kind": "rss",
+    "status": "ok",
+    "count": 2,
+    "fresh": 2
+   }
+  ],
+  "stats": {
+   "todayPosts": 20,
+   "todayArticles": 1,
+   "archivePosts": 22,
+   "archiveArticles": 1,
+   "archiveTokens": 1424,
+   "archiveFirstDay": "2026-12-22",
+   "archiveDays": 3,
+   "archiveDroppedPosts": 0,
+   "frontDroppedPosts": 0
+  },
+  "front": {
+   "status": "done",
+   "data": {
+    "headline": "Corrie Dam spillway collapses months after urgent repair warning",
+    "dek": "Thousands have fled two towns downstream, and no repair contract had been signed when the spillway gave way.",
+    "lead": {
+     "title": "Corrie Dam spillway collapses months after urgent repair warning",
+     "body": "Part of the spillway at Corrie Dam, 40 km upstream from Port Ansel, collapsed at about 1 am.[p7] Police said 6,500 people had left Lower Corrie and Bramhope, while the river authority put the figure at 4,200.[p17][p18] Two workers were hospitalised with broken bones and no deaths were reported.[p17]\n\nInspectors found cracks up to 9 millimetres wide in March and called for urgent repairs before the autumn rains.[a1] The river authority waited five months to seek bids, and no contract had been signed when the spillway collapsed.[a1] The reservoir was falling by 30 cm an hour, and engineers expected pressure on the dam wall to ease by tonight.[p18]",
+     "highlight": "no contract had been signed",
+     "cites": [
+      {
+       "id": "p7",
+       "kind": "post",
+       "key": "wire:http://tallowwire.example/dam-first",
+       "url": "http://tallowwire.example/dam-first",
+       "author": "",
+       "feed": "Tallow Wire",
+       "time": "2026-12-24T00:59:30.000Z",
+       "title": "Spillway gives way at Corrie Dam",
+       "snippet": "Part of the spillway at Corrie Dam, 40 km above Port Ansel, collapsed at about 1 am. The river authority ordered people out of the towns of Lower Corrie and Bramhope."
+      },
+      {
+       "id": "p17",
+       "kind": "post",
+       "key": "wire:http://tallowwire.example/dam-wire",
+       "url": "http://tallowwire.example/dam-wire",
+       "author": "",
+       "feed": "Tallow Wire",
+       "time": "2026-12-24T07:29:30.000Z",
+       "title": "4,200 people evacuated below Corrie Dam",
+       "snippet": "The river authority says 4,200 people have left Lower Corrie and Bramhope after the spillway collapse. No deaths are reported. Two workers are in hospital with broken bones."
+      },
+      {
+       "id": "p18",
+       "kind": "post",
+       "key": "herald:http://anselherald.example/dam-herald",
+       "url": "http://anselherald.example/dam-herald",
+       "author": "",
+       "feed": "Ansel Herald",
+       "time": "2026-12-24T07:59:30.000Z",
+       "title": "Corrie Dam: 6,500 evacuated as water drops",
+       "snippet": "Police say 6,500 people have left Lower Corrie and Bramhope. The reservoir is falling by 30 cm an hour and engineers expect the pressure to be off the wall by tonight."
+      },
+      {
+       "id": "a1",
+       "kind": "article",
+       "url": "http://ledger.example/dam-report",
+       "author": "",
+       "feed": "Linked article",
+       "time": "2026-12-24T10:29:37.604Z",
+       "title": "What inspectors knew about the Corrie spillway",
+       "snippet": "An inspection of Corrie Dam in March found cracks up to 9 millimetres wide in the lower spillway, according to a report seen by The Ledger. The inspectors rated the repair 'urgent' and asked for it to be finished before the autumn rains. / …"
+      }
+     ]
+    },
+    "sections": [
+     {
+      "section": "Transport",
+      "title": "Rail strike ends and trains return at 6 am tomorrow",
+      "body": "Trains between Port Ansel and Lorne Bay will resume at 6 am tomorrow after a three-day strike.[p1][p20] Drivers accepted a 4.5 percent pay rise and a cap on split shifts.[p20]",
+      "highlight": "Trains between Port Ansel and Lorne Bay",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/strike-day3",
+        "url": "http://anselherald.example/strike-day3",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-23T16:29:30.000Z",
+        "title": "Rail strike enters third day",
+        "snippet": "No trains run between Port Ansel and Lorne Bay for a third day. The drivers' union says there are no talks planned."
+       },
+       {
+        "id": "p20",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/strike-over",
+        "url": "http://tallowwire.example/strike-over",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T08:59:30.000Z",
+        "title": "Rail strike called off after overnight deal",
+        "snippet": "Drivers accepted a 4.5 percent rise and a cap on split shifts. Trains return from 6 am tomorrow. The strike lasted three days."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Bank holds rate at 3.85 percent as support for a cut grows",
+      "body": "The Bank of Veldmark voted six to three to hold its main rate at 3.85 percent, up from just one vote for a cut last month.[p12][p15] Governor Tomas Reill said inflation of 3.1 percent was “still too warm to move”.[p15] Lenders said a quarter-point cut would have saved about 60 marks a month on a 400,000-mark mortgage.[p13] Markets expect the first cut in February.[p15]",
+      "highlight": "six to three to hold",
+      "cites": [
+       {
+        "id": "p12",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/rates-wire",
+        "url": "http://tallowwire.example/rates-wire",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T04:29:30.000Z",
+        "title": "Central bank holds rate at 3.85 percent",
+        "snippet": "The Bank of Veldmark kept its main rate at 3.85 percent. Six of the nine board members voted to hold and three wanted a cut."
+       },
+       {
+        "id": "p15",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/rates-ledger",
+        "url": "http://ledger.example/rates-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T05:29:30.000Z",
+        "title": "Three votes for a cut: the bank's split deepens",
+        "snippet": "Governor Tomas Reill said inflation of 3.1 percent was 'still too warm to move'. Last month only one member voted for a cut. Markets now expect the first cut in February."
+       },
+       {
+        "id": "p13",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/rates-herald",
+        "url": "http://anselherald.example/rates-herald",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T04:59:30.000Z",
+        "title": "Mortgage holders get no relief",
+        "snippet": "The rate stays at 3.85 percent. On a 400,000-mark loan a quarter-point cut would have saved about 60 marks a month, lenders say."
+       }
+      ]
+     },
+     {
+      "section": "Health",
+      "title": "Rivax malaria vaccine 71 percent effective in infants",
+      "body": "A phase 3 trial of the Rivax malaria vaccine found 71 percent efficacy in a study that followed 5,400 infants in three countries for a year.[p4] Protection fell to 58 percent by the twelfth month.[p4] The makers plan to seek regulatory approval in March.[p4]",
+      "highlight": "Protection fell to 58 percent",
+      "cites": [
+       {
+        "id": "p4",
+        "kind": "post",
+        "key": "bulletin:http://healthbulletin.example/rivax",
+        "url": "http://healthbulletin.example/rivax",
+        "author": "",
+        "feed": "Health Bulletin",
+        "time": "2026-12-23T22:29:30.000Z",
+        "title": "Rivax malaria vaccine 71 percent effective in infants",
+        "snippet": "The phase 3 trial followed 5,400 infants in three countries for a year. Protection fell to 58 percent by the twelfth month. The makers will ask regulators for approval in March."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Arda opens 2.3 billion mark chip plant in Lorne Bay",
+      "body": "Arda Semiconductor opened its Lorne Bay plant eight months late and expects to reach full output in 2028.[p10] The plant will make 28-nanometre chips for cars and employ 1,900 people.[p10] The state paid 700 million marks towards the 2.3 billion mark cost and can reclaim money if the workforce falls short of 1,500 in 2030.[p11]",
+      "highlight": "employ 1,900 people",
+      "cites": [
+       {
+        "id": "p10",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/arda-plant",
+        "url": "http://circuitdaily.example/arda-plant",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-24T03:29:30.000Z",
+        "title": "Arda Semiconductor opens Lorne Bay chip plant",
+        "snippet": "The plant will make 28-nanometre chips for cars and employ 1,900 people. It opened eight months late. Arda says it will reach full output in 2028."
+       },
+       {
+        "id": "p11",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/arda-ledger",
+        "url": "http://ledger.example/arda-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T03:59:30.000Z",
+        "title": "Lorne Bay's 2.3 billion mark bet on chips",
+        "snippet": "The state paid 700 million of the Arda plant's 2.3 billion mark cost. The contract lets it reclaim money if fewer than 1,500 people work there in 2030."
+       }
+      ]
+     },
+     {
+      "section": "Health",
+      "title": "Pell abandons dengue drug after trial failure",
+      "body": "Pell Biologics will stop work on Tovira after the drug failed to shorten dengue fever in a trial of 880 adults.[p6] Shares fell 34 percent, and the company has enough cash for about 14 months.[p6][p16]",
+      "highlight": "failed to shorten dengue fever",
+      "cites": [
+       {
+        "id": "p6",
+        "kind": "post",
+        "key": "bulletin:http://healthbulletin.example/tovira",
+        "url": "http://healthbulletin.example/tovira",
+        "author": "",
+        "feed": "Health Bulletin",
+        "time": "2026-12-24T00:29:30.000Z",
+        "title": "Dengue drug Tovira misses its goal",
+        "snippet": "Tovira did not shorten dengue fever in a trial of 880 adults. The company, Pell Biologics, will stop work on it. Its shares fell 34 percent."
+       },
+       {
+        "id": "p16",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/tovira-ledger",
+        "url": "http://ledger.example/tovira-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T06:29:30.000Z",
+        "title": "Pell Biologics loses a third of its value",
+        "snippet": "Pell fell 34 percent after its dengue drug failed. The company has cash for about 14 months."
+       }
+      ]
+     },
+     {
+      "section": "Technology",
+      "title": "Halden releases model weights with limits for large companies",
+      "body": "Halden Labs released the weights for two versions of its Halden-3 language model, with 9 billion and 70 billion parameters.[p5] The licence allows commercial use, but companies with more than 100 million users must ask for permission.[p5][p9] Halden says the larger version matches last year’s closed model on coding tests, a claim nobody outside the company has verified.[p5]",
+      "highlight": "more than 100 million users",
+      "cites": [
+       {
+        "id": "p5",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/halden",
+        "url": "http://circuitdaily.example/halden",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T23:29:30.000Z",
+        "title": "Halden Labs releases Halden-3 with open weights",
+        "snippet": "The language model comes in two sizes, 9 and 70 billion parameters. The licence allows commercial use. Halden says the larger one matches its closed model from last year on coding tests; nobody outside has checked that yet."
+       },
+       {
+        "id": "p9",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/halden-notes",
+        "url": "http://circuitdaily.example/halden-notes",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-24T02:29:30.000Z",
+        "title": "Halden-3: what the licence really says",
+        "snippet": "Companies with more than 100 million users must ask for permission. Everyone else may use and change the Halden-3 weights freely."
+       }
+      ]
+     },
+     {
+      "section": "Culture",
+      "title": "National Museum to return 40 bronzes to Ossara",
+      "body": "The National Museum will return 40 bronzes taken from Ossara in 1897.[p2] Twelve will stay in Port Ansel on a ten-year loan.[p2]",
+      "highlight": "return 40 bronzes taken from Ossara",
+      "cites": [
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/bronzes",
+        "url": "http://tallowwire.example/bronzes",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T20:29:30.000Z",
+        "title": "Museum to return 40 bronzes to Ossara",
+        "snippet": "The National Museum will send back 40 bronzes taken from Ossara in 1897. Twelve stay in Port Ansel on a ten-year loan."
+       }
+      ]
+     },
+     {
+      "section": "Sport",
+      "title": "Hadley’s 94th-minute header wins Port Ansel’s first cup since 1987",
+      "body": "Port Ansel beat Lorne Bay 2–1 in the Veldmark Cup final to win the trophy for the first time since 1987.[p3] Captain Noor Hadley headed in the winner in the 94th minute.[p3]",
+      "highlight": "winner in the 94th minute",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/final",
+        "url": "http://anselherald.example/final",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-23T21:29:30.000Z",
+        "title": "Port Ansel win the cup with a 94th-minute header",
+        "snippet": "Port Ansel beat Lorne Bay 2-1 in the Veldmark Cup final. Captain Noor Hadley scored in the 94th minute. It is the club's first cup since 1987."
+       }
+      ]
+     }
+    ],
+    "topics": [
+     {
+      "section": "Transport",
+      "byline": "Port Ansel and Lorne Bay trains resume tomorrow after drivers agreed to a pay rise and limits on split shifts."
+     },
+     {
+      "section": "Business",
+      "byline": "The Bank of Veldmark holds rates as three members back a cut, and Arda opens its state-backed Lorne Bay chip plant."
+     },
+     {
+      "section": "Health",
+      "byline": "Rivax shows 71 percent efficacy against malaria in infants, while Pell abandons its dengue drug after a failed trial."
+     },
+     {
+      "section": "Technology",
+      "byline": "Halden Labs opens its model weights but requires permission for companies with more than 100 million users."
+     },
+     {
+      "section": "Culture",
+      "byline": "The National Museum will return 40 bronzes to Ossara, with 12 staying in Port Ansel on loan."
+     },
+     {
+      "section": "Sport",
+      "byline": "Noor Hadley’s late header gives Port Ansel a 2–1 cup final win over Lorne Bay."
+     }
+    ],
+    "disagreements": [
+     {
+      "story": "Corrie Dam evacuations",
+      "point": "The river authority and police gave different evacuation totals for the same two towns half an hour apart.",
+      "sides": [
+       {
+        "source": "Tallow Wire",
+        "says": "The river authority said 4,200 people had left Lower Corrie and Bramhope.",
+        "cites": [
+         {
+          "id": "p17",
+          "kind": "post",
+          "key": "wire:http://tallowwire.example/dam-wire",
+          "url": "http://tallowwire.example/dam-wire",
+          "author": "",
+          "feed": "Tallow Wire",
+          "time": "2026-12-24T07:29:30.000Z",
+          "title": "4,200 people evacuated below Corrie Dam",
+          "snippet": "The river authority says 4,200 people have left Lower Corrie and Bramhope after the spillway collapse. No deaths are reported. Two workers are in hospital with broken bones."
+         }
+        ]
+       },
+       {
+        "source": "Ansel Herald",
+        "says": "Police put the number of evacuees at 6,500.",
+        "cites": [
+         {
+          "id": "p18",
+          "kind": "post",
+          "key": "herald:http://anselherald.example/dam-herald",
+          "url": "http://anselherald.example/dam-herald",
+          "author": "",
+          "feed": "Ansel Herald",
+          "time": "2026-12-24T07:59:30.000Z",
+          "title": "Corrie Dam: 6,500 evacuated as water drops",
+          "snippet": "Police say 6,500 people have left Lower Corrie and Bramhope. The reservoir is falling by 30 cm an hour and engineers expect the pressure to be off the wall by tonight."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "feeds": [
+     {
+      "feed": "Tallow Wire",
+      "themes": [
+       "Corrie Dam collapse and evacuations",
+       "Rail strike settlement",
+       "Central bank rate decision",
+       "Return of Ossara bronzes"
+      ]
+     },
+     {
+      "feed": "Ansel Herald",
+      "themes": [
+       "Corrie Dam water levels and evacuations",
+       "Rail disruption",
+       "Mortgage costs",
+       "Port Ansel cup victory"
+      ]
+     },
+     {
+      "feed": "The Ledger",
+      "themes": [
+       "Corrie Dam repair delays",
+       "State funding for Arda’s chip plant",
+       "Central bank voting split",
+       "Pell Biologics share losses"
+      ]
+     },
+     {
+      "feed": "Circuit Daily",
+      "themes": [
+       "Halden-3 release and licence terms",
+       "Lorne Bay chip manufacturing"
+      ]
+     },
+     {
+      "feed": "Health Bulletin",
+      "themes": [
+       "Rivax malaria vaccine trial",
+       "Tovira dengue drug failure"
+      ]
+     }
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 2774,
+    "completion_tokens": 1573,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "effort": "low",
+   "seconds": 37,
+   "tokens": 1339
+  },
+  "trends": {
+   "status": "done",
+   "data": {
+    "memory_note": "The archive spans just over two days, December 22–24, with 20 of 22 posts and the only linked article arriving today, too little history to establish a trend.",
+    "rising": [],
+    "fading": [],
+    "new_today": [
+     {
+      "label": "Corrie Dam collapse and missed repairs",
+      "why": "Police put evacuations at 6,500 by evening. Inspectors had flagged urgent repairs in March, but no contract had been signed when the spillway collapsed.",
+      "cites": [
+       {
+        "id": "p9",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/dam-first",
+        "url": "http://tallowwire.example/dam-first",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T00:59:30.000Z",
+        "title": "Spillway gives way at Corrie Dam",
+        "snippet": "Part of the spillway at Corrie Dam, 40 km above Port Ansel, collapsed at about 1 am. The river authority ordered people out of the towns of Lower Corrie and Bramhope."
+       },
+       {
+        "id": "p19",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/dam-wire",
+        "url": "http://tallowwire.example/dam-wire",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T07:29:30.000Z",
+        "title": "4,200 people evacuated below Corrie Dam",
+        "snippet": "The river authority says 4,200 people have left Lower Corrie and Bramhope after the spillway collapse. No deaths are reported. Two workers are in hospital with broken bones."
+       },
+       {
+        "id": "p20",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/dam-herald",
+        "url": "http://anselherald.example/dam-herald",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T07:59:30.000Z",
+        "title": "Corrie Dam: 6,500 evacuated as water drops",
+        "snippet": "Police say 6,500 people have left Lower Corrie and Bramhope. The reservoir is falling by 30 cm an hour and engineers expect the pressure to be off the wall by tonight."
+       },
+       {
+        "id": "p21",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/dam-report",
+        "url": "http://ledger.example/dam-report",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T08:29:30.000Z",
+        "title": "What inspectors knew about the Corrie spillway",
+        "snippet": "The dam's last inspection raised a warning. Our report on the documents."
+       },
+       {
+        "id": "a1",
+        "kind": "article",
+        "url": "http://ledger.example/dam-report",
+        "author": "",
+        "feed": "Linked article",
+        "time": "2026-12-24T10:29:37.604Z",
+        "title": "What inspectors knew about the Corrie spillway",
+        "snippet": "An inspection of Corrie Dam in March found cracks up to 9 millimetres wide in the lower spillway, according to a report seen by The Ledger. The inspectors rated the repair 'urgent' and asked for it to be finished before the autumn rains. / …"
+       }
+      ]
+     },
+     {
+      "label": "Rail strike ends with a pay deal",
+      "why": "Drivers accepted a 4.5 percent rise and a cap on split shifts after three days without trains between Port Ansel and Lorne Bay. Service resumes at 6 am tomorrow.",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/strike-day3",
+        "url": "http://anselherald.example/strike-day3",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-23T16:29:30.000Z",
+        "title": "Rail strike enters third day",
+        "snippet": "No trains run between Port Ansel and Lorne Bay for a third day. The drivers' union says there are no talks planned."
+       },
+       {
+        "id": "p22",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/strike-over",
+        "url": "http://tallowwire.example/strike-over",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T08:59:30.000Z",
+        "title": "Rail strike called off after overnight deal",
+        "snippet": "Drivers accepted a 4.5 percent rise and a cap on split shifts. Trains return from 6 am tomorrow. The strike lasted three days."
+       }
+      ]
+     },
+     {
+      "label": "Central bank split widens",
+      "why": "The bank held rates at 3.85 percent, but three board members wanted a cut, up from one last month. Markets now expect a cut in February.",
+      "cites": [
+       {
+        "id": "p14",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/rates-wire",
+        "url": "http://tallowwire.example/rates-wire",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T04:29:30.000Z",
+        "title": "Central bank holds rate at 3.85 percent",
+        "snippet": "The Bank of Veldmark kept its main rate at 3.85 percent. Six of the nine board members voted to hold and three wanted a cut."
+       },
+       {
+        "id": "p15",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/rates-herald",
+        "url": "http://anselherald.example/rates-herald",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T04:59:30.000Z",
+        "title": "Mortgage holders get no relief",
+        "snippet": "The rate stays at 3.85 percent. On a 400,000-mark loan a quarter-point cut would have saved about 60 marks a month, lenders say."
+       },
+       {
+        "id": "p17",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/rates-ledger",
+        "url": "http://ledger.example/rates-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T05:29:30.000Z",
+        "title": "Three votes for a cut: the bank's split deepens",
+        "snippet": "Governor Tomas Reill said inflation of 3.1 percent was 'still too warm to move'. Last month only one member voted for a cut. Markets now expect the first cut in February."
+       }
+      ]
+     },
+     {
+      "label": "Lorne Bay chip plant opens eight months late",
+      "why": "Arda expects to employ 1,900 people. The state contributed 700 million marks and can reclaim money if employment falls below 1,500 in 2030.",
+      "cites": [
+       {
+        "id": "p12",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/arda-plant",
+        "url": "http://circuitdaily.example/arda-plant",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-24T03:29:30.000Z",
+        "title": "Arda Semiconductor opens Lorne Bay chip plant",
+        "snippet": "The plant will make 28-nanometre chips for cars and employ 1,900 people. It opened eight months late. Arda says it will reach full output in 2028."
+       },
+       {
+        "id": "p13",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/arda-ledger",
+        "url": "http://ledger.example/arda-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T03:59:30.000Z",
+        "title": "Lorne Bay's 2.3 billion mark bet on chips",
+        "snippet": "The state paid 700 million of the Arda plant's 2.3 billion mark cost. The contract lets it reclaim money if fewer than 1,500 people work there in 2030."
+       }
+      ]
+     },
+     {
+      "label": "Pell abandons dengue drug",
+      "why": "Tovira failed to shorten fever in an 880-person trial. Pell shares fell 34 percent, and the company has about 14 months of cash left.",
+      "cites": [
+       {
+        "id": "p8",
+        "kind": "post",
+        "key": "bulletin:http://healthbulletin.example/tovira",
+        "url": "http://healthbulletin.example/tovira",
+        "author": "",
+        "feed": "Health Bulletin",
+        "time": "2026-12-24T00:29:30.000Z",
+        "title": "Dengue drug Tovira misses its goal",
+        "snippet": "Tovira did not shorten dengue fever in a trial of 880 adults. The company, Pell Biologics, will stop work on it. Its shares fell 34 percent."
+       },
+       {
+        "id": "p18",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/tovira-ledger",
+        "url": "http://ledger.example/tovira-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T06:29:30.000Z",
+        "title": "Pell Biologics loses a third of its value",
+        "snippet": "Pell fell 34 percent after its dengue drug failed. The company has cash for about 14 months."
+       }
+      ]
+     }
+    ],
+    "arcs": [],
+    "callbacks": [],
+    "voices": [
+     {
+      "author": "The Ledger",
+      "pattern": "Follows announcements with reporting on public money, financial risks and who was responsible for decisions.",
+      "cites": [
+       {
+        "id": "p13",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/arda-ledger",
+        "url": "http://ledger.example/arda-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T03:59:30.000Z",
+        "title": "Lorne Bay's 2.3 billion mark bet on chips",
+        "snippet": "The state paid 700 million of the Arda plant's 2.3 billion mark cost. The contract lets it reclaim money if fewer than 1,500 people work there in 2030."
+       },
+       {
+        "id": "p17",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/rates-ledger",
+        "url": "http://ledger.example/rates-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T05:29:30.000Z",
+        "title": "Three votes for a cut: the bank's split deepens",
+        "snippet": "Governor Tomas Reill said inflation of 3.1 percent was 'still too warm to move'. Last month only one member voted for a cut. Markets now expect the first cut in February."
+       },
+       {
+        "id": "p18",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/tovira-ledger",
+        "url": "http://ledger.example/tovira-ledger",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T06:29:30.000Z",
+        "title": "Pell Biologics loses a third of its value",
+        "snippet": "Pell fell 34 percent after its dengue drug failed. The company has cash for about 14 months."
+       },
+       {
+        "id": "p21",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/dam-report",
+        "url": "http://ledger.example/dam-report",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T08:29:30.000Z",
+        "title": "What inspectors knew about the Corrie spillway",
+        "snippet": "The dam's last inspection raised a warning. Our report on the documents."
+       },
+       {
+        "id": "a1",
+        "kind": "article",
+        "url": "http://ledger.example/dam-report",
+        "author": "",
+        "feed": "Linked article",
+        "time": "2026-12-24T10:29:37.604Z",
+        "title": "What inspectors knew about the Corrie spillway",
+        "snippet": "An inspection of Corrie Dam in March found cracks up to 9 millimetres wide in the lower spillway, according to a report seen by The Ledger. The inspectors rated the repair 'urgent' and asked for it to be finished before the autumn rains. / …"
+       }
+      ]
+     },
+     {
+      "author": "Circuit Daily",
+      "pattern": "Returned to Halden-3 after launch to explain the licence restriction for companies with more than 100 million users.",
+      "cites": [
+       {
+        "id": "p7",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/halden",
+        "url": "http://circuitdaily.example/halden",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T23:29:30.000Z",
+        "title": "Halden Labs releases Halden-3 with open weights",
+        "snippet": "The language model comes in two sizes, 9 and 70 billion parameters. The licence allows commercial use. Halden says the larger one matches its closed model from last year on coding tests; nobody outside has checked that yet."
+       },
+       {
+        "id": "p11",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/halden-notes",
+        "url": "http://circuitdaily.example/halden-notes",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-24T02:29:30.000Z",
+        "title": "Halden-3: what the licence really says",
+        "snippet": "Companies with more than 100 million users must ask for permission. Everyone else may use and change the Halden-3 weights freely."
+       }
+      ]
+     },
+     {
+      "author": "Tallow Wire",
+      "pattern": "Kept returning to transport disruptions and the Corrie emergency, reporting closures, evacuations and the rail settlement.",
+      "cites": [
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/old-storm",
+        "url": "http://tallowwire.example/old-storm",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-22T18:29:30.000Z",
+        "title": "Storm Petra closes Lorne Bay airport",
+        "snippet": "Winds of 130 km/h closed the airport for six hours. It has since opened again."
+       },
+       {
+        "id": "p9",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/dam-first",
+        "url": "http://tallowwire.example/dam-first",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T00:59:30.000Z",
+        "title": "Spillway gives way at Corrie Dam",
+        "snippet": "Part of the spillway at Corrie Dam, 40 km above Port Ansel, collapsed at about 1 am. The river authority ordered people out of the towns of Lower Corrie and Bramhope."
+       },
+       {
+        "id": "p19",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/dam-wire",
+        "url": "http://tallowwire.example/dam-wire",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T07:29:30.000Z",
+        "title": "4,200 people evacuated below Corrie Dam",
+        "snippet": "The river authority says 4,200 people have left Lower Corrie and Bramhope after the spillway collapse. No deaths are reported. Two workers are in hospital with broken bones."
+       },
+       {
+        "id": "p22",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/strike-over",
+        "url": "http://tallowwire.example/strike-over",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T08:59:30.000Z",
+        "title": "Rail strike called off after overnight deal",
+        "snippet": "Drivers accepted a 4.5 percent rise and a cap on split shifts. Trains return from 6 am tomorrow. The strike lasted three days."
+       }
+      ]
+     },
+     {
+      "author": "Health Bulletin",
+      "pattern": "Covered two clinical trials, including the decline in Rivax protection over time and Tovira's failure to shorten dengue fever.",
+      "cites": [
+       {
+        "id": "p6",
+        "kind": "post",
+        "key": "bulletin:http://healthbulletin.example/rivax",
+        "url": "http://healthbulletin.example/rivax",
+        "author": "",
+        "feed": "Health Bulletin",
+        "time": "2026-12-23T22:29:30.000Z",
+        "title": "Rivax malaria vaccine 71 percent effective in infants",
+        "snippet": "The phase 3 trial followed 5,400 infants in three countries for a year. Protection fell to 58 percent by the twelfth month. The makers will ask regulators for approval in March."
+       },
+       {
+        "id": "p8",
+        "kind": "post",
+        "key": "bulletin:http://healthbulletin.example/tovira",
+        "url": "http://healthbulletin.example/tovira",
+        "author": "",
+        "feed": "Health Bulletin",
+        "time": "2026-12-24T00:29:30.000Z",
+        "title": "Dengue drug Tovira misses its goal",
+        "snippet": "Tovira did not shorten dengue fever in a trial of 880 adults. The company, Pell Biologics, will stop work on it. Its shares fell 34 percent."
+       }
+      ]
+     }
+    ],
+    "blind_spots": [
+     "No report says when the 6,500 Corrie evacuees can go home or whether the dam wall is now safe.",
+     "The river authority blames procurement rules, but the feed does not explain why it took five months to seek bids for urgent repairs.",
+     "No independent tests have checked Halden's claim that its larger open-weight model matches last year's closed model on coding."
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 2548,
+    "completion_tokens": 774,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "effort": "high",
+   "seconds": 22,
+   "tokens": 1424,
+   "timeline": {
+    "days": [
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    "volume": [
+     1,
+     1,
+     20
+    ]
+   }
+  },
+  "finishedAt": "2026-12-24T10:30:14.744Z"
+ },
+ "archived": {
+  "posts": 22,
+  "articles": 1,
+  "editions": 1
+ },
+ "page": {
+  "title": "24 Dec: Corrie Dam spillway collapses months after urgent repair warning",
+  "text": "The Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 1 OF 8\n›\n\nTHURSDAY, 24 DECEMBER 2026\n\nCorrie Dam spillway collapses months after urgent repair warning\n\nThousands have fled two towns downstream, and no repair contract had been signed when the spillway gave way.\n\nListen to today's paper\nabout 5 min\nNEW TODAY\nCorrie Dam collapse and missed repairs\np. 4\nToday 20 posts and 1 article from 5 feeds.\nMemory 3 days, 22 posts, 1 article.\nThe trends desk read 2,548 tokens, 1% of the longest prompt Codex takes. Today's paper read 2,774.\nASK\nCorrie Dam spillway collapses months after urgent repair warning\n\nPart of the spillway at Corrie Dam, 40 km upstream from Port Ansel, collapsed at about 1 am.1 Police said 6,500 people had left Lower Corrie and Bramhope, while the river authority put the figure at 4,200.2,3 Two workers were hospitalised with broken bones and no deaths were reported.2\n\nInspectors found cracks up to 9 millimetres wide in March and called for urgent repairs before the autumn rains.4 The river authority waited five months to seek bids, and no contract had been signed when the spillway collapsed.4 The reservoir was falling by 30 cm an hour, and engineers expected pressure on the dam wall to ease by tonight.3\n\nINSIDE TODAY: THE INDEX IS ON PAGE 2 ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 2 OF 8\n›\nPAGE 2\nInside today\nTHURSDAY 24 DECEMBER\n3\nMORE NEWS\nAlso today: Transport, Business, Health, Technology, Culture and Sport.\n8 STORIES, PAGE 3\n4\nTRENDS\nWhat is rising, what is new today and what is going quiet across your feeds.\n5\nTHE LONG VIEW\nStories that kept developing, today against the past, voices to watch, and what your feeds are missing.\n6\nWHERE SOURCES DISAGREE\nStories your sources tell differently: the numbers, causes and verdicts that do not match.\n7\nYOUR FEEDS\nWhat each feed carried today, feed by feed.\n8\nREFERENCES\nThe 20 posts and articles the paper cites, numbered as they appear.\nTURN TO PAGE 3 ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 3 OF 8\n›\nPAGE 3\nMore news\nTHURSDAY 24 DECEMBER\n\nAlso today: Transport, Business, Health, Technology, Culture and Sport.\n\nTRANSPORT\n\nRail strike ends and trains return at 6 am tomorrow\n\nTrains between Port Ansel and Lorne Bay will resume at 6 am tomorrow after a three-day strike.5,6 Drivers accepted a 4.5 percent pay rise and a cap on split shifts.6\n\nBUSINESS\n\nBank holds rate at 3.85 percent as support for a cut grows\n\nThe Bank of Veldmark voted six to three to hold its main rate at 3.85 percent, up from just one vote for a cut last month.7,8 Governor Tomas Reill said inflation of 3.1 percent was “still too warm to move”.8 Lenders said a quarter-point cut would have saved about 60 marks a month on a 400,000-mark mortgage.9 Markets expect the first cut in February.8\n\nHEALTH\n\nRivax malaria vaccine 71 percent effective in infants\n\nA phase 3 trial of the Rivax malaria vaccine found 71 percent efficacy in a study that followed 5,400 infants in three countries for a year.10 Protection fell to 58 percent by the twelfth month.10 The makers plan to seek regulatory approval in March.10\n\nBUSINESS\n\nArda opens 2.3 billion mark chip plant in Lorne Bay\n\nArda Semiconductor opened its Lorne Bay plant eight months late and expects to reach full output in 2028.11 The plant will make 28-nanometre chips for cars and employ 1,900 people.11 The state paid 700 million marks towards the 2.3 billion mark cost and can reclaim money if the workforce falls short of 1,500 in 2030.12\n\nHEALTH\n\nPell abandons dengue drug after trial failure\n\nPell Biologics will stop work on Tovira after the drug failed to shorten dengue fever in a trial of 880 adults.13 Shares fell 34 percent, and the company has enough cash for about 14 months.13,14\n\nTECHNOLOGY\n\nHalden releases model weights with limits for large companies\n\nHalden Labs released the weights for two versions of its Halden-3 language model, with 9 billion and 70 billion parameters.15 The licence allows commercial use, but companies with more than 100 million users must ask for permission.15,16 Halden says the larger version matches last year’s closed model on coding tests, a claim nobody outside the company has verified.15\n\nCULTURE\n\nNational Museum to return 40 bronzes to Ossara\n\nThe National Museum will return 40 bronzes taken from Ossara in 1897.17 Twelve will stay in Port Ansel on a ten-year loan.17\n\nSPORT\n\nHadley’s 94th-minute header wins Port Ansel’s first cup since 1987\n\nPort Ansel beat Lorne Bay 2–1 in the Veldmark Cup final to win the trophy for the first time since 1987.18 Captain Noor Hadley headed in the winner in the 94th minute.18\n\nTURN TO PAGE 4 ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 4 OF 8\n›\nPAGE 4\nTrends\nTHURSDAY 24 DECEMBER\n\nWhat is rising, what is new today and what is going quiet, read across 3 days of archive. Each line is the share of posts that mention the trend, counted only in the feeds that carry it and only from when they began; a trend too thin to measure has no line.\n\nNEW TODAY\nCorrie Dam collapse and missed repairs\nPolice put evacuations at 6,500 by evening. Inspectors had flagged urgent repairs in March, but no contract had been signed when the spillway collapsed.1,2,3,4,19\nRail strike ends with a pay deal\nDrivers accepted a 4.5 percent rise and a cap on split shifts after three days without trains between Port Ansel and Lorne Bay. Service resumes at 6 am tomorrow.5,6\nCentral bank split widens\nThe bank held rates at 3.85 percent, but three board members wanted a cut, up from one last month. Markets now expect a cut in February.7,8,9\nLorne Bay chip plant opens eight months late\nArda expects to employ 1,900 people. The state contributed 700 million marks and can reclaim money if employment falls below 1,500 in 2030.11,12\nPell abandons dengue drug\nTovira failed to shorten fever in an 880-person trial. Pell shares fell 34 percent, and the company has about 14 months of cash left.13,14\n\nThe archive spans just over two days, December 22–24, with 20 of 22 posts and the only linked article arriving today, too little history to establish a trend.\n\nTURN TO PAGE 5 ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 5 OF 8\n›\nPAGE 5\nThe long view\nTHURSDAY 24 DECEMBER\nVOICES TO WATCH\nThe Ledger. Follows announcements with reporting on public money, financial risks and who was responsible for decisions.4,8,12,14,19\nCircuit Daily. Returned to Halden-3 after launch to explain the licence restriction for companies with more than 100 million users.15,16\nTallow Wire. Kept returning to transport disruptions and the Corrie emergency, reporting closures, evacuations and the rail settlement.1,2,6,20\nHealth Bulletin. Covered two clinical trials, including the decline in Rivax protection over time and Tovira's failure to shorten dengue fever.10,13\nWHAT YOUR FEEDS ARE MISSING\nNo report says when the 6,500 Corrie evacuees can go home or whether the dam wall is now safe.\nThe river authority blames procurement rules, but the feed does not explain why it took five months to seek bids for urgent repairs.\nNo independent tests have checked Halden's claim that its larger open-weight model matches last year's closed model on coding.\nTURN TO PAGE 6 ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 6 OF 8\n›\nPAGE 6\nWhere sources disagree\nTHURSDAY 24 DECEMBER\n\nRead from every post and article your feeds carried today. Each side is what that source reports, with the posts it rests on.\n\nCORRIE DAM EVACUATIONS\n\nThe river authority and police gave different evacuation totals for the same two towns half an hour apart.\nTALLOW WIRE\n\nThe river authority said 4,200 people had left Lower Corrie and Bramhope.2\n\nANSEL HERALD\n\nPolice put the number of evacuees at 6,500.3\n\nTURN TO PAGE 7 ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 7 OF 8\n›\nPAGE 7\nYour feeds\nTHURSDAY 24 DECEMBER\n\nWhat each feed carried today, and the themes the editor read in it.\n\nTallow Wire\n\n6 read, 6 new\n\nCorrie Dam collapse and evacuations\nRail strike settlement\nCentral bank rate decision\nReturn of Ossara bronzes\nAnsel Herald\n\n6 read, 6 new\n\nCorrie Dam water levels and evacuations\nRail disruption\nMortgage costs\nPort Ansel cup victory\nThe Ledger\n\n4 read, 4 new\n\nCorrie Dam repair delays\nState funding for Arda’s chip plant\nCentral bank voting split\nPell Biologics share losses\nCircuit Daily\n\n4 read, 4 new\n\nHalden-3 release and licence terms\nLorne Bay chip manufacturing\nHealth Bulletin\n\n2 read, 2 new\n\nRivax malaria vaccine trial\nTovira dengue drug failure\nTURN TO PAGE 8 ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nWHERE SOURCES DISAGREE\nYOUR FEEDS\nREFERENCES\nPAGE 8 OF 8\n›\nPAGE 8\nReferences\nTHURSDAY 24 DECEMBER\nFRONT PAGE\n1\nSpillway gives way at Corrie Dam\nTallow Wire, 24 Dec 2026\np.1 p.4 p.5\n2\n4,200 people evacuated below Corrie Dam\nTallow Wire, 24 Dec 2026\np.1 p.4 p.5 p.6\n3\nCorrie Dam: 6,500 evacuated as water drops\nAnsel Herald, 24 Dec 2026\np.1 p.4 p.6\n4\nWhat inspectors knew about the Corrie spillway\nLinked article, 24 Dec 2026\np.1 p.4 p.5\nMORE NEWS\n5\nRail strike enters third day\nAnsel Herald, 23 Dec 2026\np.3 p.4\n6\nRail strike called off after overnight deal\nTallow Wire, 24 Dec 2026\np.3 p.4 p.5\n7\nCentral bank holds rate at 3.85 percent\nTallow Wire, 24 Dec 2026\np.3 p.4\n8\nThree votes for a cut: the bank's split deepens\nThe Ledger, 24 Dec 2026\np.3 p.4 p.5\n9\nMortgage holders get no relief\nAnsel Herald, 24 Dec 2026\np.3 p.4\n10\nRivax malaria vaccine 71 percent effective in infants\nHealth Bulletin, 23 Dec 2026\np.3 p.5\n11\nArda Semiconductor opens Lorne Bay chip plant\nCircuit Daily, 24 Dec 2026\np.3 p.4\n12\nLorne Bay's 2.3 billion mark bet on chips\nThe Ledger, 24 Dec 2026\np.3 p.4 p.5\n13\nDengue drug Tovira misses its goal\nHealth Bulletin, 24 Dec 2026\np.3 p.4 p.5\n14\nPell Biologics loses a third of its value\nThe Ledger, 24 Dec 2026\np.3 p.4 p.5\n15\nHalden Labs releases Halden-3 with open weights\nCircuit Daily, 23 Dec 2026\np.3 p.5\n16\nHalden-3: what the licence really says\nCircuit Daily, 24 Dec 2026\np.3 p.5\n17\nMuseum to return 40 bronzes to Ossara\nTallow Wire, 23 Dec 2026\np.3\n18\nPort Ansel win the cup with a 94th-minute header\nAnsel Herald, 23 Dec 2026\np.3\nTRENDS\n19\nWhat inspectors knew about the Corrie spillway\nThe Ledger, 24 Dec 2026\np.4 p.5\nTHE LONG VIEW\n20\nStorm Petra closes Lorne Bay airport\nTallow Wire, 22 Dec 2026\np.5\nBACK TO THE FRONT PAGE ›\nWritten by gpt-6.3-astra and finished 24 Dec, 21:30. Today's paper took 37 s to write and the trends desk 22 s. It was written on your ChatGPT plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.",
+  "pages": 8,
+  "graphs": []
+ },
+ "finishedAt": "2026-12-24T10:30:24.693Z"
+}

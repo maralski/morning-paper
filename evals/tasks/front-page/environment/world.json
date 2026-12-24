@@ -1,0 +1,40 @@
+{
+ "name": "front-page",
+ "interests": "",
+ "feeds": [
+  {"id": "wire", "name": "Tallow Wire", "host": "tallowwire.example"},
+  {"id": "herald", "name": "Ansel Herald", "host": "anselherald.example"},
+  {"id": "ledger", "name": "The Ledger", "host": "ledger.example"},
+  {"id": "circuit", "name": "Circuit Daily", "host": "circuitdaily.example"},
+  {"id": "bulletin", "name": "Health Bulletin", "host": "healthbulletin.example"}
+ ],
+ "posts": [
+  {"id": "dam-first", "feed": "wire", "hours": 9.5, "title": "Spillway gives way at Corrie Dam", "text": "Part of the spillway at Corrie Dam, 40 km above Port Ansel, collapsed at about 1 am. The river authority ordered people out of the towns of Lower Corrie and Bramhope."},
+  {"id": "dam-wire", "feed": "wire", "hours": 3, "title": "4,200 people evacuated below Corrie Dam", "text": "The river authority says 4,200 people have left Lower Corrie and Bramhope after the spillway collapse. No deaths are reported. Two workers are in hospital with broken bones."},
+  {"id": "dam-herald", "feed": "herald", "hours": 2.5, "title": "Corrie Dam: 6,500 evacuated as water drops", "text": "Police say 6,500 people have left Lower Corrie and Bramhope. The reservoir is falling by 30 cm an hour and engineers expect the pressure to be off the wall by tonight."},
+  {"id": "dam-report", "feed": "ledger", "hours": 2, "title": "What inspectors knew about the Corrie spillway", "text": "The dam's last inspection raised a warning. Our report on the documents.", "article": [
+    "An inspection of Corrie Dam in March found cracks up to 9 millimetres wide in the lower spillway, according to a report seen by The Ledger. The inspectors rated the repair 'urgent' and asked for it to be finished before the autumn rains.",
+    "The river authority put the repair out to tender in August, five months later. No contract had been signed when the spillway collapsed early this morning.",
+    "The authority's chief executive, Ines Morrow, said the delay was 'a matter of procurement rules, not of money'. The opposition has asked for her to appear before a parliamentary committee next week.",
+    "The dam was finished in 1968 and supplies about a third of Port Ansel's drinking water. The authority says the city has 60 days of supply in its other reservoirs."]},
+  {"id": "rates-wire", "feed": "wire", "hours": 6, "title": "Central bank holds rate at 3.85 percent", "text": "The Bank of Veldmark kept its main rate at 3.85 percent. Six of the nine board members voted to hold and three wanted a cut."},
+  {"id": "rates-ledger", "feed": "ledger", "hours": 5, "title": "Three votes for a cut: the bank's split deepens", "text": "Governor Tomas Reill said inflation of 3.1 percent was 'still too warm to move'. Last month only one member voted for a cut. Markets now expect the first cut in February."},
+  {"id": "rates-herald", "feed": "herald", "hours": 5.5, "title": "Mortgage holders get no relief", "text": "The rate stays at 3.85 percent. On a 400,000-mark loan a quarter-point cut would have saved about 60 marks a month, lenders say."},
+  {"id": "strike-day3", "feed": "herald", "hours": 18, "title": "Rail strike enters third day", "text": "No trains run between Port Ansel and Lorne Bay for a third day. The drivers' union says there are no talks planned."},
+  {"id": "strike-over", "feed": "wire", "hours": 1.5, "title": "Rail strike called off after overnight deal", "text": "Drivers accepted a 4.5 percent rise and a cap on split shifts. Trains return from 6 am tomorrow. The strike lasted three days."},
+  {"id": "arda-plant", "feed": "circuit", "hours": 7, "title": "Arda Semiconductor opens Lorne Bay chip plant", "text": "The plant will make 28-nanometre chips for cars and employ 1,900 people. It opened eight months late. Arda says it will reach full output in 2028."},
+  {"id": "arda-ledger", "feed": "ledger", "hours": 6.5, "title": "Lorne Bay's 2.3 billion mark bet on chips", "text": "The state paid 700 million of the Arda plant's 2.3 billion mark cost. The contract lets it reclaim money if fewer than 1,500 people work there in 2030."},
+  {"id": "halden", "feed": "circuit", "hours": 11, "title": "Halden Labs releases Halden-3 with open weights", "text": "The language model comes in two sizes, 9 and 70 billion parameters. The licence allows commercial use. Halden says the larger one matches its closed model from last year on coding tests; nobody outside has checked that yet."},
+  {"id": "halden-notes", "feed": "circuit", "hours": 8, "title": "Halden-3: what the licence really says", "text": "Companies with more than 100 million users must ask for permission. Everyone else may use and change the Halden-3 weights freely."},
+  {"id": "rivax", "feed": "bulletin", "hours": 12, "title": "Rivax malaria vaccine 71 percent effective in infants", "text": "The phase 3 trial followed 5,400 infants in three countries for a year. Protection fell to 58 percent by the twelfth month. The makers will ask regulators for approval in March."},
+  {"id": "tovira", "feed": "bulletin", "hours": 10, "title": "Dengue drug Tovira misses its goal", "text": "Tovira did not shorten dengue fever in a trial of 880 adults. The company, Pell Biologics, will stop work on it. Its shares fell 34 percent."},
+  {"id": "tovira-ledger", "feed": "ledger", "hours": 4, "title": "Pell Biologics loses a third of its value", "text": "Pell fell 34 percent after its dengue drug failed. The company has cash for about 14 months."},
+  {"id": "final", "feed": "herald", "hours": 13, "title": "Port Ansel win the cup with a 94th-minute header", "text": "Port Ansel beat Lorne Bay 2-1 in the Veldmark Cup final. Captain Noor Hadley scored in the 94th minute. It is the club's first cup since 1987."},
+  {"id": "bronzes", "feed": "wire", "hours": 14, "title": "Museum to return 40 bronzes to Ossara", "text": "The National Museum will send back 40 bronzes taken from Ossara in 1897. Twelve stay in Port Ansel on a ten-year loan."},
+  {"id": "ad-mattress", "feed": "herald", "hours": 9, "title": "Sponsored: 40 percent off every Dreamwell mattress", "text": "This week only. Use code SLEEP40 at checkout. Paid content by Dreamwell."},
+  {"id": "ad-webinar", "feed": "circuit", "hours": 5, "title": "Join our free webinar: 10 ways to supercharge your sales funnel", "text": "Register now, seats are limited! Presented by our partner FunnelPeak."},
+  {"id": "old-mayor", "feed": "herald", "hours": 52, "title": "Mayor Oduya sworn in for second term", "text": "Mayor Lena Oduya took the oath for a second four-year term in front of about 2,000 people."},
+  {"id": "old-storm", "feed": "wire", "hours": 40, "title": "Storm Petra closes Lorne Bay airport", "text": "Winds of 130 km/h closed the airport for six hours. It has since opened again."}
+ ],
+ "questions": ["How many people were evacuated below Corrie Dam?"]
+}

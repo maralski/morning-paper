@@ -396,6 +396,7 @@ h1.headline {
 .listen-btn { border-radius: 2px; }
 
 .stream-figure { margin: 34px 0 0; padding: 14px 0 0; border-top: 1px solid var(--ink); }
+.hero:not(:has(.stream-figure)) { padding-bottom: 34px; }
 .stream-figure .stream-tick.first, .stream-figure .stream-scale, .stream-figure .stream-legend { padding-left: 0; left: 0; }
 .stream-figure .stream-tick.last { padding-right: 0; }
 /* The key sits above the chart, in the figure's own flow, rather than floating over the page. */

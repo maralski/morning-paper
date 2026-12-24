@@ -1,0 +1,17 @@
+schema_version = "1.4"
+
+[task]
+name = "morning-paper/front-page"
+description = "A day with one big story told four ways, a disagreement on a number, a strike that ended, two drugs easily mixed up, ads and old news"
+keywords = ["morning-paper"]
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 512

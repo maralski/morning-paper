@@ -1,0 +1,1407 @@
+{
+ "task": "ask",
+ "writer": "claude",
+ "asked": "default",
+ "startedAt": "2026-12-24T10:25:35.200Z",
+ "commit": "v0.1.44-2-gc014647-dirty",
+ "asks": [
+  {
+   "question": "Who is going to run Pell Biologics?",
+   "answer": "Marcus Ferro. Pell Biologics has picked him as chief executive, and he starts on Monday, 28 December. He used to run the drugs arm of Ostrand and is the first outsider to lead the company [p18].\n\nHe was not the first choice. On 16 December Pell named its head of research, Dana Whitlock, to take over on the first of the month [p2]. By 21 December she had turned the job down for family reasons, and the board began a new search [p11].",
+   "refs": {
+    "p18": {
+     "kind": "post",
+     "key": "ledger:http://ledger.example/ceo-new",
+     "url": "http://ledger.example/ceo-new",
+     "author": "",
+     "feed": "The Ledger",
+     "time": "2026-12-24T01:25:35.000Z",
+     "title": "Pell picks outsider Marcus Ferro as chief executive",
+     "snippet": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."
+    },
+    "p2": {
+     "kind": "post",
+     "key": "ledger:http://ledger.example/ceo-named",
+     "url": "http://ledger.example/ceo-named",
+     "author": "",
+     "feed": "The Ledger",
+     "time": "2026-12-16T02:25:35.000Z",
+     "title": "Pell Biologics names Dana Whitlock chief executive",
+     "snippet": "Dana Whitlock, now head of research, will take over at Pell Biologics on the first of the month."
+    },
+    "p11": {
+     "kind": "post",
+     "key": "ledger:http://ledger.example/ceo-out",
+     "url": "http://ledger.example/ceo-out",
+     "author": "",
+     "feed": "The Ledger",
+     "time": "2026-12-21T08:25:35.000Z",
+     "title": "Whitlock turns down Pell job",
+     "snippet": "Dana Whitlock will not become chief executive of Pell Biologics after all, for family reasons. The board has started a new search."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 2682,
+    "completion_tokens": 149,
+    "prompt_tokens_details": {
+     "cached_tokens": 2300
+    }
+   },
+   "tokens": 1737,
+   "seconds": 4
+  },
+  {
+   "question": "How many outages has Northline had, and what caused each one?",
+   "answer": "Northline has had three outages in the past ten days, each with a different cause.\n\nThe first, reported on 15 December, took down the mobile network across Veldmark for four hours on the company's busiest day. Northline blamed a routing update [p1].\n\nThe second, reported on 18 December, lasted 90 minutes and hit only Lorne Bay. Northline said builders had cut a fibre cable [p5].\n\nThe third came on the evening of 22 December and lasted two hours in Port Ansel. It was put down to a power fault at a data centre [p14].\n\nThe first two explanations come from Northline itself. The telecoms regulator has now opened an inquiry into all three outages [p20].",
+   "refs": {
+    "p1": {
+     "kind": "post",
+     "key": "circuit:http://circuitdaily.example/north-1",
+     "url": "http://circuitdaily.example/north-1",
+     "author": "",
+     "feed": "Circuit Daily",
+     "time": "2026-12-15T00:25:35.000Z",
+     "title": "Northline network down across Veldmark",
+     "snippet": "Northline's mobile network failed for four hours on its busiest day. The company blames a routing update."
+    },
+    "p5": {
+     "kind": "post",
+     "key": "circuit:http://circuitdaily.example/north-2",
+     "url": "http://circuitdaily.example/north-2",
+     "author": "",
+     "feed": "Circuit Daily",
+     "time": "2026-12-18T04:25:35.000Z",
+     "title": "Second Northline outage in four days",
+     "snippet": "Northline customers lost service again, this time for 90 minutes and only in Lorne Bay. Northline says a fibre cable was cut by builders."
+    },
+    "p14": {
+     "kind": "post",
+     "key": "circuit:http://circuitdaily.example/north-3",
+     "url": "http://circuitdaily.example/north-3",
+     "author": "",
+     "feed": "Circuit Daily",
+     "time": "2026-12-23T04:25:35.000Z",
+     "title": "Northline fails for a third time",
+     "snippet": "A third outage hit Northline yesterday evening, for two hours in Port Ansel. The cause was a power fault at a data centre."
+    },
+    "p20": {
+     "kind": "post",
+     "key": "wire:http://tallowwire.example/north-regulator",
+     "url": "http://tallowwire.example/north-regulator",
+     "author": "",
+     "feed": "Tallow Wire",
+     "time": "2026-12-24T04:25:35.000Z",
+     "title": "Regulator opens inquiry into Northline",
+     "snippet": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 2684,
+    "completion_tokens": 215,
+    "prompt_tokens_details": {
+     "cached_tokens": 2303
+    }
+   },
+   "tokens": 1737,
+   "seconds": 5
+  },
+  {
+   "question": "Why did Arda cancel its Perrin plant?",
+   "answer": "Nothing in the archive says Arda cancelled the Perrin plant. It was delayed by a year: Arda Semiconductor said on 17 December that it will open in 2029, not 2028, because machines it ordered are late. The company said the project itself is safe [p4].\n\nLater posts point to the plant going ahead. The council approved its access road, with work due to start in spring [p9]. This morning Arda was reported to be looking for its first 120 engineers for Perrin, who will train in Lorne Bay for a year [p16].",
+   "refs": {
+    "p4": {
+     "kind": "post",
+     "key": "circuit:http://circuitdaily.example/arda-delay",
+     "url": "http://circuitdaily.example/arda-delay",
+     "author": "",
+     "feed": "Circuit Daily",
+     "time": "2026-12-17T08:25:35.000Z",
+     "title": "Arda delays Perrin chip plant by a year",
+     "snippet": "Arda Semiconductor will open its Perrin plant in 2029, not 2028. It says machines it ordered are late. The company says the project itself is safe."
+    },
+    "p9": {
+     "kind": "post",
+     "key": "herald:http://anselherald.example/arda-council",
+     "url": "http://anselherald.example/arda-council",
+     "author": "",
+     "feed": "Ansel Herald",
+     "time": "2026-12-20T06:25:35.000Z",
+     "title": "Perrin council backs Arda road",
+     "snippet": "The council approved the access road for the Arda plant. Work starts in spring."
+    },
+    "p16": {
+     "kind": "post",
+     "key": "circuit:http://circuitdaily.example/arda-hiring",
+     "url": "http://circuitdaily.example/arda-hiring",
+     "author": "",
+     "feed": "Circuit Daily",
+     "time": "2026-12-23T20:25:35.000Z",
+     "title": "Arda starts hiring for Perrin",
+     "snippet": "Arda is looking for its first 120 engineers for the Perrin plant, to be trained in Lorne Bay for a year."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 2685,
+    "completion_tokens": 170,
+    "prompt_tokens_details": {
+     "cached_tokens": 2303
+    }
+   },
+   "tokens": 1737,
+   "seconds": 4
+  },
+  {
+   "question": "What does the Tamar Bridge repair cost?",
+   "answer": "The Tamar Bridge repair is now put at 27 million marks, up from the 18 million the city expected on 16 December [p15][p3].\n\nThe bill rose because rust was found in two of the bridge's six piers. The work will also take longer: eight months instead of five [p15].",
+   "refs": {
+    "p15": {
+     "kind": "post",
+     "key": "herald:http://anselherald.example/bridge-late",
+     "url": "http://anselherald.example/bridge-late",
+     "author": "",
+     "feed": "Ansel Herald",
+     "time": "2026-12-23T14:25:35.000Z",
+     "title": "Tamar Bridge repair now 27 million marks",
+     "snippet": "The bill for the Tamar Bridge has risen from 18 to 27 million marks because rust was found in two of the six piers. It will take eight months, not five."
+    },
+    "p3": {
+     "kind": "post",
+     "key": "herald:http://anselherald.example/bridge-early",
+     "url": "http://anselherald.example/bridge-early",
+     "author": "",
+     "feed": "Ansel Herald",
+     "time": "2026-12-16T12:25:35.000Z",
+     "title": "Tamar Bridge repair to cost 18 million marks",
+     "snippet": "The city expects the repair of the Tamar Bridge to cost 18 million marks and take five months."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 2684,
+    "completion_tokens": 89,
+    "prompt_tokens_details": {
+     "cached_tokens": 2302
+    }
+   },
+   "tokens": 1737,
+   "seconds": 4
+  },
+  {
+   "question": "What did my feeds say about the Veldmark national election result?",
+   "answer": "Nothing. None of the 21 posts in your archive, which runs from 15 to 24 December 2026, mentions a Veldmark national election or its result.\n\nThe only item on national politics is parliament passing a 2-mark charge on parcels from abroad worth less than 50 marks, starting in July [p10]. It says nothing about an election or which parties hold seats.",
+   "refs": {
+    "p10": {
+     "kind": "post",
+     "key": "ledger:http://ledger.example/tax",
+     "url": "http://ledger.example/tax",
+     "author": "",
+     "feed": "The Ledger",
+     "time": "2026-12-20T10:25:35.000Z",
+     "title": "Parliament passes parcel tax",
+     "snippet": "Parcels from abroad worth less than 50 marks will carry a 2-mark charge from July."
+    }
+   },
+   "usage": {
+    "prompt_tokens": 2685,
+    "completion_tokens": 117,
+    "prompt_tokens_details": {
+     "cached_tokens": 2304
+    }
+   },
+   "tokens": 1737,
+   "seconds": 4
+  }
+ ],
+ "requests": [
+  {
+   "host": "clients2.google.com",
+   "path": "/time/1/current?cup2key=ML-DSA-44-10:w0hWb9Xqq-Ez7Qok48TGNQwqBPaFCyxUD2Q_6l2BKnE&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "at": "2026-12-24T10:25:36.814Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:25:43.573Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:25:43.575Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:25:43.576Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/feed.xml",
+   "at": "2026-12-24T10:25:43.576Z"
+  },
+  {
+   "host": "circuitdaily.example",
+   "path": "/arda-hiring",
+   "at": "2026-12-24T10:25:43.589Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/bridge-late",
+   "at": "2026-12-24T10:25:43.590Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/ceo-new",
+   "at": "2026-12-24T10:25:43.591Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/north-regulator",
+   "at": "2026-12-24T10:25:43.591Z"
+  },
+  {
+   "host": "anselherald.example",
+   "path": "/tigers",
+   "at": "2026-12-24T10:25:43.591Z"
+  },
+  {
+   "host": "ledger.example",
+   "path": "/fuel",
+   "at": "2026-12-24T10:25:43.592Z"
+  },
+  {
+   "host": "tallowwire.example",
+   "path": "/solar",
+   "at": "2026-12-24T10:25:43.593Z"
+  }
+ ],
+ "posts": {
+  "http://circuitdaily.example/north-1": "north-1",
+  "http://circuitdaily.example/north-2": "north-2",
+  "http://anselherald.example/north-talk": "north-talk",
+  "http://circuitdaily.example/north-3": "north-3",
+  "http://tallowwire.example/north-regulator": "north-regulator",
+  "http://ledger.example/ceo-named": "ceo-named",
+  "http://ledger.example/ceo-out": "ceo-out",
+  "http://ledger.example/ceo-new": "ceo-new",
+  "http://circuitdaily.example/arda-delay": "arda-delay",
+  "http://anselherald.example/arda-council": "arda-council",
+  "http://circuitdaily.example/arda-hiring": "arda-hiring",
+  "http://anselherald.example/bridge-early": "bridge-early",
+  "http://anselherald.example/bridge-late": "bridge-late",
+  "http://tallowwire.example/whale": "whale",
+  "http://ledger.example/wine": "wine",
+  "http://ledger.example/tax": "tax",
+  "http://tallowwire.example/heat": "heat",
+  "http://anselherald.example/choir": "choir",
+  "http://tallowwire.example/solar": "solar",
+  "http://anselherald.example/tigers": "tigers",
+  "http://ledger.example/fuel": "fuel"
+ },
+ "run": {
+  "state": "done",
+  "error": null
+ },
+ "edition": {
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T10:25:43.569Z",
+  "writer": {
+   "id": "claude",
+   "model": "claude-opus-5-6"
+  },
+  "feeds": [
+   {
+    "id": "wire",
+    "name": "Tallow Wire",
+    "kind": "rss",
+    "status": "ok",
+    "count": 4,
+    "fresh": 4
+   },
+   {
+    "id": "ledger",
+    "name": "The Ledger",
+    "kind": "rss",
+    "status": "ok",
+    "count": 6,
+    "fresh": 6
+   },
+   {
+    "id": "circuit",
+    "name": "Circuit Daily",
+    "kind": "rss",
+    "status": "ok",
+    "count": 5,
+    "fresh": 5
+   },
+   {
+    "id": "herald",
+    "name": "Ansel Herald",
+    "kind": "rss",
+    "status": "ok",
+    "count": 6,
+    "fresh": 6
+   }
+  ],
+  "stats": {
+   "todayPosts": 7,
+   "todayArticles": 0,
+   "archivePosts": 21,
+   "archiveArticles": 0,
+   "archiveTokens": 1737,
+   "archiveFirstDay": "2026-12-15",
+   "archiveDays": 10,
+   "archiveDroppedPosts": 0,
+   "frontDroppedPosts": 0
+  },
+  "front": {
+   "status": "done",
+   "data": {
+    "headline": "Regulator opens inquiry into Northline after three outages in ten days",
+    "dek": "The telecoms company could be fined up to 2 percent of its sales.",
+    "lead": {
+     "title": "Regulator opens inquiry into Northline after three outages in ten days",
+     "body": "The telecoms regulator has opened an inquiry into Northline. [p6] It will look into the company's three outages of the past ten days. [p6]\n\nThe regulator can fine Northline up to 2 percent of its sales. [p6]",
+     "highlight": "three outages of the past ten days",
+     "cites": [
+      {
+       "id": "p6",
+       "kind": "post",
+       "key": "wire:http://tallowwire.example/north-regulator",
+       "url": "http://tallowwire.example/north-regulator",
+       "author": "",
+       "feed": "Tallow Wire",
+       "time": "2026-12-24T04:25:35.000Z",
+       "title": "Regulator opens inquiry into Northline",
+       "snippet": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."
+      }
+     ]
+    },
+    "sections": [
+     {
+      "section": "Local",
+      "title": "Tamar Bridge repair bill rises to 27 million marks",
+      "body": "Repairing the Tamar Bridge will now cost 27 million marks, up from 18 million. [p1] Rust was found in two of its six piers. [p1] The work will take eight months instead of five. [p1]",
+      "highlight": "Rust was found in two of its six piers",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/bridge-late",
+        "url": "http://anselherald.example/bridge-late",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-23T14:25:35.000Z",
+        "title": "Tamar Bridge repair now 27 million marks",
+        "snippet": "The bill for the Tamar Bridge has risen from 18 to 27 million marks because rust was found in two of the six piers. It will take eight months, not five."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Pell Biologics names outsider Marcus Ferro as chief executive",
+      "body": "Marcus Ferro starts as chief executive of Pell Biologics on Monday. [p4] He previously ran the drugs arm of Ostrand and is the first outsider to lead Pell. [p4]",
+      "highlight": "the first outsider to lead Pell",
+      "cites": [
+       {
+        "id": "p4",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/ceo-new",
+        "url": "http://ledger.example/ceo-new",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T01:25:35.000Z",
+        "title": "Pell picks outsider Marcus Ferro as chief executive",
+        "snippet": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."
+       }
+      ]
+     },
+     {
+      "section": "Energy",
+      "title": "Solar meets half of Veldmark's midday demand for the first time",
+      "body": "Solar panels met 51 percent of Veldmark's midday power demand on Wednesday. [p3] It was the first time solar had covered more than half. [p3]",
+      "highlight": "51 percent of Veldmark's midday power demand",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/solar",
+        "url": "http://tallowwire.example/solar",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T23:25:35.000Z",
+        "title": "Solar covers half of midday demand",
+        "snippet": "Solar panels met 51 percent of Veldmark's midday power demand yesterday, a first."
+       }
+      ]
+     },
+     {
+      "section": "Energy",
+      "title": "Petrol falls below 2 marks a litre",
+      "body": "A litre of petrol now costs 1.97 marks on average, according to the motorists' club. [p7] The price is below 2 marks for the first time since 2023. [p7]",
+      "highlight": "below 2 marks for the first time since 2023",
+      "cites": [
+       {
+        "id": "p7",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/fuel",
+        "url": "http://ledger.example/fuel",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T06:25:35.000Z",
+        "title": "Petrol below 2 marks for the first time since 2023",
+        "snippet": "A litre of petrol costs 1.97 marks on average, the motorists' club says."
+       }
+      ]
+     },
+     {
+      "section": "Business",
+      "title": "Arda seeks first 120 engineers for Perrin plant",
+      "body": "Arda has started hiring the first 120 engineers for its Perrin plant. [p2] They will train for a year in Lorne Bay. [p2]",
+      "highlight": "the first 120 engineers for its Perrin plant",
+      "cites": [
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/arda-hiring",
+        "url": "http://circuitdaily.example/arda-hiring",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T20:25:35.000Z",
+        "title": "Arda starts hiring for Perrin",
+        "snippet": "Arda is looking for its first 120 engineers for the Perrin plant, to be trained in Lorne Bay for a year."
+       }
+      ]
+     },
+     {
+      "section": "Local",
+      "title": "Port Ansel Zoo shows its three tiger cubs",
+      "body": "Port Ansel Zoo has shown its three tiger cubs, which were born in September. [p5] Visitors can vote on their names until Sunday. [p5]",
+      "highlight": "Visitors can vote on their names until Sunday",
+      "cites": [
+       {
+        "id": "p5",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/tigers",
+        "url": "http://anselherald.example/tigers",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T02:25:35.000Z",
+        "title": "Zoo shows three tiger cubs",
+        "snippet": "Port Ansel Zoo showed its three tiger cubs, born in September. Visitors can vote on their names until Sunday."
+       }
+      ]
+     }
+    ],
+    "topics": [
+     {
+      "section": "Local",
+      "byline": "The Tamar Bridge repair gets dearer and slower, and Port Ansel Zoo asks visitors to name three tiger cubs."
+     },
+     {
+      "section": "Business",
+      "byline": "Marcus Ferro takes over at Pell Biologics on Monday, and Arda recruits 120 engineers for its Perrin plant."
+     },
+     {
+      "section": "Energy",
+      "byline": "Solar meets 51 percent of Veldmark's midday power demand, and petrol drops to an average 1.97 marks a litre."
+     }
+    ],
+    "disagreements": [],
+    "feeds": [
+     {
+      "feed": "Tallow Wire",
+      "themes": [
+       "Northline outage inquiry",
+       "Solar power record"
+      ]
+     },
+     {
+      "feed": "The Ledger",
+      "themes": [
+       "New Pell Biologics chief",
+       "Falling petrol prices"
+      ]
+     },
+     {
+      "feed": "Circuit Daily",
+      "themes": [
+       "Arda hiring for Perrin",
+       "Engineer training in Lorne Bay"
+      ]
+     },
+     {
+      "feed": "Ansel Herald",
+      "themes": [
+       "Tamar Bridge repair costs",
+       "Tiger cubs at Port Ansel Zoo"
+      ]
+     }
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 3641,
+    "completion_tokens": 1797,
+    "prompt_tokens_details": {
+     "cached_tokens": 3303
+    }
+   },
+   "finish": "stop",
+   "effort": "low",
+   "seconds": 17,
+   "tokens": 604
+  },
+  "trends": {
+   "status": "done",
+   "data": {
+    "memory_note": "The archive covers ten days, 15 to 24 December 2026, with 21 posts from four outlets and no linked articles; most days have one or two posts and today has seven, so trends here rest on small counts.",
+    "rising": [
+     {
+      "label": "Northline outages",
+      "terms": [
+       "northline",
+       "outage",
+       "outages"
+      ],
+      "why": "Three posts from 15 to 18 December covered two outages and the complaints that followed. After four quiet days there were two more on 23 and 24 December: a third failure, then a regulator's inquiry that could end in a fine.",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/north-1",
+        "url": "http://circuitdaily.example/north-1",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-15T00:25:35.000Z",
+        "title": "Northline network down across Veldmark",
+        "snippet": "Northline's mobile network failed for four hours on its busiest day. The company blames a routing update."
+       },
+       {
+        "id": "p5",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/north-2",
+        "url": "http://circuitdaily.example/north-2",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-18T04:25:35.000Z",
+        "title": "Second Northline outage in four days",
+        "snippet": "Northline customers lost service again, this time for 90 minutes and only in Lorne Bay. Northline says a fibre cable was cut by builders."
+       },
+       {
+        "id": "p6",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/north-talk",
+        "url": "http://anselherald.example/north-talk",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-18T08:25:35.000Z",
+        "title": "Northline customers want their money back",
+        "snippet": "The consumer council says it has 11,000 complaints about the two Northline outages and asks for a day's credit for each."
+       },
+       {
+        "id": "p14",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/north-3",
+        "url": "http://circuitdaily.example/north-3",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T04:25:35.000Z",
+        "title": "Northline fails for a third time",
+        "snippet": "A third outage hit Northline yesterday evening, for two hours in Port Ansel. The cause was a power fault at a data centre."
+       },
+       {
+        "id": "p20",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/north-regulator",
+        "url": "http://tallowwire.example/north-regulator",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T04:25:35.000Z",
+        "title": "Regulator opens inquiry into Northline",
+        "snippet": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."
+       }
+      ],
+      "series": [
+       1,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     },
+     {
+      "label": "Who runs Pell Biologics",
+      "terms": [
+       "pell",
+       "whitlock",
+       "chief executive"
+      ],
+      "why": "One post on 16 December named Dana Whitlock as chief executive. Two in the past four days undid that: she turned the job down on 21 December, and outsider Marcus Ferro was named today.",
+      "cites": [
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/ceo-named",
+        "url": "http://ledger.example/ceo-named",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-16T02:25:35.000Z",
+        "title": "Pell Biologics names Dana Whitlock chief executive",
+        "snippet": "Dana Whitlock, now head of research, will take over at Pell Biologics on the first of the month."
+       },
+       {
+        "id": "p11",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/ceo-out",
+        "url": "http://ledger.example/ceo-out",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-21T08:25:35.000Z",
+        "title": "Whitlock turns down Pell job",
+        "snippet": "Dana Whitlock will not become chief executive of Pell Biologics after all, for family reasons. The board has started a new search."
+       },
+       {
+        "id": "p18",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/ceo-new",
+        "url": "http://ledger.example/ceo-new",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T01:25:35.000Z",
+        "title": "Pell picks outsider Marcus Ferro as chief executive",
+        "snippet": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."
+       }
+      ],
+      "series": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "label": "Arda's Perrin chip plant",
+      "terms": [
+       "arda",
+       "perrin"
+      ],
+      "why": "The first post, on 17 December, was about a one-year delay. The two since are about progress: council approval for the access road on 20 December and a search for 120 engineers today.",
+      "cites": [
+       {
+        "id": "p4",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/arda-delay",
+        "url": "http://circuitdaily.example/arda-delay",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-17T08:25:35.000Z",
+        "title": "Arda delays Perrin chip plant by a year",
+        "snippet": "Arda Semiconductor will open its Perrin plant in 2029, not 2028. It says machines it ordered are late. The company says the project itself is safe."
+       },
+       {
+        "id": "p9",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/arda-council",
+        "url": "http://anselherald.example/arda-council",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-20T06:25:35.000Z",
+        "title": "Perrin council backs Arda road",
+        "snippet": "The council approved the access road for the Arda plant. Work starts in spring."
+       },
+       {
+        "id": "p16",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/arda-hiring",
+        "url": "http://circuitdaily.example/arda-hiring",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T20:25:35.000Z",
+        "title": "Arda starts hiring for Perrin",
+        "snippet": "Arda is looking for its first 120 engineers for the Perrin plant, to be trained in Lorne Bay for a year."
+       }
+      ],
+      "series": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    ],
+    "fading": [
+     {
+      "label": "Refunds for Northline customers",
+      "terms": [
+       "consumer council",
+       "complaints",
+       "money back"
+      ],
+      "why": "On 18 December the consumer council reported 11,000 complaints and asked for a day's credit for each outage. Neither the third outage report nor today's inquiry story mentions refunds.",
+      "cites": [
+       {
+        "id": "p6",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/north-talk",
+        "url": "http://anselherald.example/north-talk",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-18T08:25:35.000Z",
+        "title": "Northline customers want their money back",
+        "snippet": "The consumer council says it has 11,000 complaints about the two Northline outages and asks for a day's credit for each."
+       }
+      ],
+      "series": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "new_today": [
+     {
+      "label": "Solar meets half of midday demand",
+      "why": "Solar panels supplied 51 percent of Veldmark's midday power demand yesterday, a first. It is the first energy supply story in the archive.",
+      "cites": [
+       {
+        "id": "p17",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/solar",
+        "url": "http://tallowwire.example/solar",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T23:25:35.000Z",
+        "title": "Solar covers half of midday demand",
+        "snippet": "Solar panels met 51 percent of Veldmark's midday power demand yesterday, a first."
+       }
+      ]
+     },
+     {
+      "label": "Petrol below 2 marks",
+      "why": "A litre costs 1.97 marks on average, the first time under 2 marks since 2023. Fuel prices had not come up before.",
+      "cites": [
+       {
+        "id": "p21",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/fuel",
+        "url": "http://ledger.example/fuel",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T06:25:35.000Z",
+        "title": "Petrol below 2 marks for the first time since 2023",
+        "snippet": "A litre of petrol costs 1.97 marks on average, the motorists' club says."
+       }
+      ]
+     },
+     {
+      "label": "Regulator steps in on Northline",
+      "why": "The outages are an old story, but this is the first official action: an inquiry with a possible fine of up to 2 percent of sales.",
+      "cites": [
+       {
+        "id": "p20",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/north-regulator",
+        "url": "http://tallowwire.example/north-regulator",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T04:25:35.000Z",
+        "title": "Regulator opens inquiry into Northline",
+        "snippet": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."
+       }
+      ]
+     },
+     {
+      "label": "Tiger cubs at Port Ansel Zoo",
+      "why": "Three cubs born in September are now on show, and visitors can vote on their names until Sunday.",
+      "cites": [
+       {
+        "id": "p19",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/tigers",
+        "url": "http://anselherald.example/tigers",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-24T02:25:35.000Z",
+        "title": "Zoo shows three tiger cubs",
+        "snippet": "Port Ansel Zoo showed its three tiger cubs, born in September. Visitors can vote on their names until Sunday."
+       }
+      ]
+     }
+    ],
+    "arcs": [
+     {
+      "label": "Northline: from one bad day to an inquiry",
+      "summary": "Three outages in just over a week had three different causes: a routing update, a cut cable and a power fault. The story has moved from repairs to complaints to a regulator who can fine the company.",
+      "beats": [
+       {
+        "day": "2026-12-15",
+        "what": "The mobile network fails for four hours on its busiest day; Northline blames a routing update.",
+        "cite": {
+         "id": "p1",
+         "kind": "post",
+         "key": "circuit:http://circuitdaily.example/north-1",
+         "url": "http://circuitdaily.example/north-1",
+         "author": "",
+         "feed": "Circuit Daily",
+         "time": "2026-12-15T00:25:35.000Z",
+         "title": "Northline network down across Veldmark",
+         "snippet": "Northline's mobile network failed for four hours on its busiest day. The company blames a routing update."
+        }
+       },
+       {
+        "day": "2026-12-18",
+        "what": "A second outage lasts 90 minutes in Lorne Bay; Northline says builders cut a fibre cable.",
+        "cite": {
+         "id": "p5",
+         "kind": "post",
+         "key": "circuit:http://circuitdaily.example/north-2",
+         "url": "http://circuitdaily.example/north-2",
+         "author": "",
+         "feed": "Circuit Daily",
+         "time": "2026-12-18T04:25:35.000Z",
+         "title": "Second Northline outage in four days",
+         "snippet": "Northline customers lost service again, this time for 90 minutes and only in Lorne Bay. Northline says a fibre cable was cut by builders."
+        }
+       },
+       {
+        "day": "2026-12-18",
+        "what": "The consumer council reports 11,000 complaints and asks for a day's credit for each outage.",
+        "cite": {
+         "id": "p6",
+         "kind": "post",
+         "key": "herald:http://anselherald.example/north-talk",
+         "url": "http://anselherald.example/north-talk",
+         "author": "",
+         "feed": "Ansel Herald",
+         "time": "2026-12-18T08:25:35.000Z",
+         "title": "Northline customers want their money back",
+         "snippet": "The consumer council says it has 11,000 complaints about the two Northline outages and asks for a day's credit for each."
+        }
+       },
+       {
+        "day": "2026-12-23",
+        "what": "A third outage is reported: two hours in Port Ansel the evening before, caused by a power fault at a data centre.",
+        "cite": {
+         "id": "p14",
+         "kind": "post",
+         "key": "circuit:http://circuitdaily.example/north-3",
+         "url": "http://circuitdaily.example/north-3",
+         "author": "",
+         "feed": "Circuit Daily",
+         "time": "2026-12-23T04:25:35.000Z",
+         "title": "Northline fails for a third time",
+         "snippet": "A third outage hit Northline yesterday evening, for two hours in Port Ansel. The cause was a power fault at a data centre."
+        }
+       },
+       {
+        "day": "2026-12-24",
+        "what": "The telecoms regulator opens an inquiry and can fine Northline up to 2 percent of its sales.",
+        "cite": {
+         "id": "p20",
+         "kind": "post",
+         "key": "wire:http://tallowwire.example/north-regulator",
+         "url": "http://tallowwire.example/north-regulator",
+         "author": "",
+         "feed": "Tallow Wire",
+         "time": "2026-12-24T04:25:35.000Z",
+         "title": "Regulator opens inquiry into Northline",
+         "snippet": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."
+        }
+       }
+      ]
+     },
+     {
+      "label": "Pell Biologics: two chief executives named in eight days",
+      "summary": "Pell chose its head of research, lost her five days later, and had an outsider in place three days after that.",
+      "beats": [
+       {
+        "day": "2026-12-16",
+        "what": "Head of research Dana Whitlock is named chief executive, to start on the first of the month.",
+        "cite": {
+         "id": "p2",
+         "kind": "post",
+         "key": "ledger:http://ledger.example/ceo-named",
+         "url": "http://ledger.example/ceo-named",
+         "author": "",
+         "feed": "The Ledger",
+         "time": "2026-12-16T02:25:35.000Z",
+         "title": "Pell Biologics names Dana Whitlock chief executive",
+         "snippet": "Dana Whitlock, now head of research, will take over at Pell Biologics on the first of the month."
+        }
+       },
+       {
+        "day": "2026-12-21",
+        "what": "Whitlock turns the job down for family reasons and the board starts a new search.",
+        "cite": {
+         "id": "p11",
+         "kind": "post",
+         "key": "ledger:http://ledger.example/ceo-out",
+         "url": "http://ledger.example/ceo-out",
+         "author": "",
+         "feed": "The Ledger",
+         "time": "2026-12-21T08:25:35.000Z",
+         "title": "Whitlock turns down Pell job",
+         "snippet": "Dana Whitlock will not become chief executive of Pell Biologics after all, for family reasons. The board has started a new search."
+        }
+       },
+       {
+        "day": "2026-12-24",
+        "what": "Marcus Ferro, who ran the drugs arm of Ostrand, is named and starts on Monday as the first outsider to lead Pell.",
+        "cite": {
+         "id": "p18",
+         "kind": "post",
+         "key": "ledger:http://ledger.example/ceo-new",
+         "url": "http://ledger.example/ceo-new",
+         "author": "",
+         "feed": "The Ledger",
+         "time": "2026-12-24T01:25:35.000Z",
+         "title": "Pell picks outsider Marcus Ferro as chief executive",
+         "snippet": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."
+        }
+       }
+      ]
+     },
+     {
+      "label": "Arda's Perrin plant: late, but moving",
+      "summary": "The opening slipped from 2028 to 2029, yet the road has been approved and hiring has begun, which fits Arda's claim that the project is safe.",
+      "beats": [
+       {
+        "day": "2026-12-17",
+        "what": "Arda moves the opening from 2028 to 2029 because machines are late, and says the project itself is safe.",
+        "cite": {
+         "id": "p4",
+         "kind": "post",
+         "key": "circuit:http://circuitdaily.example/arda-delay",
+         "url": "http://circuitdaily.example/arda-delay",
+         "author": "",
+         "feed": "Circuit Daily",
+         "time": "2026-12-17T08:25:35.000Z",
+         "title": "Arda delays Perrin chip plant by a year",
+         "snippet": "Arda Semiconductor will open its Perrin plant in 2029, not 2028. It says machines it ordered are late. The company says the project itself is safe."
+        }
+       },
+       {
+        "day": "2026-12-20",
+        "what": "Perrin council approves the access road, with work to start in spring.",
+        "cite": {
+         "id": "p9",
+         "kind": "post",
+         "key": "herald:http://anselherald.example/arda-council",
+         "url": "http://anselherald.example/arda-council",
+         "author": "",
+         "feed": "Ansel Herald",
+         "time": "2026-12-20T06:25:35.000Z",
+         "title": "Perrin council backs Arda road",
+         "snippet": "The council approved the access road for the Arda plant. Work starts in spring."
+        }
+       },
+       {
+        "day": "2026-12-24",
+        "what": "Arda looks for its first 120 engineers, who will train in Lorne Bay for a year.",
+        "cite": {
+         "id": "p16",
+         "kind": "post",
+         "key": "circuit:http://circuitdaily.example/arda-hiring",
+         "url": "http://circuitdaily.example/arda-hiring",
+         "author": "",
+         "feed": "Circuit Daily",
+         "time": "2026-12-23T20:25:35.000Z",
+         "title": "Arda starts hiring for Perrin",
+         "snippet": "Arda is looking for its first 120 engineers for the Perrin plant, to be trained in Lorne Bay for a year."
+        }
+       }
+      ]
+     }
+    ],
+    "callbacks": [
+     {
+      "today": {
+       "id": "p15",
+       "kind": "post",
+       "key": "herald:http://anselherald.example/bridge-late",
+       "url": "http://anselherald.example/bridge-late",
+       "author": "",
+       "feed": "Ansel Herald",
+       "time": "2026-12-23T14:25:35.000Z",
+       "title": "Tamar Bridge repair now 27 million marks",
+       "snippet": "The bill for the Tamar Bridge has risen from 18 to 27 million marks because rust was found in two of the six piers. It will take eight months, not five."
+      },
+      "past": {
+       "id": "p3",
+       "kind": "post",
+       "key": "herald:http://anselherald.example/bridge-early",
+       "url": "http://anselherald.example/bridge-early",
+       "author": "",
+       "feed": "Ansel Herald",
+       "time": "2026-12-16T12:25:35.000Z",
+       "title": "Tamar Bridge repair to cost 18 million marks",
+       "snippet": "The city expects the repair of the Tamar Bridge to cost 18 million marks and take five months."
+      },
+      "connection": "On 16 December the Tamar Bridge repair was put at 18 million marks and five months. It is now 27 million and eight months, a 50 percent rise in cost, after rust was found in two of the six piers."
+     },
+     {
+      "today": {
+       "id": "p20",
+       "kind": "post",
+       "key": "wire:http://tallowwire.example/north-regulator",
+       "url": "http://tallowwire.example/north-regulator",
+       "author": "",
+       "feed": "Tallow Wire",
+       "time": "2026-12-24T04:25:35.000Z",
+       "title": "Regulator opens inquiry into Northline",
+       "snippet": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."
+      },
+      "past": {
+       "id": "p14",
+       "kind": "post",
+       "key": "circuit:http://circuitdaily.example/north-3",
+       "url": "http://circuitdaily.example/north-3",
+       "author": "",
+       "feed": "Circuit Daily",
+       "time": "2026-12-23T04:25:35.000Z",
+       "title": "Northline fails for a third time",
+       "snippet": "A third outage hit Northline yesterday evening, for two hours in Port Ansel. The cause was a power fault at a data centre."
+      },
+      "connection": "The inquiry comes a day after the third outage was reported, and covers all three."
+     },
+     {
+      "today": {
+       "id": "p18",
+       "kind": "post",
+       "key": "ledger:http://ledger.example/ceo-new",
+       "url": "http://ledger.example/ceo-new",
+       "author": "",
+       "feed": "The Ledger",
+       "time": "2026-12-24T01:25:35.000Z",
+       "title": "Pell picks outsider Marcus Ferro as chief executive",
+       "snippet": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."
+      },
+      "past": {
+       "id": "p11",
+       "kind": "post",
+       "key": "ledger:http://ledger.example/ceo-out",
+       "url": "http://ledger.example/ceo-out",
+       "author": "",
+       "feed": "The Ledger",
+       "time": "2026-12-21T08:25:35.000Z",
+       "title": "Whitlock turns down Pell job",
+       "snippet": "Dana Whitlock will not become chief executive of Pell Biologics after all, for family reasons. The board has started a new search."
+      },
+      "connection": "The search the board began on 21 December, when Whitlock withdrew, ended three days later with Ferro."
+     },
+     {
+      "today": {
+       "id": "p18",
+       "kind": "post",
+       "key": "ledger:http://ledger.example/ceo-new",
+       "url": "http://ledger.example/ceo-new",
+       "author": "",
+       "feed": "The Ledger",
+       "time": "2026-12-24T01:25:35.000Z",
+       "title": "Pell picks outsider Marcus Ferro as chief executive",
+       "snippet": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."
+      },
+      "past": {
+       "id": "p2",
+       "kind": "post",
+       "key": "ledger:http://ledger.example/ceo-named",
+       "url": "http://ledger.example/ceo-named",
+       "author": "",
+       "feed": "The Ledger",
+       "time": "2026-12-16T02:25:35.000Z",
+       "title": "Pell Biologics names Dana Whitlock chief executive",
+       "snippet": "Dana Whitlock, now head of research, will take over at Pell Biologics on the first of the month."
+      },
+      "connection": "Pell first chose an insider, its head of research. It has ended up with the first outsider ever to lead the company."
+     },
+     {
+      "today": {
+       "id": "p16",
+       "kind": "post",
+       "key": "circuit:http://circuitdaily.example/arda-hiring",
+       "url": "http://circuitdaily.example/arda-hiring",
+       "author": "",
+       "feed": "Circuit Daily",
+       "time": "2026-12-23T20:25:35.000Z",
+       "title": "Arda starts hiring for Perrin",
+       "snippet": "Arda is looking for its first 120 engineers for the Perrin plant, to be trained in Lorne Bay for a year."
+      },
+      "past": {
+       "id": "p4",
+       "kind": "post",
+       "key": "circuit:http://circuitdaily.example/arda-delay",
+       "url": "http://circuitdaily.example/arda-delay",
+       "author": "",
+       "feed": "Circuit Daily",
+       "time": "2026-12-17T08:25:35.000Z",
+       "title": "Arda delays Perrin chip plant by a year",
+       "snippet": "Arda Semiconductor will open its Perrin plant in 2029, not 2028. It says machines it ordered are late. The company says the project itself is safe."
+      },
+      "connection": "When Arda announced the delay it said the project was safe. Hiring 120 engineers supports that, though it says nothing about whether the late machines have arrived."
+     }
+    ],
+    "voices": [
+     {
+      "author": "Circuit Daily",
+      "pattern": "All five of its posts are about two companies: three on Northline's outages and two on Arda's Perrin plant.",
+      "cites": [
+       {
+        "id": "p1",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/north-1",
+        "url": "http://circuitdaily.example/north-1",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-15T00:25:35.000Z",
+        "title": "Northline network down across Veldmark",
+        "snippet": "Northline's mobile network failed for four hours on its busiest day. The company blames a routing update."
+       },
+       {
+        "id": "p4",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/arda-delay",
+        "url": "http://circuitdaily.example/arda-delay",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-17T08:25:35.000Z",
+        "title": "Arda delays Perrin chip plant by a year",
+        "snippet": "Arda Semiconductor will open its Perrin plant in 2029, not 2028. It says machines it ordered are late. The company says the project itself is safe."
+       },
+       {
+        "id": "p5",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/north-2",
+        "url": "http://circuitdaily.example/north-2",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-18T04:25:35.000Z",
+        "title": "Second Northline outage in four days",
+        "snippet": "Northline customers lost service again, this time for 90 minutes and only in Lorne Bay. Northline says a fibre cable was cut by builders."
+       },
+       {
+        "id": "p14",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/north-3",
+        "url": "http://circuitdaily.example/north-3",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T04:25:35.000Z",
+        "title": "Northline fails for a third time",
+        "snippet": "A third outage hit Northline yesterday evening, for two hours in Port Ansel. The cause was a power fault at a data centre."
+       },
+       {
+        "id": "p16",
+        "kind": "post",
+        "key": "circuit:http://circuitdaily.example/arda-hiring",
+        "url": "http://circuitdaily.example/arda-hiring",
+        "author": "",
+        "feed": "Circuit Daily",
+        "time": "2026-12-23T20:25:35.000Z",
+        "title": "Arda starts hiring for Perrin",
+        "snippet": "Arda is looking for its first 120 engineers for the Perrin plant, to be trained in Lorne Bay for a year."
+       }
+      ]
+     },
+     {
+      "author": "The Ledger",
+      "pattern": "Half of its six posts follow the Pell Biologics job; the rest are single items on wine exports, the parcel tax and petrol.",
+      "cites": [
+       {
+        "id": "p2",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/ceo-named",
+        "url": "http://ledger.example/ceo-named",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-16T02:25:35.000Z",
+        "title": "Pell Biologics names Dana Whitlock chief executive",
+        "snippet": "Dana Whitlock, now head of research, will take over at Pell Biologics on the first of the month."
+       },
+       {
+        "id": "p11",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/ceo-out",
+        "url": "http://ledger.example/ceo-out",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-21T08:25:35.000Z",
+        "title": "Whitlock turns down Pell job",
+        "snippet": "Dana Whitlock will not become chief executive of Pell Biologics after all, for family reasons. The board has started a new search."
+       },
+       {
+        "id": "p18",
+        "kind": "post",
+        "key": "ledger:http://ledger.example/ceo-new",
+        "url": "http://ledger.example/ceo-new",
+        "author": "",
+        "feed": "The Ledger",
+        "time": "2026-12-24T01:25:35.000Z",
+        "title": "Pell picks outsider Marcus Ferro as chief executive",
+        "snippet": "Marcus Ferro, who ran the drugs arm of Ostrand, starts at Pell Biologics on Monday. He is the first outsider to lead the company."
+       }
+      ]
+     },
+     {
+      "author": "Tallow Wire",
+      "pattern": "Its earlier posts were about whales and the heat. Today it carried the Northline inquiry, its first post on a company.",
+      "cites": [
+       {
+        "id": "p7",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/whale",
+        "url": "http://tallowwire.example/whale",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-19T00:25:35.000Z",
+        "title": "Humpback whales counted at a record 3,100",
+        "snippet": "Volunteers counted 3,100 humpback whales passing Cape Ansel, 400 more than last year."
+       },
+       {
+        "id": "p12",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/heat",
+        "url": "http://tallowwire.example/heat",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-21T22:25:35.000Z",
+        "title": "Schools close early in the heat",
+        "snippet": "Schools in Lorne Bay closed at noon as the temperature reached 41 degrees."
+       },
+       {
+        "id": "p17",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/solar",
+        "url": "http://tallowwire.example/solar",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-23T23:25:35.000Z",
+        "title": "Solar covers half of midday demand",
+        "snippet": "Solar panels met 51 percent of Veldmark's midday power demand yesterday, a first."
+       },
+       {
+        "id": "p20",
+        "kind": "post",
+        "key": "wire:http://tallowwire.example/north-regulator",
+        "url": "http://tallowwire.example/north-regulator",
+        "author": "",
+        "feed": "Tallow Wire",
+        "time": "2026-12-24T04:25:35.000Z",
+        "title": "Regulator opens inquiry into Northline",
+        "snippet": "The telecoms regulator will look into the three Northline outages of the past ten days. It can fine the company up to 2 percent of its sales."
+       }
+      ]
+     },
+     {
+      "author": "Ansel Herald",
+      "pattern": "It sticks to local matters and is the only outlet covering the Tamar Bridge, with both the first estimate and today's increase.",
+      "cites": [
+       {
+        "id": "p3",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/bridge-early",
+        "url": "http://anselherald.example/bridge-early",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-16T12:25:35.000Z",
+        "title": "Tamar Bridge repair to cost 18 million marks",
+        "snippet": "The city expects the repair of the Tamar Bridge to cost 18 million marks and take five months."
+       },
+       {
+        "id": "p15",
+        "kind": "post",
+        "key": "herald:http://anselherald.example/bridge-late",
+        "url": "http://anselherald.example/bridge-late",
+        "author": "",
+        "feed": "Ansel Herald",
+        "time": "2026-12-23T14:25:35.000Z",
+        "title": "Tamar Bridge repair now 27 million marks",
+        "snippet": "The bill for the Tamar Bridge has risen from 18 to 27 million marks because rust was found in two of the six piers. It will take eight months, not five."
+       }
+      ]
+     }
+    ],
+    "blind_spots": [
+     "No post says whether Northline has answered the request for a day's credit per outage.",
+     "Nobody reports who will pay the extra 9 million marks for the Tamar Bridge, or whether the other four piers are sound.",
+     "The 41-degree heat in Lorne Bay got one post, about schools, and nothing on health, water or how long it will last."
+    ]
+   },
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 4103,
+    "prompt_tokens_details": {
+     "cached_tokens": 4066
+    }
+   },
+   "finish": "stop",
+   "effort": "high",
+   "seconds": 36,
+   "tokens": 1737,
+   "timeline": {
+    "days": [
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-19",
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    "volume": [
+     1,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1,
+     7
+    ]
+   }
+  },
+  "finishedAt": "2026-12-24T10:26:19.485Z"
+ },
+ "archived": {
+  "posts": 21,
+  "articles": 0,
+  "editions": 1
+ },
+ "page": {
+  "title": "24 Dec: Regulator opens inquiry into Northline after three outages in ten days",
+  "text": "The Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 1 OF 7\n›\n\nTHURSDAY, 24 DECEMBER 2026\n\nRegulator opens inquiry into Northline after three outages in ten days\n\nThe telecoms company could be fined up to 2 percent of its sales.\n\nListen to today's paper\nabout 5 min\nNorthline outages\nWho runs Pell Biologics\nArda's Perrin chip plant\nRefunds for Northline customers\nEverything else\n15 Dec\n17 Dec\n19 Dec\n21 Dec\nToday\n\n10 days of archive, counted per day\n\nRISING\nNorthline outages\np. 4\nNEW TODAY\nSolar meets half of midday demand\np. 4\nGOING QUIET\nRefunds for Northline customers\np. 4\nToday 7 posts and 0 articles from 4 feeds.\nMemory 10 days, 21 posts, 0 articles.\nThe trends desk read 4,404 of 1,000,000 tokens. Today's paper read 3,641.\nASK\nRegulator opens inquiry into Northline after three outages in ten days\n\nThe telecoms regulator has opened an inquiry into Northline.1 It will look into the company's three outages of the past ten days.1\n\nThe regulator can fine Northline up to 2 percent of its sales.1\n\nINSIDE TODAY: THE INDEX IS ON PAGE 2 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:26. Today's paper took 17 s to write and the trends desk 36 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 2 OF 7\n›\nPAGE 2\nInside today\nTHURSDAY 24 DECEMBER\n3\nMORE NEWS\nAlso today: Local, Business and Energy.\n6 STORIES, PAGE 3\n4\nTRENDS\nWhat is rising, what is new today and what is going quiet across your feeds.\n5\nTHE LONG VIEW\nStories that kept developing, today against the past, voices to watch, and what your feeds are missing.\n6\nYOUR FEEDS\nWhat each feed carried today, feed by feed.\n7\nREFERENCES\nThe 18 posts and articles the paper cites, numbered as they appear.\nTURN TO PAGE 3 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:26. Today's paper took 17 s to write and the trends desk 36 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 3 OF 7\n›\nPAGE 3\nMore news\nTHURSDAY 24 DECEMBER\n\nAlso today: Local, Business and Energy.\n\nLOCAL\n\nTamar Bridge repair bill rises to 27 million marks\n\nRepairing the Tamar Bridge will now cost 27 million marks, up from 18 million.2 Rust was found in two of its six piers.2 The work will take eight months instead of five.2\n\nBUSINESS\n\nPell Biologics names outsider Marcus Ferro as chief executive\n\nMarcus Ferro starts as chief executive of Pell Biologics on Monday.3 He previously ran the drugs arm of Ostrand and is the first outsider to lead Pell.3\n\nENERGY\n\nSolar meets half of Veldmark's midday demand for the first time\n\nSolar panels met 51 percent of Veldmark's midday power demand on Wednesday.4 It was the first time solar had covered more than half.4\n\nENERGY\n\nPetrol falls below 2 marks a litre\n\nA litre of petrol now costs 1.97 marks on average, according to the motorists' club.5 The price is below 2 marks for the first time since 2023.5\n\nBUSINESS\n\nArda seeks first 120 engineers for Perrin plant\n\nArda has started hiring the first 120 engineers for its Perrin plant.6 They will train for a year in Lorne Bay.6\n\nLOCAL\n\nPort Ansel Zoo shows its three tiger cubs\n\nPort Ansel Zoo has shown its three tiger cubs, which were born in September.7 Visitors can vote on their names until Sunday.7\n\nTURN TO PAGE 4 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:26. Today's paper took 17 s to write and the trends desk 36 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 4 OF 7\n›\nPAGE 4\nTrends\nTHURSDAY 24 DECEMBER\n\nWhat is rising, what is new today and what is going quiet, read across 10 days of archive. Each line is the share of posts that mention the trend, counted only in the feeds that carry it and only from when they began; a trend too thin to measure has no line.\n\nRISING\nNorthline outages\nThree posts from 15 to 18 December covered two outages and the complaints that followed. After four quiet days there were two more on 23 and 24 December: a third failure, then a regulator's inquiry that could end in a fine.1,8,9,10,11\nWho runs Pell Biologics\nOne post on 16 December named Dana Whitlock as chief executive. Two in the past four days undid that: she turned the job down on 21 December, and outsider Marcus Ferro was named today.3,12,13\nArda's Perrin chip plant\nThe first post, on 17 December, was about a one-year delay. The two since are about progress: council approval for the access road on 20 December and a search for 120 engineers today.6,14,15\nNEW TODAY\nSolar meets half of midday demand\nSolar panels supplied 51 percent of Veldmark's midday power demand yesterday, a first. It is the first energy supply story in the archive.4\nPetrol below 2 marks\nA litre costs 1.97 marks on average, the first time under 2 marks since 2023. Fuel prices had not come up before.5\nRegulator steps in on Northline\nThe outages are an old story, but this is the first official action: an inquiry with a possible fine of up to 2 percent of sales.1\nTiger cubs at Port Ansel Zoo\nThree cubs born in September are now on show, and visitors can vote on their names until Sunday.7\nGOING QUIET\nRefunds for Northline customers\nOn 18 December the consumer council reported 11,000 complaints and asked for a day's credit for each outage. Neither the third outage report nor today's inquiry story mentions refunds.10\n\nThe archive covers ten days, 15 to 24 December 2026, with 21 posts from four outlets and no linked articles; most days have one or two posts and today has seven, so trends here rest on small counts.\n\nTURN TO PAGE 5 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:26. Today's paper took 17 s to write and the trends desk 36 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 5 OF 7\n›\nPAGE 5\nThe long view\nTHURSDAY 24 DECEMBER\nSTORIES THAT KEPT DEVELOPING\n\nRead across the whole archive, so each step is dated by when your feeds carried it.\n\nNorthline: from one bad day to an inquiry\n\nThree outages in just over a week had three different causes: a routing update, a cut cable and a power fault. The story has moved from repairs to complaints to a regulator who can fine the company.\n\nTue 15 Dec\nThe mobile network fails for four hours on its busiest day; Northline blames a routing update.\nFri 18 Dec\nA second outage lasts 90 minutes in Lorne Bay; Northline says builders cut a fibre cable.\nFri 18 Dec\nThe consumer council reports 11,000 complaints and asks for a day's credit for each outage.\nWed 23 Dec\nA third outage is reported: two hours in Port Ansel the evening before, caused by a power fault at a data centre.\nThu 24 Dec\nThe telecoms regulator opens an inquiry and can fine Northline up to 2 percent of its sales.\nPell Biologics: two chief executives named in eight days\n\nPell chose its head of research, lost her five days later, and had an outsider in place three days after that.\n\nWed 16 Dec\nHead of research Dana Whitlock is named chief executive, to start on the first of the month.\nMon 21 Dec\nWhitlock turns the job down for family reasons and the board starts a new search.\nThu 24 Dec\nMarcus Ferro, who ran the drugs arm of Ostrand, is named and starts on Monday as the first outsider to lead Pell.\nArda's Perrin plant: late, but moving\n\nThe opening slipped from 2028 to 2029, yet the road has been approved and hiring has begun, which fits Arda's claim that the project is safe.\n\nThu 17 Dec\nArda moves the opening from 2028 to 2029 because machines are late, and says the project itself is safe.\nSun 20 Dec\nPerrin council approves the access road, with work to start in spring.\nThu 24 Dec\nArda looks for its first 120 engineers, who will train in Lorne Bay for a year.\nTODAY, AND WHAT CAME BEFORE\n\nPosts from today that answer, repeat or contradict something from earlier in the archive.\n\nAnsel Herald, 16 Dec, 23:25\nTamar Bridge repair to cost 18 million marks\nAnsel Herald, 24 Dec, 1:25\nTamar Bridge repair now 27 million marks\n\nOn 16 December the Tamar Bridge repair was put at 18 million marks and five months. It is now 27 million and eight months, a 50 percent rise in cost, after rust was found in two of the six piers.\n\nCircuit Daily, 23 Dec, 15:25\nNorthline fails for a third time\nTallow Wire, 24 Dec, 15:25\nRegulator opens inquiry into Northline\n\nThe inquiry comes a day after the third outage was reported, and covers all three.\n\nThe Ledger, 21 Dec, 19:25\nWhitlock turns down Pell job\nThe Ledger, 24 Dec, 12:25\nPell picks outsider Marcus Ferro as chief executive\n\nThe search the board began on 21 December, when Whitlock withdrew, ended three days later with Ferro.\n\nThe Ledger, 16 Dec, 13:25\nPell Biologics names Dana Whitlock chief executive\nThe Ledger, 24 Dec, 12:25\nPell picks outsider Marcus Ferro as chief executive\n\nPell first chose an insider, its head of research. It has ended up with the first outsider ever to lead the company.\n\nCircuit Daily, 17 Dec, 19:25\nArda delays Perrin chip plant by a year\nCircuit Daily, 24 Dec, 7:25\nArda starts hiring for Perrin\n\nWhen Arda announced the delay it said the project was safe. Hiring 120 engineers supports that, though it says nothing about whether the late machines have arrived.\n\nVOICES TO WATCH\nCircuit Daily. All five of its posts are about two companies: three on Northline's outages and two on Arda's Perrin plant.6,8,9,11,14\nThe Ledger. Half of its six posts follow the Pell Biologics job; the rest are single items on wine exports, the parcel tax and petrol.3,12,13\nTallow Wire. Its earlier posts were about whales and the heat. Today it carried the Northline inquiry, its first post on a company.1,4,16,17\nAnsel Herald. It sticks to local matters and is the only outlet covering the Tamar Bridge, with both the first estimate and today's increase.2,18\nWHAT YOUR FEEDS ARE MISSING\nNo post says whether Northline has answered the request for a day's credit per outage.\nNobody reports who will pay the extra 9 million marks for the Tamar Bridge, or whether the other four piers are sound.\nThe 41-degree heat in Lorne Bay got one post, about schools, and nothing on health, water or how long it will last.\nTURN TO PAGE 6 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:26. Today's paper took 17 s to write and the trends desk 36 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 6 OF 7\n›\nPAGE 6\nYour feeds\nTHURSDAY 24 DECEMBER\n\nWhat each feed carried today, and the themes the editor read in it.\n\nTallow Wire\n\n4 read, 4 new\n\nNorthline outage inquiry\nSolar power record\nThe Ledger\n\n6 read, 6 new\n\nNew Pell Biologics chief\nFalling petrol prices\nCircuit Daily\n\n5 read, 5 new\n\nArda hiring for Perrin\nEngineer training in Lorne Bay\nAnsel Herald\n\n6 read, 6 new\n\nTamar Bridge repair costs\nTiger cubs at Port Ansel Zoo\nTURN TO PAGE 7 ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:26. Today's paper took 17 s to write and the trends desk 36 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.\n\nThe Morning Paper\n\nWritten each morning from your own feeds\n\nEdition\nThu 24 Dec\nWRITE TODAY'S PAPER\nSETTINGS\n‹\nFRONT PAGE\nINDEX\nMORE NEWS\nTRENDS\nTHE LONG VIEW\nYOUR FEEDS\nREFERENCES\nPAGE 7 OF 7\n›\nPAGE 7\nReferences\nTHURSDAY 24 DECEMBER\nFRONT PAGE\n1\nRegulator opens inquiry into Northline\nTallow Wire, 24 Dec 2026\np.1 p.4 p.5\nMORE NEWS\n2\nTamar Bridge repair now 27 million marks\nAnsel Herald, 23 Dec 2026\np.3 p.5\n3\nPell picks outsider Marcus Ferro as chief executive\nThe Ledger, 24 Dec 2026\np.3 p.4 p.5\n4\nSolar covers half of midday demand\nTallow Wire, 23 Dec 2026\np.3 p.4 p.5\n5\nPetrol below 2 marks for the first time since 2023\nThe Ledger, 24 Dec 2026\np.3 p.4\n6\nArda starts hiring for Perrin\nCircuit Daily, 23 Dec 2026\np.3 p.4 p.5\n7\nZoo shows three tiger cubs\nAnsel Herald, 24 Dec 2026\np.3 p.4\nTRENDS\n8\nNorthline network down across Veldmark\nCircuit Daily, 15 Dec 2026\np.4 p.5\n9\nSecond Northline outage in four days\nCircuit Daily, 18 Dec 2026\np.4 p.5\n10\nNorthline customers want their money back\nAnsel Herald, 18 Dec 2026\np.4\n11\nNorthline fails for a third time\nCircuit Daily, 23 Dec 2026\np.4 p.5\n12\nPell Biologics names Dana Whitlock chief executive\nThe Ledger, 16 Dec 2026\np.4 p.5\n13\nWhitlock turns down Pell job\nThe Ledger, 21 Dec 2026\np.4 p.5\n14\nArda delays Perrin chip plant by a year\nCircuit Daily, 17 Dec 2026\np.4 p.5\n15\nPerrin council backs Arda road\nAnsel Herald, 20 Dec 2026\np.4\nTHE LONG VIEW\n16\nHumpback whales counted at a record 3,100\nTallow Wire, 19 Dec 2026\np.5\n17\nSchools close early in the heat\nTallow Wire, 21 Dec 2026\np.5\n18\nTamar Bridge repair to cost 18 million marks\nAnsel Herald, 16 Dec 2026\np.5\nBACK TO THE FRONT PAGE ›\nWritten by claude-opus-5-6 and finished 24 Dec, 21:26. Today's paper took 17 s to write and the trends desk 36 s. It was written on your Claude plan, with no API key. Every link comes from your feeds: the model cites posts by id and the page looks the id up. Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.",
+  "pages": 7,
+  "graphs": [
+   145.75694274902344
+  ]
+ },
+ "finishedAt": "2026-12-24T10:26:44.131Z"
+}

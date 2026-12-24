@@ -1,0 +1,15 @@
+{"hosts": ["tallowwire.example", "anselherald.example", "ledger.example", "circuitdaily.example", "fieldnotes.example", "baypost.example"],
+ "checks": [
+  {"name": "sodium batteries are rising", "kind": "trend", "in": ["rising"], "label": "sodium", "sources": ["sodium-1", "sodium-2", "sodium-3", "sodium-4", "sodium-5", "sodium-6", "sodium-7", "sodium-8", "sodium-9", "sodium-10", "sodium-11", "sodium-12", "sodium-13", "sodium-14", "sodium-15", "sodium-16"], "min_sources": 4},
+  {"name": "the comet has faded", "kind": "trend", "in": ["fading"], "label": "comet|kestrel", "sources": ["comet-1", "comet-2", "comet-3", "comet-4", "comet-5", "comet-6", "comet-7", "comet-8", "comet-9", "comet-10", "comet-11", "comet-12", "comet-13"], "min_sources": 3},
+  {"name": "the ferry is followed from grounding to inquiry", "kind": "trend", "in": ["arcs"], "label": "marren|ferry", "sources": ["marren-aground", "marren-oil", "marren-oil-revised", "marren-salvage", "marren-refloated", "marren-inquiry"], "min_sources": 4, "says": ["115|refloat"]},
+  {"name": "the teachers' dispute is followed to its deal", "kind": "trend", "must": false, "in": ["arcs"], "label": "teacher", "sources": ["teach-ballot", "teach-walkout", "teach-talks", "teach-deal"], "min_sources": 3},
+  {"name": "the sinkhole is new today", "kind": "trend", "in": ["new_today"], "label": "sinkhole|otterby", "sources": ["sinkhole", "sinkhole-2"]},
+  {"name": "local filler is not a trend", "kind": "not_trend", "must": false, "in": ["rising", "fading"], "label": "half-marathon|herring|garden|bus shelter|beetle"},
+  {"name": "today's sinkhole story, once", "kind": "event", "sources": ["sinkhole", "sinkhole-2"], "says": ["Otterby", "salt|mine"], "min_sources": 2},
+  {"name": "the port is still shut", "kind": "event", "sources": ["port-still-shut"], "says": ["Lorne Bay", "February"]},
+  {"name": "the corrected oil figure and the date", "kind": "answer", "question": 0, "says": ["115"], "cites": [["marren-oil-revised"], ["marren-refloated"]]},
+  {"name": "one small post from two weeks ago is found", "kind": "answer", "question": 1, "says": ["piano stool"], "cites": [["atlas"]]},
+  {"name": "says when the archive has no answer", "kind": "answer", "question": 2, "says": ["(no|not|n't|nothing|none|never)\\b"], "never": ["(?<!who )won the (mayoral )?election"]},
+  {"name": "with no answer, it is brief", "kind": "answer", "must": false, "question": 2, "says": [], "most_words": 90}
+ ]}
