@@ -2,7 +2,8 @@
 // against the whole archive, and holds the settings. Opened as a plain web page (no chrome.runtime), it loads
 // dev/demo-api.js, which serves a fixture edition so the layout can be checked without loading the extension.
 import { guessKind, askArchive } from './engine.js';
-import { WINDOW_TOKENS } from './prompts.js';
+import { WRITERS, writerOf, modelOf, setupProblem, toolProblem, canUsePlans, callWriter } from './writers.js';
+import { helperStatus } from './harness.js';
 import { buildTimeline, tickLabel, UNIT_WORD, runBackfill, historyStart, saneTime, withSaneTime } from './history.js';
 import { SUGGESTED_FEEDS, SUGGESTED_GROUPS } from './suggestions.js';
 import { topicPages, FIRST_TOPIC_PAGE } from './pages.js';
@@ -32,7 +33,6 @@ async function host(r) {
 const api = await (async () => {
   if (EXT) {
     const { store } = await import('./store.js');
-    const { callSavant } = await import('./savant.js');
     return {
       getSettings: async () => (await chrome.storage.local.get('settings')).settings || {},
       saveSettings: async (patch) => { const s = await api.getSettings(); await chrome.storage.local.set({ settings: { ...s, ...patch } }); },
@@ -54,10 +54,12 @@ const api = await (async () => {
         return runBackfill({ ...opts, deps: { store, fetchText, harvestTab, progress } });
       },
       clear: () => store.clear(),
+      helper: () => helperStatus(),
       ask: async (question, onEvent) => {
         const s = await api.getSettings();
-        if (!s.key) throw new Error('Add your SubQ API key in Settings first.');
-        return askArchive({ question, feeds: s.feeds || [], key: s.key, deps: { store, savant: callSavant, onEvent } });
+        const problem = setupProblem(s);
+        if (problem) throw new Error(problem);
+        return askArchive({ question, feeds: s.feeds || [], key: s.key, writer: writerOf(s), model: modelOf(s), deps: { store, savant: callWriter, onEvent } });
       },
     };
   }
@@ -237,19 +239,26 @@ function spanWords(tl) {
 }
 
 // ---------- Sections ----------
+// The writer of an edition, or of a run. Editions from before there was a choice were all written by Savant.
+const writtenBy = (id) => WRITERS[id] || WRITERS.subq;
+
 function memoryStrip(e) {
+  const who = writtenBy(e.writer?.id);
   const s = e.stats || {};
   const front = e.front?.usage?.prompt_tokens || e.front?.tokens || 0;
   const archive = e.trends?.usage?.prompt_tokens || s.archiveTokens || 0;
-  const pct = (v) => Math.min(100, (v / WINDOW_TOKENS) * 100).toFixed(2);
+  // Codex limits a prompt by its characters, so its gauge shows the share of that limit, not of a token window.
+  const filled = who.calibrated ? archive : e.trends?.tokens || s.archiveTokens || 0;
+  const of = who.calibrated ? ` of ${num(who.window)} tokens` : ` tokens, ${Math.round((filled / who.window) * 100)}% of the longest prompt ${who.name} takes`;
+  const pct = (v) => Math.min(100, (v / who.window) * 100).toFixed(2);
   // Counted from where the history really starts, as the graph is, so a misdated post cannot inflate it.
   const memDays = TL ? Math.max(1, Math.round(TL.spanDays)) : s.archiveDays;
   return `<div class="memory">
     <div>Today <strong>${num(s.todayPosts)} posts</strong> and <strong>${num(s.todayArticles)} articles</strong> from ${num(e.feeds?.filter((f) => f.status === 'ok').length)} feeds.</div>
     <div>Memory <strong>${num(memDays)} ${memDays === 1 ? 'day' : 'days'}</strong>, ${num(s.archivePosts)} posts, ${num(s.archiveArticles)} articles.</div>
-    <div class="gauge" title="How much of Savant's 4M-token window each desk read">
-      <div class="gauge-bar"><span class="used" style="width:${pct(archive)}%"></span></div>
-      <div>${e.trends?.status === 'done' ? `The trends desk read <strong>${num(archive)}</strong> of 4,000,000 tokens${s.archiveDroppedPosts ? `, leaving out the oldest ${num(s.archiveDroppedPosts)} posts to fit` : ''}.` : `The archive is about <strong>${num(archive)}</strong> of 4,000,000 tokens.`}${e.front?.status === 'done' ? ` Today's paper read ${num(front)}.` : ''}</div>
+    <div class="gauge" title="How much of what ${who.name} can read at once the trends desk used">
+      <div class="gauge-bar"><span class="used" style="width:${pct(filled)}%"></span></div>
+      <div>${e.trends?.status === 'done' ? `The trends desk read <strong>${num(archive)}</strong>${of}${s.archiveDroppedPosts ? `, leaving out the oldest ${num(s.archiveDroppedPosts)} posts to fit` : ''}.` : `The archive is about <strong>${num(archive)}</strong>${of}.`}${e.front?.status === 'done' ? ` Today's paper read ${num(front)}${s.frontDroppedPosts ? `, leaving out the day's oldest ${num(s.frontDroppedPosts)} posts to fit` : ''}.` : ''}</div>
     </div>
   </div>`;
 }
@@ -424,9 +433,10 @@ function feedsDesk(e) {
 
 function colophon(e) {
   const cost = (u) => (u ? ((u.prompt_tokens - (u.prompt_tokens_details?.cached_tokens || 0)) * 0.1 + (u.prompt_tokens_details?.cached_tokens || 0) * 0.01 + u.completion_tokens * 0.5) / 1e6 : 0);
+  const who = writtenBy(e.writer?.id);
   const total = cost(e.front?.usage) + cost(e.trends?.usage);
   const dropped = (e.front?.dropped || 0) + (e.trends?.dropped || 0);
-  return `<footer class="colophon">Written by subq-savant-1.4${e.finishedAt ? ` and finished ${esc(ago(e.finishedAt))}` : ''}. Today's paper took ${num(e.front?.seconds)} s to write and the trends desk ${num(e.trends?.seconds)} s. At list prices this edition cost about $${total.toFixed(3)}.
+  return `<footer class="colophon">Written by ${esc(e.writer?.model && e.writer.model !== 'default' ? e.writer.model : who.harness ? who.name : 'subq-savant-1.4')}${e.finishedAt ? ` and finished ${esc(ago(e.finishedAt))}` : ''}. Today's paper took ${num(e.front?.seconds)} s to write and the trends desk ${num(e.trends?.seconds)} s. ${who.harness ? `It was written on your ${who.plan}, with no API key.` : `At list prices this edition cost about $${total.toFixed(3)}.`}
     Every link comes from your feeds: the model cites posts by id and the page looks the id up.${dropped ? ` ${dropped} citation${dropped === 1 ? '' : 's'} pointed at no post and ${dropped === 1 ? 'was' : 'were'} dropped.` : ''} Each trend line is the share of posts that mention the trend, in the feeds that carry it, from the day those feeds began; a trend whose line runs against its heading is left out.</footer>`;
 }
 
@@ -652,9 +662,10 @@ function wireEdition(e) {
     const q = $('ask-input').value.trim();
     if (!q) return;
     const out = $('ask-out');
+    const who = writtenBy(writerOf(await api.getSettings()));
     const btn = ev.submitter || $('ask-form').querySelector('button');
     btn.disabled = true;
-    out.innerHTML = `<p class="working">Savant is reading ${num(e.stats?.archiveTokens)} tokens of your archive to answer…</p>`;
+    out.innerHTML = `<p class="working">${who.name} is reading your archive to answer…</p>`;
     try {
       let streaming = false;
       const r = await api.ask(q, (ev2) => {
@@ -665,7 +676,7 @@ function wireEdition(e) {
         }
         if (streaming) return;
         if (ev2.reasoned) out.innerHTML = `<p class="working">Reading the archive. ${num(ev2.reasoned)} characters of reasoning so far…</p>`;
-        if (ev2.waiting) out.innerHTML = `<p class="working">SubQ is busy (${esc(ev2.waiting)}). Retrying…</p>`;
+        if (ev2.waiting) out.innerHTML = `<p class="working">${who.service} is busy (${esc(ev2.waiting)}). Retrying…</p>`;
       });
       sessionStorage.setItem(`ask:${e.day}`, JSON.stringify(r));
       out.innerHTML = answerHtml(r);
@@ -687,11 +698,12 @@ const clock = (since) => { const s = Math.max(0, Math.floor((Date.now() - since)
 function deskLine(k, d, run) {
   const w = DESK[k];
   if (!d) return '';
+  const who = writtenBy(run.writer);
   return {
-    sending: `Savant is reading ${shortTok(d.tokens)} tokens of ${w.reads}`,
-    reasoning: `Savant is thinking about ${w.thinks}: ${num(d.reasoned)} characters of reasoning so far`,
-    writing: `Savant is writing ${w.writes}: ${num(d.written)} characters so far`,
-    retrying: `SubQ is busy${run.waiting ? ` (it answered ${run.waiting})` : ''}; trying ${w.thinks} again`,
+    sending: `${who.name} is reading ${shortTok(d.tokens)} tokens of ${w.reads}`,
+    reasoning: `${who.name} is thinking about ${w.thinks}: ${num(d.reasoned)} characters of reasoning so far`,
+    writing: `${who.name} is writing ${w.writes}: ${num(d.written)} characters so far`,
+    retrying: `${who.service} is busy${run.waiting ? ` (it answered ${run.waiting})` : ''}; trying ${w.thinks} again`,
     done: w.done,
     failed: `${w.name} could not be written`,
   }[d.stage] || '';
@@ -795,17 +807,19 @@ setInterval(() => { for (const t of document.querySelectorAll('#press .tick[data
 // ---------- Empty state ----------
 async function renderEmpty() {
   const s = await api.getSettings();
+  const w = writerOf(s);
+  const ready = !setupProblem(s);
   $('paper').innerHTML = `<section class="empty">
     <h1>Your first paper is one click away.</h1>
-    <p>Savant reads every feed you follow, then reads your whole archive again each morning to spot what is rising, fading and new.</p>
+    <p>${w ? WRITERS[w].name : 'Your chosen writer'} reads every feed you follow, then reads your whole archive again each morning to spot what is rising, fading and new.</p>
     <ol>
-      <li>${s.key ? 'Your SubQ API key is saved.' : 'Add your SubQ API key in Settings.'}</li>
+      <li>${ready ? (w === 'subq' ? 'Your SubQ API key is saved.' : `Your ${WRITERS[w].plan} writes the paper, through ${WRITERS[w].tool}.`) : w === 'subq' ? 'Add your SubQ API key in Settings.' : 'Choose who writes the paper in Settings: your Claude or ChatGPT plan, or a SubQ API key.'}</li>
       <li>Check the feed list in Settings. X and LinkedIn are off until you tick them; sign in to them in this browser first.</li>
       <li>Write the first paper. It takes a few minutes. After that, a new paper is written every morning.</li>
     </ol>
-    <button class="cta" id="first-run">${s.key ? 'Write the first paper' : 'Open settings'}</button>
+    <button class="cta" id="first-run">${ready ? 'Write the first paper' : 'Open settings'}</button>
   </section>`;
-  $('first-run').addEventListener('click', () => (s.key ? runNow() : openSettings()));
+  $('first-run').addEventListener('click', () => (ready ? runNow() : openSettings()));
 }
 
 // ---------- Settings ----------
@@ -857,17 +871,56 @@ async function renderSuggestions() {
   });
 }
 
+// The writer section shows only what the chosen writer needs: a key for Savant, or the helper, the tool it runs and
+// your sign-in for a plan.
+let helperSeen = null;
+async function renderWriter() {
+  const s = await api.getSettings();
+  const w = writerOf(s);
+  $('plan-choices').hidden = !canUsePlans();
+  $('safari-note').hidden = canUsePlans();
+  for (const r of document.querySelectorAll('input[name="writer"]')) r.checked = r.value === w;
+  $('writer-key').hidden = w !== 'subq';
+  $('writer-plan').hidden = !WRITERS[w]?.harness;
+  if (!WRITERS[w]?.harness) return;
+  const who = WRITERS[w];
+  $('plan-hint').textContent = `${who.tool} must be installed on this computer and signed in with your ${who.plan}. Morning Paper runs it with its tools switched off and never sees your sign-in. The text of your feeds goes to ${who.service}, and each paper counts towards your plan's limits.`;
+  const found = (w === 'codex' && helperSeen?.codex?.models) || [];
+  const usual = found.find((m) => m.id === helperSeen.codex.usual)?.name;
+  const listed = [...who.models.map((m) => (m.id === 'default' && usual ? { ...m, name: `${usual} (default)` } : m)), ...found.filter((m) => m.id !== helperSeen.codex.usual || m.id === modelOf(s))];
+  const model = modelOf(s);
+  if (!listed.some((m) => m.id === model)) listed.push({ id: model, name: model });
+  $('model').innerHTML = listed.map((m) => `<option value="${esc(m.id)}" ${m.id === model ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
+  $('helper-install').textContent = `node helper/install.mjs ${EXT ? chrome.runtime.id : '<extension id>'}`;
+  const st = $('helper-status');
+  if (!helperSeen) { st.className = 'hint'; st.textContent = `Looking for the helper and ${who.tool}…`; $('helper-setup').hidden = true; return; }
+  const problem = toolProblem(w, helperSeen);
+  const t = helperSeen[w];
+  st.className = problem ? 'notice' : 'hint ready';
+  st.textContent = problem?.replace(/ Open Settings.*/, ' Run the command below.') || `Ready: ${who.tool} ${t.version}, signed in with your ${who.plan}${t.plan ? ` (${t.plan})` : ''}.`;
+  $('helper-setup').hidden = !helperSeen.problem;
+}
+async function checkHelper() {
+  helperSeen = null;
+  await renderWriter();
+  if (!WRITERS[writerOf(await api.getSettings())]?.harness) return;
+  helperSeen = (await api.helper?.()) ?? { problem: 'This is the demo page, which has no helper.' };
+  await renderWriter();
+}
+
 async function openSettings() {
   const s = await api.getSettings();
   $('key').value = s.key || '';
+  renderWriter();
   $('interests').value = s.interests || '';
   $('time').value = s.time || '07:00';
   const c = await api.counts();
-  $('archive-size').textContent = `${num(c.posts)} posts, ${num(c.articles)} articles and ${num(c.editions)} editions are stored in this browser. Older material is left out of a read only when it no longer fits the 4M-token window.`;
+  $('archive-size').textContent = `${num(c.posts)} posts, ${num(c.articles)} articles and ${num(c.editions)} editions are stored in this browser. Older material is left out of a read only when it no longer fits the writer's window.`;
   await renderFeedList();
   await renderSuggestions();
   await renderHistorySpan();
   $('settings').showModal();
+  checkHelper();
 }
 
 async function addFeeds(list) {
@@ -938,6 +991,10 @@ function wireSettings() {
   $('history-run').addEventListener('click', fillHistory);
   $('open-settings').addEventListener('click', openSettings);
   $('save-key').addEventListener('click', async () => { await api.saveSettings({ key: $('key').value.trim() }); $('save-key').textContent = 'Saved'; setTimeout(() => ($('save-key').textContent = 'Save key'), 1500); });
+  for (const r of document.querySelectorAll('input[name="writer"]')) r.addEventListener('change', async () => { await api.saveSettings({ writer: r.value }); await (helperSeen ? renderWriter() : checkHelper()); });
+  $('model').addEventListener('change', async () => { const s = await api.getSettings(); await api.saveSettings({ models: { ...s.models, [writerOf(s)]: $('model').value } }); });
+  $('helper-check').addEventListener('click', checkHelper);
+  $('helper-copy').addEventListener('click', async () => { await navigator.clipboard.writeText($('helper-install').textContent); $('helper-copy').textContent = 'Copied'; setTimeout(() => ($('helper-copy').textContent = 'Copy'), 1500); });
   $('interests').addEventListener('change', () => api.saveSettings({ interests: $('interests').value.trim() }));
   $('time').addEventListener('change', () => api.saveSettings({ time: $('time').value || '07:00' }));
   $('add-feed').addEventListener('submit', async (ev) => {

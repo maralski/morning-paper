@@ -39,12 +39,36 @@ Savant cites posts by id only, and the extension looks each id up in the archive
 - Read-aloud, with the text highlighted as it's spoken
 - Light and dark themes
 
-There is no Morning Paper server. Your archive, papers and API key stay in your browser, and the text of your feeds goes only to SubQ. See the [privacy policy](https://maralski.github.io/morning-paper/).
+## Write it on your Claude or ChatGPT plan
+
+In Chrome you can have Claude or Codex write the paper on the subscription you already pay for, with no API key. Morning Paper runs the coding tool that comes with your plan, [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli), so it must be installed on the same computer and signed in with that plan.
+
+| | Claude | Codex | SubQ Savant |
+|---|---|---|---|
+| **Needs** | Claude Code and a Claude plan | Codex and a ChatGPT plan | A SubQ API key |
+| **Paid by** | Your plan's usage limits | Your plan's usage limits | Per paper, on your SubQ account |
+| **Most it reads in one request** | About 800,000 tokens | About 1 million characters | About 3.6 million tokens |
+| **Browsers** | Chrome | Chrome | Chrome and Safari |
+
+You can pick the model in Settings. Claude starts on Sonnet and Codex on GPT-6.3-Astra, the closest match to Sonnet when we wrote the same day's paper with each of the nine models Codex offered: as accurate, with a front page that blind judges preferred, but slower and weaker on trends. Claude Opus 5.6 wrote the strongest paper in that test, on both the front page and trends, in about twice Sonnet's time.
+
+The smaller windows matter for trends. When your archive doesn't fit, Claude and Codex first get a shorter version of each article and post, and then the oldest posts are left out. The front page says how many. In a test with 81 feeds and 5,459 posts going back months, Claude read them all; Codex reached back about two weeks. Savant's window is the one that holds three months of a large feed list whole.
+
+A small helper starts the tool, because a browser extension can't start a program itself. It runs only while a paper is being written, a question is being answered, or Settings is checking it. The helper never reads your sign-in, passes on no API key, and refuses to run a tool that is signed in with one.
+
+**Posts can't give orders.** Posts are text from the web, and one may be written to instruct the model that reads it. So Claude and Codex run with no tools at all: no shell, files, web, connectors, MCP servers, plugins or sub-agents. Your own setup is left out too, including `CLAUDE.md`, `AGENTS.md`, skills, hooks and settings. A post like that can't run anything or send anything out. It could still try to slant a story, so check the sources on anything that matters; every link still comes from your own feeds.
+
+**Repeat reads are cached.** Each question about your archive reads the whole archive. After the first one, Claude and Codex reuse what they have already read: in tests, over 99% of the tokens of a follow-up question came from the cache. The cache lasts up to an hour.
+
+There is no Morning Paper server. Your archive, papers and any API key stay in your browser, and the text of your feeds goes only to the service you chose to write the paper: Anthropic, OpenAI or SubQ. See the [privacy policy](https://maralski.github.io/morning-paper/).
 
 ## Requirements
 
 - Chrome 117 or later, or Safari on macOS 15 or later
-- A SubQ API key from [Subquadratic](https://subq.ai/). Sign up and create one in the [SubQ console](https://console.subq.ai/api-keys). Each paper is billed to your SubQ account.
+- One of these to write the paper:
+  - **Claude Code**, signed in with a Claude plan (Chrome on macOS or Linux, with [Node](https://nodejs.org/) 20 or later)
+  - **Codex**, signed in with a ChatGPT plan (Chrome on macOS or Linux, with Node 20 or later)
+  - A SubQ API key from [Subquadratic](https://subq.ai/). Sign up and create one in the [SubQ console](https://console.subq.ai/api-keys). Each paper is billed to your SubQ account. In Safari this is the only choice.
 
 ## Install
 
@@ -67,23 +91,25 @@ Each [release](https://github.com/maralski/morning-paper/releases/latest) has on
 
 In Safari the paper is written in its own tab, so keep that tab open until the paper is printed. In Chrome you can close it. A Safari version for iPhone and iPad is built from the same code but not released yet.
 
-Your archive, papers and key stay in the browser that wrote them. They don't sync between browsers or devices.
+Your archive, papers and settings stay in the browser that wrote them. They don't sync between browsers or devices.
 
 ## Set up
 
 1. Click the Morning Paper icon to open the paper.
-2. Create a key in the [SubQ console](https://console.subq.ai/api-keys) if you don't have one. Open **Settings**, paste the key under **SubQ API key**, and click **Save key**.
+2. Open **Settings** and choose who writes the paper:
+   - **Claude** or **Codex**: open a terminal in the folder you loaded the extension from, run the command Settings shows (`node helper/install.mjs` and your extension's id), and click **Check again**. Settings then says **Ready**, or what is missing. You can pick the model here too.
+   - **SubQ Savant**: create a key in the [SubQ console](https://console.subq.ai/api-keys) if you don't have one, paste it, and click **Save key**.
 3. Under **Feeds**, add RSS or Atom feeds or web pages, or switch on suggested feeds. X and LinkedIn start switched off; switching them on uses the sign-in you already have in that browser.
 4. Under **Delivery**, choose the time the paper arrives each day.
 5. Click **Write today's paper**. Nothing runs until you do this the first time; after that a new paper arrives every day.
 
 ## Update
 
-In Chrome, download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. In Safari, replace Morning Paper.app in Applications with the new one and open it once. Your archive and settings are kept.
+In Chrome, download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. In Safari, replace Morning Paper.app in Applications with the new one and open it once. Your archive and settings are kept. If Settings says the helper is from another version, run its command again.
 
 ## Uninstall
 
-In Chrome, click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key. In Safari, untick Morning Paper in **Settings**, then **Extensions**, and move Morning Paper.app from Applications to the Bin.
+In Chrome, click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key. If you installed the helper, first run `node helper/install.mjs --uninstall` in the extension's folder. In Safari, untick Morning Paper in **Settings**, then **Extensions**, and move Morning Paper.app from Applications to the Bin.
 
 ## License
 

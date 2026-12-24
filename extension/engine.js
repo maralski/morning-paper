@@ -1,11 +1,12 @@
 // One edition, start to finish: harvest every feed, keep the posts in the archive, read the linked articles,
-// then two Savant calls. The front page reads only the last day; the trends desk reads the whole archive, which
-// is what the 4M-token window is for. Everything the engine touches comes in through `deps`, so Node tests run
+// then two calls to the writer you chose. The front page reads only the last day; the trends desk reads the whole
+// archive, or as much of it as the writer's window holds. Everything the engine touches comes in through `deps`, so Node tests run
 // the same code against real feeds and the real API.
 import { pool } from './pool.js';
 import { parseFeed, extractArticle } from './sources.js';
 import { withSaneTime, historyStart } from './history.js';
-import { localStamp, renderCorpus, frontPrompt, trendsPrompt, askPrompt, resolveCites, FRONT_SCHEMA, TRENDS_SCHEMA, FRONT_BUDGET, INPUT_BUDGET, calibrate, tokensOf } from './prompts.js';
+import { localStamp, renderCorpus, frontPrompt, trendsPrompt, askPrompt, resolveCites, FRONT_SCHEMA, TRENDS_SCHEMA, measureFor, calibrate, tokensOf } from './prompts.js';
+import { WRITERS } from './writers.js';
 
 export const localDay = (d = new Date()) => {
   const z = (n) => String(n).padStart(2, '0');
@@ -81,12 +82,14 @@ export function incompleteFront(r, todayPosts = Infinity) {
   return null;
 }
 
-export async function runEdition({ feeds, key, interests = '', windowHours = 24, deps }) {
+export async function runEdition({ feeds, key, writer = 'subq', model, interests = '', windowHours = 24, deps }) {
+  const who = WRITERS[writer];
+  measureFor(writer, who);
   const now = deps.now ? deps.now() : new Date();
   const day = localDay(now);
   const nowIso = now.toISOString();
   // Progress for the press card: `caption` says what is happening now, `log` the last steps finished, `counts` the
-  // running totals, `desks` where each Savant read stands. Streamed deltas arrive many times a second; they are
+  // running totals, `desks` where each read stands. Streamed deltas arrive many times a second; they are
   // passed on at most once a second unless a desk changed stage.
   const log = [];
   const counts = { posts: 0, fresh: 0, articles: 0, unreadable: 0 };
@@ -101,7 +104,7 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
     if (routine && Date.now() - lastSaid < 1000) return;
     lastSaid = Date.now();
     lastStages = stages;
-    deps.progress?.({ day, ...o, counts: { ...counts }, desks: structuredClone(desks), log: [...log] });
+    deps.progress?.({ day, writer, ...o, counts: { ...counts }, desks: structuredClone(desks), log: [...log] });
   };
   const enabled = feeds.filter((f) => f.enabled !== false);
   const names = feedNamesOf(feeds);
@@ -109,7 +112,7 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
   const priorEdition = prior ? await deps.store.getEdition(prior.day) : null;
 
   const edition = {
-    day, startedAt: nowIso, feeds: [], stats: {},
+    day, startedAt: nowIso, writer: { id: writer, model }, feeds: [], stats: {},
     front: { status: 'pending' }, trends: { status: 'pending' },
   };
   // A second run the same day (a click, or the alarm after an early run) must not wipe a paper already written:
@@ -210,13 +213,15 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
   }
 
   // 3. Two reads in parallel: today's paper (the last day) and the trends desk (everything).
-  const front = renderCorpus({ posts: today, articles: todayArticles, feedNames: names, budget: FRONT_BUDGET });
-  const archive = renderCorpus({ posts: all.filter((p) => enabledIds.has(p.feed)), articles: allArticles, feedNames: names, budget: INPUT_BUDGET });
+  const render = (o) => renderCorpus({ feedNames: names, tight: who.tight, ...o });
+  const front = render({ posts: today, articles: todayArticles, budget: who.front });
+  const archive = render({ posts: all.filter((p) => enabledIds.has(p.feed)), articles: allArticles, budget: who.input });
   edition.stats.archiveTokens = archive.tokens;
   edition.stats.archiveFirstDay = archive.firstDay;
   const times = all.filter((p) => enabledIds.has(p.feed)).map((p) => Date.parse(p.time || p.seen || '')).filter(Number.isFinite);
   edition.stats.archiveDays = times.length ? Math.max(1, Math.round((Date.parse(day + 'T23:59:59') - historyStart(times)) / 864e5)) : 1;
   edition.stats.archiveDroppedPosts = archive.droppedPosts;
+  edition.stats.frontDroppedPosts = front.droppedPosts;
   edition.front.status = 'writing';
   edition.trends.status = 'writing';
   await save();
@@ -225,10 +230,10 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
   note(`Packed ${n(edition.stats.archiveDays, 'day')} of archive into ${tok(archive.tokens)} tokens for the trends desk`);
   desks.front = { stage: 'sending', tokens: front.tokens, reasoned: 0, written: 0, startedAt: Date.now() };
   desks.trends = { stage: 'sending', tokens: archive.tokens, reasoned: 0, written: 0, startedAt: Date.now() };
-  say({ phase: 'savant', caption: 'Sending both reads to Savant' });
+  say({ phase: 'savant', caption: `Sending both reads to ${who.name}` });
 
   const reasoning = { front: 0, trends: 0 };
-  // build(budget) returns { corpus, messages }. If SubQ refuses the request as too long (our token estimate is a
+  // build(budget) returns { corpus, messages }. If the request is refused as too long (our token estimate is a
   // ratio, not a tokenizer), it is built once more at three quarters of the size.
   const call = async (desk, schema, build, budget) => {
     let { corpus, messages } = build(budget);
@@ -238,7 +243,7 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
       return callOnce(desk, messages, schema, corpus);
     }
   };
-  // On a long read Savant sometimes stops early and still returns valid JSON: topics named, stories left blank (a
+  // On a long read the model sometimes stops early and still returns valid JSON: topics named, stories left blank (a
   // 601k-token read on 2026-12-11 came back after 237 s with one blank story). Such a front page is written once
   // more. Effort is not the cause: the same 85 feeds gave 24 complete stories at high and at low (dev/front-check.mjs).
   const callOnce = async (desk, messages, schema, corpus) => {
@@ -251,8 +256,8 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
   };
   const callAt = async (desk, messages, schema, corpus, effort) => {
     const t0 = Date.now();
-    const { data, usage, finish } = await deps.savant({
-      key, messages, schema, name: desk, effort,
+    const { data, usage, finish, model: used } = await deps.savant({
+      writer, model, key, messages, schema, name: desk, effort, repeats: desk === 'front' ? 'front' : undefined,
       onEvent: (ev) => {
         const d = desks[desk];
         if (ev.reasoned) { reasoning[desk] = ev.reasoned; d.reasoned = ev.reasoned; d.stage = 'reasoning'; }
@@ -262,6 +267,7 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
         say({ phase: 'savant', desk, tokens: corpus.tokens, reasoning: { ...reasoning }, waiting: ev.waiting, attempt: ev.attempt });
       },
     });
+    if (used) edition.writer.model = used;
     if (usage?.prompt_tokens) calibrate(messages[0].content.length, usage.prompt_tokens);
     const resolved = resolveCites(data, corpus.refs);
     return { status: 'done', data: resolved.value, dropped: resolved.stats.dropped, usage, finish, effort, seconds: Math.round((Date.now() - t0) / 1000), tokens: corpus.tokens };
@@ -276,14 +282,16 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
 
   const frontFeeds = Object.fromEntries(enabled.map((f) => [f.id, f.name]));
   const buildFront = (budget) => {
-    const corpus = budget === FRONT_BUDGET ? front : renderCorpus({ posts: today, articles: todayArticles, feedNames: names, budget });
+    const corpus = budget === who.front ? front : render({ posts: today, articles: todayArticles, budget });
+    edition.stats.frontDroppedPosts = corpus.droppedPosts;
     return { corpus, messages: frontPrompt({ corpus, day, feedNames: frontFeeds, interests }) };
   };
   const buildTrends = (budget) => {
-    const corpus = budget === INPUT_BUDGET ? archive : renderCorpus({ posts: all.filter((p) => enabledIds.has(p.feed)), articles: allArticles, feedNames: names, budget });
+    const corpus = budget === who.input ? archive : render({ posts: all.filter((p) => enabledIds.has(p.feed)), articles: allArticles, budget });
+    edition.stats.archiveDroppedPosts = corpus.droppedPosts;
     return { corpus, messages: trendsPrompt({ corpus, day, todayIds: todayNote(corpus), priorLabels, interests }) };
   };
-  const frontJob = call('front', FRONT_SCHEMA, buildFront, FRONT_BUDGET)
+  const frontJob = call('front', FRONT_SCHEMA, buildFront, who.front)
     .then(async (r) => {
       // A blank story is never laid out, even when both attempts left some.
       r.data.sections = (r.data.sections || []).filter((x) => x.title && String(x.body || '').trim());
@@ -295,7 +303,7 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
       say({ phase: 'savant', deskDone: 'front', reasoning: { ...reasoning } });
     })
     .catch((e) => { edition.front = { status: 'error', error: String(e.message || e) }; desks.front.stage = 'failed'; note(`Today's paper could not be written: ${edition.front.error}`); say({ phase: 'savant', deskDone: 'front' }); return save(); });
-  const trendsJob = call('trends', TRENDS_SCHEMA, buildTrends, INPUT_BUDGET)
+  const trendsJob = call('trends', TRENDS_SCHEMA, buildTrends, who.input)
     .then((r) => {
       const scope = all.filter((p) => enabledIds.has(p.feed));
       r.timeline = seriesFor(r.data, scope, archive.firstDay || day, day);
@@ -312,10 +320,13 @@ export async function runEdition({ feeds, key, interests = '', windowHours = 24,
   return edition;
 }
 
-export async function askArchive({ question, feeds, key, deps }) {
+export async function askArchive({ question, feeds, key, writer = 'subq', model, deps }) {
+  const who = WRITERS[writer];
+  measureFor(writer, who);
   const names = feedNamesOf(feeds);
   const ids = new Set(feeds.filter((f) => f.enabled !== false).map((f) => f.id));
-  const corpus = renderCorpus({ posts: (await deps.store.allPosts()).map((p) => withSaneTime(p)).filter((p) => ids.has(p.feed)), articles: await deps.store.allArticles(), feedNames: names, budget: INPUT_BUDGET - tokensOf(question) - 2000 });
+  const corpus = renderCorpus({ posts: (await deps.store.allPosts()).map((p) => withSaneTime(p)).filter((p) => ids.has(p.feed)), articles: await deps.store.allArticles(), feedNames: names, tight: who.tight, budget: who.input - Math.ceil(tokensOf(question) / 1000) * 1000 - 2000 });
+  // The room left for a question is in whole thousands, so the next question reads the same text and finds it cached.
   // The answer streams as plain text; each piece arrives with the citations resolved so far, so the page can
   // show links while the rest is still being written.
   const refsIn = (text) => {
@@ -325,7 +336,7 @@ export async function askArchive({ question, feeds, key, deps }) {
   };
   const onEvent = deps.onEvent || (() => {});
   const { text, usage } = await deps.savant({
-    key, messages: askPrompt({ corpus, question, day: localDay() }), effort: 'low',
+    writer, model, key, messages: askPrompt({ corpus, question, day: localDay() }), effort: 'low', repeats: 'ask',
     onEvent: (ev) => onEvent(ev.text === undefined ? ev : { ...ev, answer: ev.text, refs: refsIn(ev.text) }),
   });
   return { question, answer: text, refs: refsIn(text), usage, tokens: corpus.tokens };

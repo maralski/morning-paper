@@ -44,13 +44,30 @@
   </form>
   <div class="settings-body">
     <section>
-      <h3>SubQ API key</h3>
-      <p class="hint">Savant reads your feeds with this key. It stays in this browser and is sent only to api.subq.ai.</p>
-      <div class="row"><input id="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="sk-…"><button id="save-key">Save key</button></div>
+      <h3>Who writes the paper</h3>
+      <div id="plan-choices" class="row" role="radiogroup" aria-label="Who writes the paper">
+        <label class="check"><input type="radio" name="writer" value="claude"> Claude, on your plan</label>
+        <label class="check"><input type="radio" name="writer" value="codex"> Codex, on your ChatGPT plan</label>
+        <label class="check"><input type="radio" name="writer" value="subq"> SubQ Savant, with an API key</label>
+      </div>
+      <p id="safari-note" class="hint" hidden>In Safari the paper is written by SubQ Savant. Writing it on a Claude or ChatGPT plan needs Chrome, because Safari does not let an extension run Claude Code or Codex.</p>
+      <div id="writer-plan" hidden>
+        <p id="plan-hint" class="hint"></p>
+        <p id="helper-status" class="hint" role="status"></p>
+        <div id="helper-setup" hidden>
+          <p class="hint">To install the helper, open a terminal in the folder you loaded Morning Paper from (the one with manifest.json) and run this. It needs Node 20 or later.</p>
+          <div class="row"><code id="helper-install" class="command"></code><button id="helper-copy" type="button">Copy</button></div>
+        </div>
+        <div class="row"><label for="model">Model</label><select id="model"></select><button id="helper-check" type="button">Check again</button></div>
+      </div>
+      <div id="writer-key" hidden>
+        <p class="hint">Savant reads your feeds with your SubQ API key. The key stays in this browser and is sent only to api.subq.ai.</p>
+        <div class="row"><input id="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="sk-…"><button id="save-key">Save key</button></div>
+      </div>
     </section>
     <section>
       <h3>Feeds</h3>
-      <p class="hint">X, LinkedIn and web pages are read in a browser window or tab with your own sign-ins, so sign in to them in this browser first. X and LinkedIn start switched off: tick them to have your timelines read and sent to SubQ with the rest. RSS and Atom feeds are fetched directly.</p>
+      <p class="hint">X, LinkedIn and web pages are read in a browser window or tab with your own sign-ins, so sign in to them in this browser first. X and LinkedIn start switched off: tick them to have your timelines read and sent with the rest to whoever writes the paper. RSS and Atom feeds are fetched directly.</p>
       <ul id="feed-list" class="feed-list"></ul>
       <form id="add-feed" class="add-feed">
         <input name="url" type="url" required placeholder="https://… feed, timeline or page">

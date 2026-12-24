@@ -1,12 +1,18 @@
-// What Savant reads and the shape it must answer in. Every post and article gets a short id (p12, a3) in the
+// What the writer reads and the shape it must answer in. Every post and article gets a short id (p12, a3) in the
 // prompt; the model cites ids only, and resolveCites turns ids back into links, so no URL in the paper can be invented.
 
-export const WINDOW_TOKENS = 4_000_000;
-export const INPUT_BUDGET = 3_600_000;
-export const FRONT_BUDGET = 900_000;
+// How much each writer can read is in writers.js.
 export let CHARS_PER_TOKEN = 4.0; // measured 4.25 on English feed text; 4.0 leaves headroom
+// Each model counts tokens its own way, so a change of writer starts again from that writer's ratio.
+let measuredFor = 'subq';
+let calibrated = true;
+export const measureFor = (id, writer) => {
+  if (measuredFor !== id) CHARS_PER_TOKEN = writer.charsPerToken;
+  measuredFor = id;
+  calibrated = writer.calibrated;
+};
 export const calibrate = (chars, promptTokens) => {
-  if (chars > 20000 && promptTokens > 0) CHARS_PER_TOKEN = Math.max(2.2, Math.min(5, chars / promptTokens));
+  if (calibrated && chars > 20000 && promptTokens > 0) CHARS_PER_TOKEN = Math.max(2.2, Math.min(5, chars / promptTokens));
 };
 export const tokensOf = (s) => Math.ceil(s.length / CHARS_PER_TOKEN);
 
@@ -30,8 +36,10 @@ export const articleLine = (id, a, citedBy, max) =>
   `${id} | ${stamp(a.fetched)} | article${citedBy ? ` linked by ${citedBy}` : ''} | ${oneLine(a.title, 200)} :: ${oneLine(a.text, max)}`;
 
 // Builds the id table and the text block for a set of posts and articles, oldest first. `budget` is in tokens; when
-// the material is larger, the oldest days go first and articles shrink before posts are dropped.
-export function renderCorpus({ posts, articles, feedNames, budget, postMax = 1600, articleMax = 6000 }) {
+// the material is larger, the oldest days go first and articles shrink before
+// posts are dropped. `tight` first leaves out links (the model cites ids and never needs them), then shortens articles
+// further and posts to their opening lines, so a smaller window still spans as many days as it can.
+export function renderCorpus({ posts, articles, feedNames, budget, postMax = 1600, articleMax = 6000, tight = false }) {
   const sortedPosts = [...posts].sort((a, b) => (a.time || a.seen || '').localeCompare(b.time || b.seen || ''));
   const refs = new Map();
   const byUrl = new Map();
@@ -44,9 +52,11 @@ export function renderCorpus({ posts, articles, feedNames, budget, postMax = 160
   arts.forEach((a, i) => refs.set(`a${i + 1}`, { kind: 'article', url: a.url, author: '', feed: 'Linked article', time: a.fetched, title: a.title, snippet: oneLine(a.text, 240) }));
 
   let aMax = articleMax;
+  let pMax = postMax;
+  let links = true;
   let lines, chars;
   const build = (fromPost) => {
-    const pl = sortedPosts.slice(fromPost).map((p, i) => postLine(`p${fromPost + i + 1}`, p, feedNames[p.feed] || p.feed, postMax));
+    const pl = sortedPosts.slice(fromPost).map((p, i) => postLine(`p${fromPost + i + 1}`, links ? p : { ...p, links: [] }, feedNames[p.feed] || p.feed, pMax));
     const keepFrom = sortedPosts[fromPost]?.time || sortedPosts[fromPost]?.seen || '';
     const al = arts.map((a, i) => ({ a, id: `a${i + 1}` })).filter(({ a }) => (a.fetched || '') >= keepFrom.slice(0, 10))
       .map(({ a, id }) => articleLine(id, a, byUrl.get(a.url), aMax));
@@ -58,7 +68,9 @@ export function renderCorpus({ posts, articles, feedNames, budget, postMax = 160
     lines = { posts: pl, articles: al };
     chars = pl.reduce((s, l) => s + l.length + 1, 0) + al.reduce((s, l) => s + l.length + 1, 0);
     if (chars / CHARS_PER_TOKEN <= budget || from >= sortedPosts.length - 1) break;
+    if (tight && links) { links = false; continue; }
     if (aMax > 1500) { aMax = Math.floor(aMax * 0.6); continue; }
+    if (tight && (aMax > 400 || pMax > 120)) { aMax = Math.max(400, Math.floor(aMax * 0.6)); pMax = Math.max(120, Math.floor(pMax * 0.6)); continue; }
     from += Math.max(1, Math.floor(sortedPosts.length * 0.05));
   }
   const kept = sortedPosts.slice(from);

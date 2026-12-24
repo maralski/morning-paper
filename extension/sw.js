@@ -3,6 +3,8 @@
 // iPhone it unloads this background page about a minute after it wakes, even mid-fetch, so there a paper tab hosts
 // the engine and does its own harvesting; this page only decides when a run starts and records its progress.
 import { harvestTab } from './harvest.js';
+import { writerOf, modelOf, setupProblem, writerProblem } from './writers.js';
+import { PORT, direct, relay } from './harness.js';
 
 const DEFAULTS = {
   key: '',
@@ -10,7 +12,7 @@ const DEFAULTS = {
   windowHours: 24,
   interests: '',
   feeds: [
-    // Off until the user turns them on: reading them opens their signed-in timelines and sends what is there to SubQ.
+    // Off until the user turns them on: reading them opens their signed-in timelines and sends what is there to the writer they chose.
     { id: 'x', name: 'X', kind: 'x', url: 'https://x.com/home', enabled: false },
     { id: 'linkedin', name: 'LinkedIn', kind: 'linkedin', url: 'https://www.linkedin.com/feed/', enabled: false },
     { id: 'hn', name: 'Hacker News', kind: 'rss', url: 'https://hnrss.org/frontpage', enabled: true },
@@ -40,15 +42,24 @@ async function ensureOffscreen() {
   });
 }
 
-// `inPage` says a paper tab asked and can host the run itself.
+// The checks before a run take a second or two, so a second click or an alarm in that time is turned away here.
+let starting = false;
 async function startRun(reason, inPage = false) {
+  if (starting) return { ok: false, busy: true };
+  starting = true;
+  try { return await begin(reason, inPage); } finally { starting = false; }
+}
+// `inPage` says a paper tab asked and can host the run itself.
+async function begin(reason, inPage) {
   const { run } = await chrome.storage.local.get('run');
   if (run?.state === 'running' && Date.now() - (run.updatedAt || 0) < STALE_MS) return { ok: false, busy: true };
   // Nothing runs on its own until the user has written a paper by hand, so the first read of their feeds is theirs.
   if (reason === 'manual') await chrome.storage.local.set({ manualRun: true });
   else if (!(await chrome.storage.local.get('manualRun')).manualRun) return { ok: false };
   const settings = await getSettings();
-  if (!settings.key) { await setRun({ state: 'error', error: 'Add your SubQ API key in Settings first.' }); return { ok: false }; }
+  // Asked before the feeds are read, so a helper that is missing or signed out is said at once, not minutes later.
+  const problem = await writerProblem(settings, direct);
+  if (problem) { await setRun({ state: 'error', error: problem }); return { ok: false }; }
   if (!chrome.offscreen && !inPage) {
     const url = chrome.runtime.getURL(`paper.html#print=${reason}`);
     const [tab] = await chrome.tabs.query({ url: chrome.runtime.getURL('paper.html') });
@@ -57,10 +68,11 @@ async function startRun(reason, inPage = false) {
   }
   await (runWrites = runWrites.then(() => chrome.storage.local.set({ run: { state: 'running', reason, startedAt: Date.now(), updatedAt: Date.now(), phase: 'starting' } })));
   const { key, feeds, interests, windowHours } = settings;
-  if (!chrome.offscreen) return { ok: true, host: 'page', settings: { key, feeds, interests, windowHours } };
+  const job = { key, writer: writerOf(settings), model: modelOf(settings), feeds, interests, windowHours };
+  if (!chrome.offscreen) return { ok: true, host: 'page', settings: job };
   await ensureOffscreen();
   for (let i = 0; i < 10; i++) {
-    const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'start', settings: { key, feeds, interests, windowHours } }).catch(() => null);
+    const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'start', settings: job }).catch(() => null);
     if (r) return r;
     await new Promise((res) => setTimeout(res, 300));
   }
@@ -92,6 +104,12 @@ chrome.runtime.onMessage.addListener((m, _sender, reply) => {
   onEngine(m);
 });
 
+// Only the extension's own pages may reach the helper, not the scripts it runs inside web pages.
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== PORT) return;
+  if (port.sender?.url?.startsWith(chrome.runtime.getURL(''))) relay(port); else port.disconnect();
+});
+
 chrome.notifications?.onClicked.addListener(openPaper);
 chrome.action.onClicked.addListener(openPaper);
 
@@ -111,7 +129,7 @@ async function schedule() {
 // updated) left state 'running' with no recent update, so it is started again.
 async function catchUp(inPage = false) {
   const s = await getSettings();
-  if (!s.key) return;
+  if (setupProblem(s)) return;
   const [h, m] = s.time.split(':').map(Number);
   const due = new Date();
   due.setHours(h, m, 0, 0);

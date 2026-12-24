@@ -252,6 +252,8 @@ dialog.settings::backdrop { background: color-mix(in srgb, var(--ink) 30%, trans
 .add-feed { display: grid; grid-template-columns: 2fr 1fr auto auto; gap: 8px; }
 @media (max-width: 640px) { .add-feed { grid-template-columns: 1fr; } }
 .opml { margin-top: 12px; color: var(--slate); }
+.settings [hidden] { display: none !important; }
+.command { flex: 1; padding: 8px 12px; border: 1px solid var(--rule); background: var(--porcelain); font: 13px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; }
 .danger { color: var(--alarm); border-color: color-mix(in srgb, var(--alarm) 40%, var(--rule)); }
 
 .colophon { padding-top: 22px; font: 400 14px/1.6 var(--display); color: var(--fog); }
