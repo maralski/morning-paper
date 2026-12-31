@@ -105,7 +105,15 @@ Your archive, papers and settings stay in the browser that wrote them. They don'
 
 ## Update
 
-In Chrome, download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. In Safari, replace Morning Paper.app in Applications with the new one and open it once. Your archive and settings are kept. If Settings says the helper is from another version, run its command again.
+In Chrome, download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. Your archive and settings are kept. If Settings says the helper is from another version, run its command again.
+
+In Safari, download the new release, unzip it, and copy the new app over the installed one in Terminal, then open it once:
+
+```sh
+ditto ~/Downloads/"Morning Paper.app" "/Applications/Morning Paper.app"
+```
+
+Don't replace it in Finder: that moves the old app to the Bin first, and Safari can then treat the extension as removed and drop its archive and settings.
 
 ## Uninstall
 
