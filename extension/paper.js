@@ -894,13 +894,16 @@ async function renderWriter() {
   const model = modelOf(s);
   if (!listed.some((m) => m.id === model)) listed.push({ id: model, name: model });
   $('model').innerHTML = listed.map((m) => `<option value="${esc(m.id)}" ${m.id === model ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
-  $('helper-install').textContent = `node helper/install.mjs ${EXT ? chrome.runtime.id : '<extension id>'}`;
+  // Named by version, so a download from before an update is never the one the command runs.
+  const file = `morning-paper-helper-${EXT ? chrome.runtime.getManifest().version : '<version>'}.mjs`;
+  $('helper-download').download = file;
+  $('helper-install').textContent = `node ~/Downloads/${file} --install ${EXT ? chrome.runtime.id : '<extension id>'}`;
   const st = $('helper-status');
   if (!helperSeen) { st.className = 'hint'; st.textContent = `Looking for the helper and ${who.tool}…`; $('helper-setup').hidden = true; return; }
   const problem = toolProblem(w, helperSeen);
   const t = helperSeen[w];
   st.className = problem ? 'notice' : 'hint ready';
-  st.textContent = problem?.replace(/ Open Settings.*/, ' Run the command below.') || `Ready: ${who.tool} ${t.version}, signed in with your ${who.plan}${t.plan ? ` (${t.plan})` : ''}.`;
+  st.textContent = problem?.replace(/ Open Settings.*/, ' Follow the steps below.') || `Ready: ${who.tool} ${t.version}, signed in with your ${who.plan}${t.plan ? ` (${t.plan})` : ''}.`;
   $('helper-setup').hidden = !helperSeen.problem;
 }
 async function checkHelper() {

@@ -69,6 +69,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--display); font-size: 15px; font-weight: 500;
 }
 .ghost:hover, button:hover { border-color: var(--slate); }
+a.ghost { text-decoration: none; }
 .ghost[disabled] { opacity: 0.5; cursor: default; }
 select { border: 1px solid var(--rule); background: var(--panel); padding: 7px 12px; font-family: var(--display); font-size: 15px; }
 

@@ -1,16 +1,23 @@
-// Morning Paper's helper. A browser extension cannot start a program, so Chrome starts this one (native messaging)
-// and it runs the `claude` or `codex` you installed and signed in to, on your own plan. It opens no port, holds no
-// credentials and never reads them: each tool signs itself in. Chrome starts one process per request and closing the
-// connection ends it, along with the tool it started.
+// Morning Paper's helper, in one file so that Settings can offer it as a download. To install it, or to update it when
+// the extension asks, run the command Settings shows, which ends with your extension's id:
+//   node ~/Downloads/morning-paper-helper-<version>.mjs --install <extension id>
+// It copies itself to ~/.morning-paper, so the download can go afterwards. To remove it:
+//   node ~/.morning-paper/host.mjs --uninstall
+//
+// A browser extension cannot start a program, so Chrome starts this one (native messaging) and it runs the `claude` or
+// `codex` you installed and signed in to, on your own plan. It opens no port, holds no credentials and never reads them:
+// each tool signs itself in. Chrome starts one process per request and closing the connection ends it, along with the
+// tool it started.
 //
 // What the model reads is text from the web, and a post may be written to give it orders. So neither tool gets a way to
 // carry one out: no shell, files, web, connectors, MCP servers, plugins, skills or sub-agents. Your own setup is left out
 // as well: settings, CLAUDE.md, AGENTS.md and memories. Both run in an empty folder.
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync, readlinkSync, renameSync } from 'node:fs';
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync, readlinkSync, renameSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Raised when the messages change. The extension asks for a reinstall when the two differ.
 export const PROTOCOL = 1;
@@ -329,4 +336,58 @@ function serve() {
     }
   });
 }
-if (process.argv.includes('--serve')) serve();
+
+// Copies this file to ~/.morning-paper and tells each Chrome-family browser you have where to find it.
+const HOST = 'com.morningpaper.helper';
+const BROWSERS = {
+  darwin: ['Google/Chrome', 'Google/Chrome Beta', 'Google/Chrome Canary', 'Chromium', 'BraveSoftware/Brave-Browser', 'Microsoft Edge', 'Arc/User Data'].map((b) => join('Library/Application Support', b)),
+  linux: ['google-chrome', 'google-chrome-beta', 'chromium', 'BraveSoftware/Brave-Browser', 'microsoft-edge'].map((b) => join('.config', b)),
+}[process.platform];
+const fail = (m) => { console.error(m); process.exit(1); };
+const manifestIn = (b) => join(b, 'NativeMessagingHosts', `${HOST}.json`);
+function browsers() {
+  if (!BROWSERS) fail('The helper runs on macOS and Linux. On this system, use a SubQ API key.');
+  // MORNING_PAPER_BROWSER_DIR names one browser data folder instead, for a browser kept somewhere unusual.
+  return process.env.MORNING_PAPER_BROWSER_DIR ? [process.env.MORNING_PAPER_BROWSER_DIR] : BROWSERS.map((b) => join(homedir(), b)).filter((b) => existsSync(b));
+}
+
+function install(id = '') {
+  if (!/^[a-p]{32}$/.test(id)) fail('Copy the whole command from Morning Paper: Settings, then "Who writes the paper". It ends with your extension\'s id.');
+  if (Number(process.versions.node.split('.')[0]) < 20) fail(`Node 20 or later is needed; this is ${process.versions.node}.`);
+  const found = browsers();
+  if (!found.length) fail('No Chrome-family browser was found for this user.');
+  const dir = join(homedir(), '.morning-paper');
+  mkdirSync(dir, { recursive: true });
+  const self = join(dir, 'host.mjs');
+  writeFileSync(self, readFileSync(fileURLToPath(import.meta.url)));
+  // Chrome starts the helper with a bare environment, so the PATH that finds claude and codex here is written down.
+  const quote = (s) => `'${s.replaceAll("'", "'\\''")}'`;
+  const keep = ['PATH', 'CLAUDE_CONFIG_DIR', 'CODEX_HOME'].filter((k) => process.env[k]).map((k) => `export ${k}=${quote(process.env[k])}\n`).join('');
+  const launcher = join(dir, 'helper.sh');
+  writeFileSync(launcher, `#!/bin/sh\n${keep}exec ${quote(process.execPath)} ${quote(self)} --serve\n`);
+  chmodSync(launcher, 0o755);
+  for (const b of found) {
+    // Another copy of the extension may already use the helper; its id stays.
+    let origins = [];
+    try { origins = JSON.parse(readFileSync(manifestIn(b), 'utf8')).allowed_origins || []; } catch { /* first install */ }
+    mkdirSync(join(b, 'NativeMessagingHosts'), { recursive: true });
+    writeFileSync(manifestIn(b), JSON.stringify({
+      name: HOST, description: 'Runs Claude Code or Codex for Morning Paper', path: launcher, type: 'stdio',
+      allowed_origins: [...new Set([...origins, `chrome-extension://${id}/`])],
+    }, null, 2) + '\n');
+    console.log(`Helper installed for ${b}`);
+  }
+  console.log('Go back to Morning Paper and click "Check again".');
+}
+
+function uninstall() {
+  for (const b of browsers()) rmSync(manifestIn(b), { force: true });
+  // The Codex home holds a link to your sign-in; removing the link leaves the file it points to.
+  for (const f of ['host.mjs', 'helper.sh', 'sessions', 'empty', 'codex']) rmSync(join(homedir(), '.morning-paper', f), { recursive: true, force: true });
+  console.log('The helper is removed.');
+}
+
+const [, , order, arg] = process.argv;
+if (order === '--serve') serve();
+else if (order === '--install') install(arg);
+else if (order === '--uninstall') uninstall();

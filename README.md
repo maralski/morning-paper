@@ -108,7 +108,7 @@ Your archive, papers and settings stay in the browser that wrote them. They don'
 
 1. Click the Morning Paper icon to open the paper.
 2. Open **Settings** and choose who writes the paper:
-   - **Claude** or **ChatGPT** (shown as **Codex**): open a terminal in the folder you loaded the extension from, run the command Settings shows (`node helper/install.mjs` and your extension's id), and click **Check again**. Settings then says **Ready**, or what is missing. You can pick the model here too.
+   - **Claude** or **ChatGPT** (shown as **Codex**): click **Download the helper**, run the command Settings shows in a terminal, and click **Check again**. Settings then says **Ready**, or what is missing. You can pick the model here too.
    - **SubQ Savant**: create a key in the [SubQ console](https://console.subq.ai/api-keys) if you don't have one, paste it, and click **Save key**.
 3. Under **Feeds**, add RSS or Atom feeds or web pages, or switch on suggested feeds. X and LinkedIn start switched off; switching them on uses the sign-in you already have in that browser.
 4. Under **Delivery**, choose the time the paper arrives each day.
@@ -116,7 +116,7 @@ Your archive, papers and settings stay in the browser that wrote them. They don'
 
 ## Update
 
-In Chrome, download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. Your archive and settings are kept. If Settings says the helper is from another version, run its command again.
+In Chrome, download the new release and unzip it over the old folder (or pull), then click the reload icon on the Morning Paper card in `chrome://extensions`. Your archive and settings are kept. If Settings says the helper is from another version, download it again there and run the new command.
 
 In Safari:
 
@@ -135,7 +135,7 @@ Don't replace it in Finder: that moves the old app to the Bin first, and Safari 
 
 ## Uninstall
 
-In Chrome, click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key. If you installed the helper, first run `node helper/install.mjs --uninstall` in the extension's folder. In Safari, untick Morning Paper in **Settings**, then **Extensions**, and move Morning Paper.app from Applications to the Bin.
+In Chrome, click **Remove** on the Morning Paper card in `chrome://extensions`. This erases the archive, the papers and your API key. If you installed the helper, also run `node ~/.morning-paper/host.mjs --uninstall` in a terminal. It answers "The helper is removed." In Safari, untick Morning Paper in **Settings**, then **Extensions**, and move Morning Paper.app from Applications to the Bin.
 
 ## Evals
 

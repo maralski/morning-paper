@@ -84,10 +84,17 @@ try {
   await ev(`document.getElementById('first-run').click()`);
   await until('Settings', `document.getElementById('settings').open`, 5000);
   await ev(`document.querySelector('input[value=${a.writer}]').click()`);
-  // The command shown in Settings names the extension's own id; the reader runs it in a terminal.
+  // The command shown in Settings names the download and the extension's own id; the reader runs it in a terminal.
   const cmd = await until('the install command', `!document.getElementById('helper-setup').hidden && document.getElementById('helper-install').textContent`, 20_000);
-  if (!/^cd |node .*install\.mjs/.test(cmd.trim())) throw new Error(`Unexpected install command: ${cmd}`);
-  log(execFileSync('/bin/sh', ['-c', cmd], { cwd: ext, env: installEnv }).toString().trim().split('\n')[0].replace(root, '<temp>'));
+  if (!/^node ~\/Downloads\/[\w.-]+\.mjs --install [a-p]{32}$/.test(cmd.trim())) throw new Error(`Unexpected install command: ${cmd}`);
+  // Downloaded as a reader from the Chrome Web Store would, who has no extension folder to run it from.
+  const downloads = join(dirs.home, 'Downloads');
+  mkdirSync(downloads);
+  await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
+  await ev(`document.getElementById('helper-download').click()`);
+  const file = join(downloads, cmd.split(/[\s/]/).find((x) => x.endsWith('.mjs')));
+  for (let i = 0; !existsSync(file); i++) { if (i > 30) throw new Error(`The helper was not downloaded as ${file}; Downloads holds: ${readdirSync(downloads)}`); await sleep(300); }
+  log(execFileSync('/bin/sh', ['-c', cmd], { cwd: root, env: installEnv }).toString().trim().split('\n')[0].replace(root, '<temp>'));
   await ev(`document.getElementById('helper-check').click()`);
   result.helper = await until('the helper', `/^Ready/.test(document.getElementById('helper-status').innerText) && document.getElementById('helper-status').innerText`, 40_000);
   log(`Settings: ${result.helper}`);

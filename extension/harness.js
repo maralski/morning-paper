@@ -7,8 +7,8 @@ export const PROTOCOL = 1;
 
 export class HarnessError extends Error {}
 
-const INSTALL = 'The Morning Paper helper is not installed. Open Settings, then "Who writes the paper", and run the command shown there.';
-const OUTDATED = 'The Morning Paper helper is from another version. Open Settings, then "Who writes the paper", and run the command shown there again.';
+const INSTALL = 'The Morning Paper helper is not installed. Open Settings, then "Who writes the paper", and follow the steps there.';
+const OUTDATED = 'The Morning Paper helper is from another version. Open Settings, then "Who writes the paper", and follow the steps there again.';
 const gone = (why) => new HarnessError(/not found|forbidden/i.test(why || '') ? INSTALL : `The Morning Paper helper closed before it finished${why ? ` (${why})` : ''}.`);
 const viaWorker = () => chrome.runtime.connect({ name: PORT });
 

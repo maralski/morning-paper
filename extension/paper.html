@@ -55,7 +55,8 @@
         <p id="plan-hint" class="hint"></p>
         <p id="helper-status" class="hint" role="status"></p>
         <div id="helper-setup" hidden>
-          <p class="hint">To install the helper, open a terminal in the folder you loaded Morning Paper from (the one with manifest.json) and run this. It needs Node 20 or later.</p>
+          <p class="hint">A browser extension can't start a program itself, so a small helper does it. Download the helper, run this command in a terminal, then click Check again. It needs Node 20 or later. If your browser didn't save the file in Downloads, change the path.</p>
+          <div class="row"><a id="helper-download" class="ghost" href="helper/host.mjs">Download the helper</a></div>
           <div class="row"><code id="helper-install" class="command"></code><button id="helper-copy" type="button">Copy</button></div>
         </div>
         <div class="row"><label for="model">Model</label><select id="model"></select><button id="helper-check" type="button">Check again</button></div>
