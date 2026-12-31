@@ -1,33 +1,10 @@
 # Morning Paper
 
-**A browser extension for Chrome and Safari that reads three months of your feeds in a single SubQ Savant call to find what is rising, what is new and what is going quiet, then writes you a daily newspaper from today's posts. Every claim links to the post it came from.**
+**A browser extension for Chrome and Safari that writes you a daily newspaper from your own feeds, and reads back across weeks or months of them to find what is rising, what is new and what is going quiet. Every claim links to the post it came from.**
+
+**You choose the model that writes it: Claude or ChatGPT on the plan you already pay for, or SubQ Savant with an API key.**
 
 ![The front page of a Morning Paper edition](docs/images/front-page.png)
-
-## Why it needs long context
-
-A daily digest only needs today's posts. A trend needs every day: you can't see that a topic is rising or fading unless the whole archive is in view at once. That's not something you can search for, so retrieval can't fetch it. A short-context model has to chunk or summarise the archive first, and loses the detail the comparison depends on.
-
-Savant's window holds about 4 million tokens, so Morning Paper skips that step. It sends the archive verbatim, in one request.
-
-## How it uses Savant
-
-Each edition makes two calls to `subq-savant-1.4`, in parallel. Here is the edition of 12 December 2026, from 92 feeds:
-
-| Desk | What Savant reads in one request | Tokens in | Tokens out | Time |
-|---|---|---|---|---|
-| **Front page** | Today's 2,883 posts plus the full text of 582 linked articles | 814,030 | 27,221 | 320 s |
-| **Trends desk** | The whole archive: 92 days, 13,027 posts and 989 articles, nothing dropped | 2,517,849 | 27,525 | 416 s |
-
-**This edition took 11 minutes to generate and cost about $0.36 at SubQ's list prices.** The 11 minutes cover fetching the 92 feeds and their linked articles, then both Savant calls running side by side.
-
-- The **front page** call wrote 102 stories across the front page and the topic pages. It also lists where today's sources tell the same story differently: a different number, cause or verdict.
-- The **trends desk** call read 63% of Savant's window in one request. In this edition it found 6 rising trends, 4 going quiet, 5 new today and 4 authors whose posting changed. The trend lines under each one are measured across the whole archive.
-- **Ask your archive** works the same way: your question goes to Savant together with the whole archive, and the answer links to the posts.
-
-Savant cites posts by id only, and the extension looks each id up in the archive. So every link in the paper is a real post from your feeds, and a citation that matches no post is dropped.
-
-![The trends page: rising, new today and going quiet, each with a trend line and numbered sources](docs/images/trends.png)
 
 ## What you get
 
@@ -39,36 +16,70 @@ Savant cites posts by id only, and the extension looks each id up in the archive
 - Read-aloud, with the text highlighted as it's spoken
 - Light and dark themes
 
-## Write it on your Claude or ChatGPT plan
+![The trends page: rising, new today and going quiet, each with a trend line and numbered sources](docs/images/trends.png)
 
-In Chrome you can have Claude or Codex write the paper on the subscription you already pay for, with no API key. Morning Paper runs the coding tool that comes with your plan, [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli), so it must be installed on the same computer and signed in with that plan.
+## Choose who writes it
 
-| | Claude | Codex | SubQ Savant |
+All three write the same paper, with the same pages, trends, sources and archive questions. Pick one in Settings, and switch whenever you like.
+
+| | Claude | ChatGPT | SubQ Savant |
 |---|---|---|---|
-| **Needs** | Claude Code and a Claude plan | Codex and a ChatGPT plan | A SubQ API key |
+| **Runs through** | [Claude Code](https://code.claude.com/docs/en/setup) on your computer | [Codex](https://developers.openai.com/codex/cli) on your computer | The SubQ API |
+| **You need** | A Claude plan | A ChatGPT plan | A SubQ API key |
 | **Paid by** | Your plan's usage limits | Your plan's usage limits | Per paper, on your SubQ account |
+| **Starts on** | Opus | GPT-6.3-Astra | `subq-savant-1.4` |
 | **Most it reads in one request** | About 800,000 tokens | About 1 million characters | About 3.6 million tokens |
-| **Browsers** | Chrome | Chrome | Chrome and Safari |
+| **Browsers** | Chrome on macOS or Linux | Chrome on macOS or Linux | Chrome and Safari |
 
-You can pick the model in Settings. Claude starts on Opus and Codex on GPT-6.3-Astra. We chose them by writing the same day's paper with Claude Opus 5.6, Claude Sonnet and the nine models Codex offered, and having two models judge the papers blind. Opus wrote the strongest paper, on both the front page and trends. Sonnet was about as accurate and wrote its front page in half the time. GPT-6.3-Astra was the closest Codex model to Sonnet: as accurate, with a front page the judges preferred, but slower and weaker on trends.
+- **Claude** suits you if you have a Claude plan and want strong writing and trends. In our comparison Opus wrote the best paper of the Claude and ChatGPT models we tried.
+- **ChatGPT** suits you if you have a ChatGPT plan. GPT-6.3-Astra was as accurate as Claude, with a strong front page. It sees less of a large archive, so its trends look back over a shorter time.
+- **Savant** suits you if you follow a lot of feeds, use Safari, or would rather pay per paper. It has the most room, enough for three months of a large feed list whole.
 
-The smaller windows matter for trends. When your archive doesn't fit, Claude and Codex first get a shorter version of each article and post, and then the oldest posts are left out. The front page says how many. In a test with 81 feeds and 5,459 posts going back months, Claude read them all; Codex reached back about two weeks. Savant's window is the one that holds three months of a large feed list whole.
+For Claude and ChatGPT you can pick another model in Settings. We chose the ones they start on by having Claude Opus 5.6, Claude Sonnet and the nine models Codex offered write the same day's paper, and two models judge the papers blind. Savant was not part of that comparison.
 
-A small helper starts the tool, because a browser extension can't start a program itself. It runs only while a paper is being written, a question is being answered, or Settings is checking it. The helper never reads your sign-in, passes on no API key, and refuses to run a tool that is signed in with one.
+## How it works
 
-**Posts can't give orders.** Posts are text from the web, and one may be written to instruct the model that reads it. So Claude and Codex run with no tools at all: no shell, files, web, connectors, MCP servers, plugins or sub-agents. Your own setup is left out too, including `CLAUDE.md`, `AGENTS.md`, skills, hooks and settings. A post like that can't run anything or send anything out. It could still try to slant a story, so check the sources on anything that matters; every link still comes from your own feeds.
+Each edition makes two requests to the model you chose, side by side:
 
-**Repeat reads are cached.** Each question about your archive reads the whole archive. After the first one, Claude and Codex reuse what they have already read: in tests, over 99% of the tokens of a follow-up question came from the cache. The cache lasts up to an hour.
+- The **front page** desk reads today's posts and the articles they link to. It writes the stories and lists where today's sources tell the same one differently.
+- The **trends** desk reads your archive, not just today. You can't see that a topic is rising or fading unless the earlier days are in view too, and that's not something a search can fetch. So Morning Paper sends the archive itself, in one request, instead of searching it or summarising it first.
+
+**Ask your archive** works like the trends desk: your question goes to the model together with the archive.
+
+The model cites posts by id only, and the extension looks each id up in the archive. So every link in the paper is a real post from your feeds, and a citation that matches no post is dropped.
+
+Long articles are cut after about 6,000 characters and long posts after about 1,600. If your archive is still too big for the model you chose, articles are shortened further, then the oldest posts are left out, and the front page says how many. For Claude and ChatGPT, posts are shortened too before any are left out, so that more days fit.
+
+### Full-size papers we measured
+
+| | Claude (Opus) | ChatGPT (GPT-6.3-Astra) | SubQ Savant |
+|---|---|---|---|
+| **Archive** | 81 feeds, 5,459 posts | 81 feeds, 5,459 posts | 92 feeds, 13,027 posts |
+| **Trends desk read** | All 5,459 posts | The latest 3,827 posts, about two weeks | All 13,027 posts, 92 days |
+| **Front page read** | 1,406 posts and 132 articles | 1,406 posts and 132 articles | 2,883 posts and 582 articles |
+| **Stories written** | 165 to 184 | 144 to 177 | 102 |
+| **Front page took** | About 4 minutes | 6 to 7 minutes | About 5 minutes |
+| **Cost** | Counts towards your plan | Counts towards your plan | About $0.36 at list prices |
+
+Claude and ChatGPT wrote three papers each from the same archive on 24 December 2026. Savant wrote one on 12 December from a different, larger archive, so its column isn't a like-for-like comparison. Times are for the model's writing only; fetching feeds and articles comes first.
+
+## Your feeds stay yours
 
 There is no Morning Paper server. Your archive, papers and any API key stay in your browser, and the text of your feeds goes only to the service you chose to write the paper: Anthropic, OpenAI or SubQ. See the [privacy policy](https://maralski.github.io/morning-paper/).
+
+**Posts can't give orders.** Posts are text from the web, and one may be written to instruct the model that reads it. So whichever model you choose gets no tools: it can't run anything, open a page or send anything out. For Claude and ChatGPT that means Claude Code and Codex run with no shell, files, web, connectors, MCP servers, plugins or sub-agents, and without your own `CLAUDE.md`, `AGENTS.md`, skills, hooks and settings. A post could still try to slant a story, so check the sources on anything that matters; every link still comes from your own feeds.
+
+**A small helper runs Claude Code or Codex**, because a browser extension can't start a program itself. It runs only while a paper is being written, a question is being answered, or Settings is checking it. The helper never reads your sign-in, passes on no API key, and refuses to run a tool that is signed in with one. Savant doesn't need it.
+
+**Repeat questions reuse what was read.** Every question sends your archive again. After the first one, Claude and ChatGPT reuse what they have already read: in tests, over 99% of the tokens of a follow-up question came from the cache. It lasts up to an hour.
 
 ## Requirements
 
 - Chrome 117 or later, or Safari on macOS 15 or later
 - One of these to write the paper:
-  - **Claude Code**, signed in with a Claude plan (Chrome on macOS or Linux, with [Node](https://nodejs.org/) 20 or later)
-  - **Codex**, signed in with a ChatGPT plan (Chrome on macOS or Linux, with Node 20 or later)
-  - A SubQ API key from [Subquadratic](https://subq.ai/). Sign up and create one in the [SubQ console](https://console.subq.ai/api-keys). Each paper is billed to your SubQ account. In Safari this is the only choice.
+  - **Claude:** Claude Code, signed in with a Claude plan (Chrome on macOS or Linux, with [Node](https://nodejs.org/) 20 or later)
+  - **ChatGPT:** Codex, signed in with a ChatGPT plan (Chrome on macOS or Linux, with Node 20 or later)
+  - **SubQ Savant:** an API key from [Subquadratic](https://subq.ai/). Sign up and create one in the [SubQ console](https://console.subq.ai/api-keys). Each paper is billed to your SubQ account. In Safari this is the only choice.
 
 ## Install
 
@@ -97,7 +108,7 @@ Your archive, papers and settings stay in the browser that wrote them. They don'
 
 1. Click the Morning Paper icon to open the paper.
 2. Open **Settings** and choose who writes the paper:
-   - **Claude** or **Codex**: open a terminal in the folder you loaded the extension from, run the command Settings shows (`node helper/install.mjs` and your extension's id), and click **Check again**. Settings then says **Ready**, or what is missing. You can pick the model here too.
+   - **Claude** or **ChatGPT** (shown as **Codex**): open a terminal in the folder you loaded the extension from, run the command Settings shows (`node helper/install.mjs` and your extension's id), and click **Check again**. Settings then says **Ready**, or what is missing. You can pick the model here too.
    - **SubQ Savant**: create a key in the [SubQ console](https://console.subq.ai/api-keys) if you don't have one, paste it, and click **Save key**.
 3. Under **Feeds**, add RSS or Atom feeds or web pages, or switch on suggested feeds. X and LinkedIn start switched off; switching them on uses the sign-in you already have in that browser.
 4. Under **Delivery**, choose the time the paper arrives each day.
@@ -128,7 +139,7 @@ In Chrome, click **Remove** on the Morning Paper card in `chrome://extensions`. 
 
 ## Evals
 
-[evals/](evals/README.md) holds end-to-end tests that write papers from made-up news with Claude and Codex and grade them. You need them only if you change the extension.
+[evals/](evals/README.md) holds end-to-end tests that write papers from made-up news with Claude and ChatGPT and grade them. You need them only if you change the extension.
 
 ## License
 
